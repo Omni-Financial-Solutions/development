@@ -519,11 +519,35 @@ checkout.paymentMethods([
         <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button></div>
       </div>
 
+  <div class="dash-body" id="dash-body">
+    <div class="dash-content">
       <div class="kpi-row">
         <article class="kpi-card"><span>Today’s sales</span><strong>$3,842.16</strong><small class="up">↑ 18% vs last Thursday · 96 payments</small></article>
         <article class="kpi-card"><span>Next payout</span><strong>$3,611.58</strong><small>To Renda Smart Spend · Tomorrow</small></article>
         <article class="kpi-card"><span>HST set aside by Alfie</span><strong>$412.66</strong><small>Reserved in Sense Save · On track</small></article>
         <article class="kpi-card renpay"><span>Paid with RenPay</span><strong>31%</strong><small>30 sales · No card fees on these</small></article>
+      </div>
+
+      <div class="alfie-insights">
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Done</span></div>
+          <strong>HST set aside</strong>
+          <p class="insight-amt">$412.66</p>
+          <p>Reserved in Sense Save from today’s sales, sale by sale. Nothing for you to do.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Updated</span></div>
+          <strong>Payout forecast</strong>
+          <p class="insight-amt">$3,611.58</p>
+          <p>Tomorrow’s payout to Renda Smart Spend, updated after the evening rush.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Ready for you</span></div>
+          <strong>Payroll is prepared</strong>
+          <p class="insight-amt">$2,860.00</p>
+          <p>Friday payroll for 4 staff is calculated and ready. Tomorrow’s payout covers it in full.</p>
+          <div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve payroll</button><button class="chip-btn insight-dismiss">Dismiss</button><span class="fc-done" hidden>Payroll approved ✓</span></div>
+        </article>
       </div>
 
       <div class="dash-grid">
@@ -534,17 +558,6 @@ checkout.paymentMethods([
           <div class="chart-axis"><span>7a</span><span>9a</span><span>11a</span><span>1p</span><span>3p</span><span>5p</span><span>7p</span></div>
         </article>
 
-        <article class="panel alfie-panel-dash">
-          <div class="panel-head"><div class="alfie-title"><span class="alfie-label">ALFIE</span><h3>Alfie, for you</h3></div><span class="chat-live">Live</span></div>
-          <div class="insight"><p><strong>Supplier invoice due tomorrow.</strong> Northwind Roasters, $1,240. Tomorrow’s payout covers it with $2,180 to spare.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Schedule payment</button><span class="fc-done" hidden>Scheduled for tomorrow ✓</span></div></div>
-          <div class="insight"><p><strong>RenPay is your fastest checkout.</strong> 31% of sales today, average 6 seconds at the counter. Keep the QR sign out.</p></div>
-          <div class="insight"><p><strong>One refund needs a look.</strong> $18.50 at 2:14 pm, marked as a duplicate charge by the customer.</p><div class="fc-actions"><button class="chip-btn" data-alfie-approve>Approve refund</button><span class="fc-done" hidden>Refund approved ✓</span></div></div>
-          <div class="alfie-feed">
-            <div class="feed-line"><span class="feed-dot"></span><p>Alfie reconciled payment <span class="mono">#9841</span> · RenPay QR, $48.50</p><time>2 min ago</time></div>
-            <div class="feed-line"><span class="feed-dot"></span><p>Alfie set aside $5.58 HST from the last card sale</p><time>9 min ago</time></div>
-            <div class="feed-line"><span class="feed-dot"></span><p>Alfie matched 96 payments to today’s orders, no gaps</p><time>24 min ago</time></div>
-          </div>
-        </article>
 
         <article class="panel tx-panel">
           <div class="panel-head"><h3>Latest payments</h3><span class="mono-note">All channels, one list</span></div>
@@ -628,6 +641,35 @@ checkout.paymentMethods([
           <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24%</small></div><span class="status warn">Charge soon</span></div>
         </article>
 
+      </div>
+        </div>
+
+    <aside class="panel alfie-rail" id="alfie-rail" aria-label="Alfie">
+      <div class="rail-head">
+        <div class="alfie-title"><span class="alfie-label">ALFIE</span><h3>Alfie</h3><span class="nav-badge" id="alfie-badge" title="Prepared actions waiting for you">2</span></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn">Expand</button><button class="rail-btn" id="alfie-collapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+      </div>
+      <button class="rail-strip" id="alfie-strip" aria-label="Expand Alfie panel">
+        <span class="strip-chev">‹</span>
+        <span class="strip-label">ALFIE</span>
+        <span class="nav-badge">2</span>
+      </button>
+      <div class="rail-scroll">
+        <div class="insight"><p><strong>Supplier invoice due tomorrow.</strong> Northwind Roasters, $1,240. Tomorrow’s payout covers it with $2,180 to spare.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Schedule payment</button><span class="fc-done" hidden>Scheduled for tomorrow ✓</span></div></div>
+        <div class="insight"><p><strong>RenPay is your fastest checkout.</strong> 31% of sales today, average 6 seconds at the counter. Keep the QR sign out.</p></div>
+        <div class="insight"><p><strong>One refund needs a look.</strong> $18.50 at 2:14 pm, marked as a duplicate charge by the customer.</p><div class="fc-actions"><button class="chip-btn" data-alfie-approve>Approve refund</button><span class="fc-done" hidden>Refund approved ✓</span></div></div>
+        <div class="alfie-feed">
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie reconciled payment <span class="mono">#9841</span> · RenPay QR, $48.50</p><time>2 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie set aside $5.58 HST from the last card sale</p><time>9 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie matched 96 payments to today’s orders, no gaps</p><time>24 min ago</time></div>
+        </div>
+      </div>
+      <div class="rail-ask">
+        <label for="alfie-ask-input">Ask Alfie</label>
+        <div class="ask-row"><input id="alfie-ask-input" type="text" placeholder="Ask about your money…" autocomplete="off"><button class="btn btn-grad btn-sm" id="alfie-ask-send">Send</button></div>
+        <button class="ask-expand alfie-open-btn">Open the full conversation</button>
+      </div>
+    </aside>
       </div>
     </div>
   </div>
@@ -930,6 +972,27 @@ checkout.paymentMethods([
   <span>Omni Financial Solutions · Built by Renda Financial Technologies, Inc. · <a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a></span>
   <span>Concept build, all frontend. Payments and PCI are handled by licensed partners in production.</span>
 </footer>
+
+<!-- Alfie conversation drawer -->
+<div class="alfie-scrim" id="alfie-scrim" hidden></div>
+<aside class="alfie-drawer" id="alfie-drawer" aria-label="Ask Alfie" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="alfie-title"><span class="alfie-label">ALFIE</span><h3>Ask Alfie</h3></div>
+    <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
+  </div>
+  <div class="alfie-chips">
+    <button class="alfie-chip">Can we afford a second barista in December?</button>
+    <button class="alfie-chip">What is our cash position next Friday?</button>
+    <button class="alfie-chip">Why were card fees higher this week?</button>
+  </div>
+  <div class="alfie-thread" id="alfie-thread">
+    <div class="alfie-msg bot">Hi Jordan. Today at Maple &amp; Main is reconciled: $3,842.16 in sales across 96 payments, $412.66 of HST set aside, and $3,611.58 on its way to you tomorrow. Ask me anything about the week.</div>
+  </div>
+  <div class="drawer-ask">
+    <input id="alfie-drawer-input" type="text" placeholder="Ask Alfie about Maple &amp; Main…" autocomplete="off">
+    <button class="btn btn-grad" id="alfie-drawer-send">Send</button>
+  </div>
+</aside>
 
 <script src="assets/app.js"></script>
 </body>

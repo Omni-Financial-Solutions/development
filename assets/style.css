@@ -635,3 +635,62 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .hook-row small{font-size:12.5px;color:var(--muted);display:block}
 @media(max-width:1080px){.saas-panel{grid-template-columns:1fr}}
 @media(max-width:860px){.console-shell{grid-template-columns:1fr}.console-side{border-right:none;border-bottom:1px solid var(--line)}.console-env{margin-top:14px}}
+
+/* ---------- round 6: dashboard Alfie, subtle but present ---------- */
+.dash-body{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:18px;align-items:start}
+.dash-body.alfie-collapsed{grid-template-columns:minmax(0,1fr) 52px}
+.dash-content{min-width:0}
+.alfie-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.insight-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:6px;align-content:start;box-shadow:0 8px 22px -14px rgba(11,14,17,.12)}
+.insight-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.insight-state{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.insight-card>strong{font-family:var(--font-d);font-size:15.5px}
+.insight-amt{font-family:var(--font-d);font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.insight-card p{font-size:13px;color:var(--muted);line-height:1.5}
+.insight-card .fc-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.alfie-rail{position:sticky;top:80px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;padding:20px}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.rail-head .alfie-title h3{font-size:17.5px}
+.rail-head-actions{display:flex;gap:6px;flex:none}
+.rail-btn{font-family:var(--font-d);font-weight:700;font-size:12px;padding:6px 11px;border-radius:999px;background:var(--paper-2);color:var(--ink);transition:background .15s}
+.rail-btn:hover{background:var(--accent-tint)}
+.rail-scroll{overflow-y:auto;min-height:0;padding-right:2px}
+.rail-ask{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.rail-ask label{font-family:var(--font-d);font-weight:700;font-size:13px;display:block;margin-bottom:8px}
+.ask-row{display:flex;gap:8px}
+.ask-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+.ask-row input:focus{outline:none;border-color:var(--accent)}
+.ask-expand{font-family:var(--font-d);font-weight:700;font-size:12.5px;color:var(--accent-dark);margin-top:9px;padding:2px 0}
+.ask-expand:hover{text-decoration:underline}
+.rail-strip{display:none}
+.dash-body.alfie-collapsed .alfie-rail{padding:14px 0;align-items:stretch}
+.dash-body.alfie-collapsed .rail-head,.dash-body.alfie-collapsed .rail-scroll,.dash-body.alfie-collapsed .rail-ask{display:none}
+.dash-body.alfie-collapsed .rail-strip{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:4px 0;color:var(--ink)}
+.strip-label{writing-mode:vertical-rl;font-family:var(--font-d);font-weight:800;font-size:11.5px;letter-spacing:.22em;color:var(--ink-soft)}
+.strip-chev{font-size:17px;line-height:1;color:var(--muted)}
+.alfie-scrim{position:fixed;inset:0;background:rgba(11,14,17,.42);z-index:190}
+.alfie-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,94vw);background:#fff;z-index:200;transform:translateX(105%);transition:transform .35s cubic-bezier(.3,.7,.3,1);display:flex;flex-direction:column;box-shadow:-24px 0 54px rgba(11,14,17,.2)}
+.alfie-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head .alfie-title h3{font-size:19px}
+.alfie-chips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 2px}
+.alfie-chip{font-family:var(--font-d);font-weight:600;font-size:12.5px;padding:8px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink);text-align:left;transition:background .15s}
+.alfie-chip:hover{background:var(--accent-tint)}
+.alfie-thread{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.alfie-msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.alfie-msg.bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.alfie-msg.user{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.drawer-ask{display:flex;gap:8px;padding:16px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.drawer-ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.drawer-ask input:focus{outline:none;border-color:var(--accent)}
+@media(max-width:1180px){
+  .dash-body{grid-template-columns:minmax(0,1fr) 300px}
+  .dash-body.alfie-collapsed{grid-template-columns:minmax(0,1fr) 52px}
+}
+@media(max-width:1080px){
+  .dash-body,.dash-body.alfie-collapsed{grid-template-columns:1fr}
+  .alfie-rail{position:static;max-height:none}
+  .dash-body.alfie-collapsed .rail-strip{flex-direction:row;justify-content:center}
+  .dash-body.alfie-collapsed .strip-label{writing-mode:horizontal-tb}
+  .alfie-insights{grid-template-columns:1fr}
+}

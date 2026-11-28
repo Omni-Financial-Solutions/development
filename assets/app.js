@@ -424,3 +424,76 @@ if(runBtn) runBtn.addEventListener("click", () => {
   }
   resp.scrollIntoView({behavior:"smooth", block:"nearest"});
 });
+
+/* ---------- (n) Dashboard Alfie: insight dismiss, collapsible rail, Ask Alfie ---------- */
+$$(".insight-dismiss").forEach(btn => btn.addEventListener("click", () => {
+  const card = btn.closest(".insight-card"); if(card) card.hidden = true;
+}));
+
+const dashBodyEl = $("#dash-body");
+const alfieCollapseBtn = $("#alfie-collapse-btn");
+if(alfieCollapseBtn && dashBodyEl) alfieCollapseBtn.addEventListener("click", () => dashBodyEl.classList.add("alfie-collapsed"));
+const alfieStripBtn = $("#alfie-strip");
+if(alfieStripBtn && dashBodyEl) alfieStripBtn.addEventListener("click", () => dashBodyEl.classList.remove("alfie-collapsed"));
+
+const alfieDrawer = $("#alfie-drawer");
+const alfieScrim = $("#alfie-scrim");
+const alfieThread = $("#alfie-thread");
+function openAlfieDrawer(){
+  if(alfieDrawer){ alfieDrawer.classList.add("open"); alfieDrawer.setAttribute("aria-hidden","false"); }
+  if(alfieScrim) alfieScrim.hidden = false;
+  const inp = $("#alfie-drawer-input"); if(inp) inp.focus();
+}
+function closeAlfieDrawer(){
+  if(alfieDrawer){ alfieDrawer.classList.remove("open"); alfieDrawer.setAttribute("aria-hidden","true"); }
+  if(alfieScrim) alfieScrim.hidden = true;
+}
+$$(".alfie-open-btn").forEach(btn => btn.addEventListener("click", openAlfieDrawer));
+const alfieDrawerClose = $("#alfie-drawer-close");
+if(alfieDrawerClose) alfieDrawerClose.addEventListener("click", closeAlfieDrawer);
+if(alfieScrim) alfieScrim.addEventListener("click", closeAlfieDrawer);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAlfieDrawer(); });
+
+function alfieAnswer(q){
+  const t = q.toLowerCase();
+  if(/barista|afford|hire|hiring|staff|second location|expand/.test(t))
+    return "Yes, comfortably. You are at $16,240 of your $20,000 weekly goal with two days left, and expected payouts over the next 7 days are $18,420, against $3,180 in supplier bills and $4,200 of rent on Dec 1. A second barista at about 20 hours a week would run roughly $1,500 a month. You would still hold a healthy buffer, and Saturday is your second biggest day, so the extra hands would likely pay for themselves in faster service.";
+  if(/hst|tax/.test(t))
+    return "Alfie has set aside $412.66 of HST so far, moved into Sense Save as each sale landed today. It comes out of today's $3,842.16 in sales and is on track for the quarter. There is nothing for you to do, and the reserve keeps growing with every card and RenPay sale.";
+  if(/fee|fees|charge|charges/.test(t))
+    return "Card fees were higher this week because the mix changed, not the rates. Online card orders were a bigger share than usual, and those carry the 2.7 percent online rate instead of the in-person rate. The offset: 31 percent of today's sales came through RenPay QR, and those carry no card fees at all. Keeping the RenPay sign at the counter is the cheapest fix.";
+  if(/cash|payout|friday|position|bank|money/.test(t))
+    return "Your next payout is $3,611.58 and it lands tomorrow in Renda Smart Spend. After the $1,240 Northwind Roasters invoice, that payout alone leaves about $2,180 of headroom. Over the next 7 days, expected payouts total $18,420, with $3,180 in supplier bills and $4,200 of rent going out, leaving roughly $11,000 free. No shortfall expected.";
+  if(/goal|week|sales|today|doing/.test(t))
+    return "Today is a strong day: $3,842.16 in sales across 96 payments, up 18 percent on last Thursday, with the peak between 8 and 10 am. For the week you are at $16,240 of the $20,000 goal, 81 percent, with two days left. Based on your usual Saturday, Alfie expects the weekend to close the gap.";
+  return "Here is where Maple & Main stands: $3,842.16 in sales today across 96 payments, $412.66 of HST set aside in Sense Save, and a payout of $3,611.58 landing tomorrow. You are at 81 percent of the $20,000 weekly goal. Ask me about cash position, fees, tax, or whether you can afford something, and I will run it against these numbers.";
+}
+function postAlfieThread(q){
+  if(!alfieThread || !q) return;
+  const u = document.createElement("div");
+  u.className = "alfie-msg user"; u.textContent = q;
+  alfieThread.appendChild(u);
+  const a = document.createElement("div");
+  a.className = "alfie-msg bot"; a.textContent = alfieAnswer(q);
+  alfieThread.appendChild(a);
+  alfieThread.scrollTop = alfieThread.scrollHeight;
+}
+function submitAlfieAsk(input, openDrawer){
+  if(!input) return;
+  const q = input.value.trim(); if(!q) return;
+  input.value = "";
+  if(openDrawer) openAlfieDrawer();
+  postAlfieThread(q);
+}
+const railAskInput = $("#alfie-ask-input");
+const railAskSend = $("#alfie-ask-send");
+if(railAskSend) railAskSend.addEventListener("click", () => submitAlfieAsk(railAskInput, true));
+if(railAskInput) railAskInput.addEventListener("keydown", e => { if(e.key === "Enter") submitAlfieAsk(railAskInput, true); });
+const drawerAskInput = $("#alfie-drawer-input");
+const drawerAskSend = $("#alfie-drawer-send");
+if(drawerAskSend) drawerAskSend.addEventListener("click", () => submitAlfieAsk(drawerAskInput, false));
+if(drawerAskInput) drawerAskInput.addEventListener("keydown", e => { if(e.key === "Enter") submitAlfieAsk(drawerAskInput, false); });
+$$(".alfie-chip").forEach(chip => chip.addEventListener("click", () => {
+  openAlfieDrawer();
+  postAlfieThread(chip.textContent.trim());
+}));
