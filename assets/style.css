@@ -470,7 +470,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 }
 
 /* ---------- round 2 additions ---------- */
-.alfie-label{font-family:var(--font-d);font-weight:800;font-size:11px;letter-spacing:.14em;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.alfie-label{font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.14em;color:#565D66;flex:none}
 .side-alfie .alfie-label{display:block;margin-bottom:3px}
 .alfie-title .alfie-label{font-size:12px}
 .chat-head .alfie-label{font-size:12px}
