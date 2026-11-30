@@ -497,3 +497,21 @@ $$(".alfie-chip").forEach(chip => chip.addEventListener("click", () => {
   openAlfieDrawer();
   postAlfieThread(chip.textContent.trim());
 }));
+
+/* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
+const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", settings:"Settings"};
+$$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
+  e.preventDefault();
+  const name = link.dataset.dashLink;
+  $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.toggle("active", l === link));
+  $$("#view-dashboard .dash-screen").forEach(sc => { sc.hidden = sc.dataset.screen !== name; });
+  const h2 = $("#view-dashboard .dash-head h2");
+  if(h2 && DASH_TITLES[name]) h2.textContent = DASH_TITLES[name];
+}));
+const settingsSave = $("#settings-save");
+if(settingsSave) settingsSave.addEventListener("click", () => {
+  const original = "Save changes";
+  settingsSave.textContent = "Saved ✓";
+  settingsSave.disabled = true;
+  setTimeout(() => { settingsSave.textContent = original; settingsSave.disabled = false; }, 1600);
+});
