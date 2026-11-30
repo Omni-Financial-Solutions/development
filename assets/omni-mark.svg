@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Omni mark">
-  <title>Omni mark</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="OMNI mark">
+  <title>OMNI mark</title>
   <defs>
     <linearGradient id="omni-grad-mark" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#6E7680"/><stop offset=".52" stop-color="#9AA3AD"/><stop offset="1" stop-color="#565D66"/>
     </linearGradient>
   </defs>
   <rect width="72" height="72" rx="18" fill="url(#omni-grad-mark)"/>
-  <text x="36" y="51" text-anchor="middle" font-family="'Lobster Two','Brush Script MT',cursive" font-weight="700" font-style="italic" font-size="44" fill="#FFFFFF">o</text>
+  <text x="36" y="52" text-anchor="middle" font-family="'Baloo 2','Arial Rounded MT Bold',sans-serif" font-weight="800" font-size="42" fill="#FFFFFF">O</text>
 </svg>
