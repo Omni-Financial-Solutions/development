@@ -5,5 +5,5 @@
       <stop offset="0" stop-color="#767E88"/><stop offset=".52" stop-color="#5F6771"/><stop offset="1" stop-color="#4E565F"/>
     </linearGradient>
   </defs>
-  <text x="110" y="47" text-anchor="middle" font-family="'Yellowtail','Brush Script MT',cursive" font-size="52" fill="url(#omni-grad-word)">omni</text>
+  <text x="110" y="47" text-anchor="middle" font-family="'Lobster Two','Brush Script MT',cursive" font-weight="700" font-style="italic" font-size="46" fill="url(#omni-grad-word)">omni</text>
 </svg>

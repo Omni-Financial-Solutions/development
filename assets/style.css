@@ -3,7 +3,7 @@
    Outfit (display) · Inter (body) · JetBrains Mono (data)
    Ink #0B0E11 · Paper #FBFBF9 · Accent: metallic silver gradient
    ============================================================ */
-.omni-wordmark{font-family:'Yellowtail',cursive;font-weight:400;font-size:38px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}.omni-wordmark.sm{font-size:28px}.omni-wordmark.lg{font-size:54px}
+.omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}.omni-wordmark.sm{font-size:25px}.omni-wordmark.lg{font-size:47px}
 :root{
   --ink:#0B0E11; --ink-2:#171C20; --ink-soft:#333A40; --muted:#3C4147;
   --paper:#FBFBF9; --paper-2:#F1F1EC; --card:#FFFFFF;
@@ -556,7 +556,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 @media(max-width:1080px){.steps-grid,.testi-grid{grid-template-columns:1fr}.renpay-panel{grid-template-columns:1fr}.gallery-band{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.gallery-band{grid-template-columns:1fr 1fr}.gallery-band img{height:150px}}
 
-.topbar .omni-wordmark{font-size:33px}
+.topbar .omni-wordmark{font-size:29px}
 
 .seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .seg-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px}

@@ -2,8 +2,9 @@
   <title>Omni mark</title>
   <defs>
     <linearGradient id="omni-grad-mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#767E88"/><stop offset=".3" stop-color="#C6CCD3"/><stop offset=".55" stop-color="#5F6771"/><stop offset=".78" stop-color="#B7BFC8"/><stop offset="1" stop-color="#4E565F"/>
+      <stop offset="0" stop-color="#6E7680"/><stop offset=".52" stop-color="#9AA3AD"/><stop offset="1" stop-color="#565D66"/>
     </linearGradient>
   </defs>
-  <text x="36" y="54" text-anchor="middle" font-family="'Yellowtail','Brush Script MT',cursive" font-size="58" fill="url(#omni-grad-mark)">o</text>
+  <rect width="72" height="72" rx="18" fill="url(#omni-grad-mark)"/>
+  <text x="36" y="51" text-anchor="middle" font-family="'Lobster Two','Brush Script MT',cursive" font-weight="700" font-style="italic" font-size="44" fill="#FFFFFF">o</text>
 </svg>
