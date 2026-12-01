@@ -789,9 +789,9 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 @media(max-width:860px){.page-split{grid-template-columns:1fr}.page-split.flip>img{order:0}.step-row,.journey-grid,.stat-band{grid-template-columns:1fr}.page-photo{height:230px}}
 
 /* ---------- round 10: layout breathing room + no-wrap labels ---------- */
-/* Marketing page only: a little less empty space at the sides (1240px to 1440px) */
-#view-marketing .wrap{max-width:1440px}
-#view-marketing .mkt-nav{max-width:1440px}
+/* Marketing measure matched to Square About: 1400px content column (1456px incl. the 28px wrap padding each side) */
+#view-marketing .wrap{max-width:1456px}
+#view-marketing .mkt-nav{max-width:1456px}
 /* Dashboard + Billing: keep table cells and labels on one line; panels scroll internally if needed */
 #view-dashboard .tx-table th,#view-dashboard .tx-table td,
 #view-billing .tx-table th,#view-billing .tx-table td{white-space:nowrap}
@@ -803,10 +803,10 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 #view-dashboard .kpi-card>span,#view-billing .kpi-card>span{white-space:nowrap}
 
 /* ---------- round 11: wider dedicated pages + nothing slides under the Alfie rail ---------- */
-/* The 14 dedicated pages share the wider measure (1240px to 1360px) */
+/* The 14 dedicated pages share the same Square measure: 1400px content (1456px incl. padding) */
 #view-pos .wrap,#view-hardware .wrap,#view-pricing .wrap,#view-faq .wrap,#view-segments .wrap,
 #view-saas .wrap,#view-api .wrap,#view-sandbox .wrap,#view-webhooks .wrap,#view-status .wrap,
-#view-biz-food .wrap,#view-biz-retail .wrap,#view-biz-beauty .wrap,#view-biz-services .wrap{max-width:1360px}
+#view-biz-food .wrap,#view-biz-retail .wrap,#view-biz-beauty .wrap,#view-biz-services .wrap{max-width:1456px}
 /* Grid children in the dashboard and billing content columns may shrink below their
    min-content size, so cards stay inside the content column and the rail, which starts
    exactly at its own column edge, never covers them (notably the Latest payments card) */
