@@ -278,7 +278,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--lav-tint);font-family:var(--font-d);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .side-user strong{font-family:var(--font-d);font-size:13.5px;display:block}
 .side-user small{font-size:12px;color:var(--muted)}
-.dash-main{padding:34px clamp(40px,5vw,84px) 50px clamp(14px,2vw,28px);max-width:1180px;width:100%;margin:0 auto 0 0}
+.dash-main{padding:34px clamp(40px,5vw,84px) 50px clamp(14px,2vw,28px);max-width:1180px;width:100%;margin:0 auto 0 max(0px,calc((100% - 1180px)/4));transition:max-width .3s ease}
 .dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
 .dash-head h2{font-size:32px;margin-top:12px}
 .dash-head .eyebrow{margin:0}
@@ -815,3 +815,18 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .dash-content .panel{min-width:0}
 .dash-body{align-items:start}
 .alfie-rail{top:80px}
+
+/* ---------- round 12: dash content halfway back to centre; Alfie expands right ---------- */
+/* .dash-main margin-left (set in the base rule) is a quarter of the free space, computed
+   from the parent width, so the left edge stays anchored in both rail states.
+   Opening Alfie must not shrink the content column: the .dash-main container itself
+   narrows by the rail delta (314px open to 52px collapsed = 262px; 300px rail in the
+   1081-1180 band = 248px) so the layout gives back space on the right instead.
+   The min() with calc(100% - delta) keeps the content width exact even when the
+   parent column, not the 1180px cap, is what limits the open-state width. */
+@media(min-width:1181px){
+  .dash-main:has(.dash-body.alfie-collapsed){max-width:min(918px,calc(100% - 262px))}
+}
+@media(min-width:1081px) and (max-width:1180px){
+  .dash-main:has(.dash-body.alfie-collapsed){max-width:min(932px,calc(100% - 248px))}
+}
