@@ -430,17 +430,17 @@ $$(".insight-dismiss").forEach(btn => btn.addEventListener("click", () => {
   const card = btn.closest(".insight-card"); if(card) card.hidden = true;
 }));
 
-const dashBodyEl = $("#dash-body");
-const alfieCollapseBtn = $("#alfie-collapse-btn");
-if(alfieCollapseBtn && dashBodyEl) alfieCollapseBtn.addEventListener("click", () => dashBodyEl.classList.add("alfie-collapsed"));
-const alfieStripBtn = $("#alfie-strip");
-if(alfieStripBtn && dashBodyEl) alfieStripBtn.addEventListener("click", () => dashBodyEl.classList.remove("alfie-collapsed"));
-
-const billBodyEl = $("#bill-body");
-const billCollapseBtn = $("#bill-alfie-collapse-btn");
-if(billCollapseBtn && billBodyEl) billCollapseBtn.addEventListener("click", () => billBodyEl.classList.add("alfie-collapsed"));
-const billStripBtn = $("#bill-alfie-strip");
-if(billStripBtn && billBodyEl) billStripBtn.addEventListener("click", () => billBodyEl.classList.remove("alfie-collapsed"));
+/* Collapsible Alfie rails: one generic, class-based wiring that covers every rail
+   (café dashboard, billing, and any future one). The collapse button and the strip
+   are looked up inside each .dash-body's own rail, so no rail depends on id bindings. */
+$$(".dash-body").forEach(body => {
+  const rail = body.querySelector(".alfie-rail");
+  if(!rail) return;
+  const collapseBtn = rail.querySelector(".rail-collapse-btn");
+  const stripBtn = rail.querySelector(".rail-strip");
+  if(collapseBtn) collapseBtn.addEventListener("click", () => body.classList.add("alfie-collapsed"));
+  if(stripBtn) stripBtn.addEventListener("click", () => body.classList.remove("alfie-collapsed"));
+});
 
 const alfieDrawer = $("#alfie-drawer");
 const alfieScrim = $("#alfie-scrim");

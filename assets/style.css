@@ -278,12 +278,12 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--lav-tint);font-family:var(--font-d);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .side-user strong{font-family:var(--font-d);font-size:13.5px;display:block}
 .side-user small{font-size:12px;color:var(--muted)}
-.dash-main{padding:34px clamp(36px,4.6vw,68px) 50px clamp(16px,2.4vw,32px);max-width:1180px;width:100%;margin:0 auto 0 0}
+.dash-main{padding:34px clamp(40px,5vw,84px) 50px clamp(14px,2vw,28px);max-width:1180px;width:100%;margin:0 auto 0 0}
 .dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
 .dash-head h2{font-size:32px;margin-top:12px}
 .dash-head .eyebrow{margin:0}
 .dash-head-actions{display:flex;gap:10px}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
 .kpi-card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 30px -14px rgba(11,14,17,.13);display:grid;gap:5px}
 .kpi-card>span{font-size:13px;font-weight:600;color:var(--muted)}
 .kpi-card strong{font-family:var(--font-d);font-size:27px;letter-spacing:-.02em}
@@ -291,7 +291,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .kpi-card small.up{color:var(--accent-dark);font-weight:600}
 .kpi-card.renpay{background:var(--ink);color:#fff}
 .kpi-card.renpay>span,.kpi-card.renpay small{color:#9AA4AC}
-.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
 .panel{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 10px 30px -14px rgba(11,14,17,.13)}
 .panel h3{font-size:17.5px}
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
@@ -638,7 +638,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .dash-body{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:18px;align-items:start}
 .dash-body.alfie-collapsed{grid-template-columns:minmax(0,1fr) 52px}
 .dash-content{min-width:0}
-.alfie-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.alfie-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
 .insight-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:6px;align-content:start;box-shadow:0 8px 22px -14px rgba(11,14,17,.12)}
 .insight-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .insight-state{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -789,9 +789,9 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 @media(max-width:860px){.page-split{grid-template-columns:1fr}.page-split.flip>img{order:0}.step-row,.journey-grid,.stat-band{grid-template-columns:1fr}.page-photo{height:230px}}
 
 /* ---------- round 10: layout breathing room + no-wrap labels ---------- */
-/* Marketing page only: a little less empty space at the sides (1240px to 1360px) */
-#view-marketing .wrap{max-width:1360px}
-#view-marketing .mkt-nav{max-width:1360px}
+/* Marketing page only: a little less empty space at the sides (1240px to 1440px) */
+#view-marketing .wrap{max-width:1440px}
+#view-marketing .mkt-nav{max-width:1440px}
 /* Dashboard + Billing: keep table cells and labels on one line; panels scroll internally if needed */
 #view-dashboard .tx-table th,#view-dashboard .tx-table td,
 #view-billing .tx-table th,#view-billing .tx-table td{white-space:nowrap}
@@ -801,3 +801,17 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 #view-dashboard .payout-row small,#view-billing .payout-row small{white-space:nowrap}
 #view-dashboard .team-hrs{white-space:nowrap}
 #view-dashboard .kpi-card>span,#view-billing .kpi-card>span{white-space:nowrap}
+
+/* ---------- round 11: wider dedicated pages + nothing slides under the Alfie rail ---------- */
+/* The 14 dedicated pages share the wider measure (1240px to 1360px) */
+#view-pos .wrap,#view-hardware .wrap,#view-pricing .wrap,#view-faq .wrap,#view-segments .wrap,
+#view-saas .wrap,#view-api .wrap,#view-sandbox .wrap,#view-webhooks .wrap,#view-status .wrap,
+#view-biz-food .wrap,#view-biz-retail .wrap,#view-biz-beauty .wrap,#view-biz-services .wrap{max-width:1360px}
+/* Grid children in the dashboard and billing content columns may shrink below their
+   min-content size, so cards stay inside the content column and the rail, which starts
+   exactly at its own column edge, never covers them (notably the Latest payments card) */
+.kpi-card,.insight-card,.dash-screen{min-width:0}
+.dash-grid>*{min-width:0}
+.dash-content .panel{min-width:0}
+.dash-body{align-items:start}
+.alfie-rail{top:80px}
