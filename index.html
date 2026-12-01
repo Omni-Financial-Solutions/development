@@ -63,8 +63,8 @@
       <div class="mkt-dd">
         <button class="mkt-dd-btn" aria-haspopup="true" aria-expanded="false">Products <span class="dd-caret">▾</span></button>
         <div class="mkt-dd-panel">
-          <a class="dd-item" href="#products"><strong>Point of sale</strong></a>
-          <a class="dd-item" href="#hardware"><strong>Hardware</strong></a>
+          <button class="dd-item" data-view-link="pos"><strong>Point of sale</strong></button>
+          <button class="dd-item" data-view-link="hardware"><strong>Hardware</strong></button>
           <button class="dd-item" data-view-link="checkout"><strong>Online checkout</strong></button>
           <button class="dd-item" data-view-link="dashboard"><strong>Dashboard</strong></button>
           <button class="dd-item" data-view-link="terminal"><strong>Terminal</strong></button>
@@ -74,34 +74,34 @@
       <div class="mkt-dd">
         <button class="mkt-dd-btn" aria-haspopup="true" aria-expanded="false">Business types <span class="dd-caret">▾</span></button>
         <div class="mkt-dd-panel">
-          <a class="dd-item" href="#business-types" data-bt-link="food"><strong>Food &amp; beverage</strong></a>
-          <a class="dd-item" href="#business-types" data-bt-link="retail"><strong>Retail</strong></a>
-          <a class="dd-item" href="#business-types" data-bt-link="beauty"><strong>Beauty &amp; wellness</strong></a>
-          <a class="dd-item" href="#business-types" data-bt-link="services"><strong>Professional services</strong></a>
+          <button class="dd-item" data-view-link="biz-food"><strong>Food &amp; beverage</strong></button>
+          <button class="dd-item" data-view-link="biz-retail"><strong>Retail</strong></button>
+          <button class="dd-item" data-view-link="biz-beauty"><strong>Beauty &amp; wellness</strong></button>
+          <button class="dd-item" data-view-link="biz-services"><strong>Professional services</strong></button>
         </div>
       </div>
       <div class="mkt-dd">
         <button class="mkt-dd-btn" aria-haspopup="true" aria-expanded="false">Developers <span class="dd-caret">▾</span></button>
         <div class="mkt-dd-panel">
-          <a class="dd-item" href="#developers"><strong>API overview</strong></a>
-          <a class="dd-item" href="#saas-billing"><strong>SaaS &amp; AI billing</strong></a>
+          <button class="dd-item" data-view-link="api"><strong>API overview</strong></button>
+          <button class="dd-item" data-view-link="saas"><strong>SaaS &amp; AI billing</strong></button>
           <button class="dd-item" data-view-link="billing"><strong>Billing screen</strong></button>
           <button class="dd-item" data-view-link="console"><strong>Developer Console</strong></button>
         </div>
       </div>
-      <a class="mkt-plain" href="#pricing">Pricing</a>
+      <button class="mkt-plain" data-view-link="pricing">Pricing</button>
       <div class="mkt-dd">
         <button class="mkt-dd-btn" aria-haspopup="true" aria-expanded="false">Company <span class="dd-caret">▾</span></button>
         <div class="mkt-dd-panel">
           <a class="dd-item" href="#alfie"><strong>Alfie</strong></a>
-          <a class="dd-item" href="#segments"><strong>Segments</strong></a>
+          <button class="dd-item" data-view-link="segments"><strong>Segments</strong></button>
           <a class="dd-item" href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener"><strong>Renda Banking</strong></a>
-          <a class="dd-item" href="#faq"><strong>FAQ</strong></a>
+          <button class="dd-item" data-view-link="faq"><strong>FAQ</strong></button>
         </div>
       </div>
     </div>
     <div class="mkt-nav-cta">
-      <a class="link-quiet" href="#pricing">See pricing</a>
+      <button class="link-quiet" data-view-link="pricing">See pricing</button>
       <button class="btn btn-grad btn-sm" data-view-link="checkout">Get started</button>
     </div>
   </nav>
@@ -485,10 +485,10 @@ checkout.paymentMethods([
   <footer class="mkt-footer wrap">
     <div class="foot-brand"><span class="omni-wordmark" role="img" aria-label="OMNI">omni</span><span>Omni Financial Solutions · The payments side of Renda · Built by Renda Financial Technologies, Inc.</span></div>
     <div class="foot-cols">
-      <div><h4>Products</h4><a href="#hardware">Hardware</a><a href="#products">Point of sale</a><button data-view-link="checkout">Online checkout</button><button data-view-link="terminal">Terminal</button></div>
-      <div><h4>Business types</h4><a href="#business-types">Food &amp; beverage</a><a href="#business-types">Retail</a><a href="#business-types">Beauty</a><a href="#business-types">Services</a></div>
-      <div><h4>Developers</h4><a href="#developers">API reference</a><a href="#developers">Sandbox</a><a href="#developers">Webhooks</a><a href="#developers">Status</a></div>
-      <div><h4>Company</h4><a href="#alfie">Alfie</a><a href="#pricing">Pricing</a><a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a><span>RenPay</span></div>
+      <div><h4>Products</h4><button data-view-link="hardware">Hardware</button><button data-view-link="pos">Point of sale</button><button data-view-link="checkout">Online checkout</button><button data-view-link="terminal">Terminal</button></div>
+      <div><h4>Business types</h4><button data-view-link="biz-food">Food &amp; beverage</button><button data-view-link="biz-retail">Retail</button><button data-view-link="biz-beauty">Beauty</button><button data-view-link="biz-services">Services</button></div>
+      <div><h4>Developers</h4><button data-view-link="api">API reference</button><button data-view-link="sandbox">Sandbox</button><button data-view-link="webhooks">Webhooks</button><button data-view-link="status">Status</button></div>
+      <div><h4>Company</h4><a href="#alfie">Alfie</a><button data-view-link="pricing">Pricing</button><a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a><span>RenPay</span></div>
     </div>
     <p class="fineprint">Omni is a concept build. Payments are processed by licensed partners; deposits are held by Renda’s banking partner. Nothing on this page is a live offer.</p>
   </footer>
@@ -1169,6 +1169,665 @@ checkout.paymentMethods([
           <p class="panel-note">Failed deliveries retry for 72 hours with backoff. Alfie flags endpoints that keep failing before your customers notice.</p>
         </article>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ==================== PAGE: POINT OF SALE =================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-pos">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Point of sale</span>
+      <h1>The till that runs the whole day</h1>
+      <p>Omni Point of Sale is the software on every Omni device. Ring up sales, split bills, take tips, keep selling when the internet drops, and let Alfie reconcile it all before you close.</p>
+    </div>
+    <div class="page-grid">
+      <article class="feat-card"><span class="p-ico">▦</span><h3>Sell in person, anywhere</h3><p>Counter, tableside, market stall or doorstep. Cards, tap, wallets, Interac and RenPay QR, all from the same sale screen.</p></article>
+      <article class="feat-card"><span class="p-ico">÷</span><h3>Split bills without the maths</h3><p>Split by item, by person or evenly across the table. Each guest pays their share their own way, and the bill closes itself.</p></article>
+      <article class="feat-card"><span class="p-ico">%</span><h3>Tips, handled fairly</h3><p>Suggested tip amounts on the customer screen, pooled or per staff member, reported cleanly at payout time.</p></article>
+      <article class="feat-card"><span class="p-ico">⇅</span><h3>Offline mode</h3><p>Lose the connection, keep the line moving. Sales queue safely on the device and sync the moment you are back online.</p></article>
+      <article class="feat-card"><span class="p-ico">▤</span><h3>Receipts your way</h3><p>Print, email or text. Digital receipts carry your loyalty offer and a RenPay link for next time.</p></article>
+      <article class="feat-card"><span class="p-ico">✓</span><h3>Reconciled by Alfie</h3><p>Every sale is matched to its payment and payout automatically. End of day is a glance, not a spreadsheet.</p></article>
+    </div>
+    <div class="try-strip">
+      <div><h3>This is a working till. Try it live.</h3><p>The Terminal view is the real Omni Register screen. Build a café order, take a card payment or a RenPay QR, and watch Alfie reconcile the receipt.</p></div>
+      <button class="btn btn-grad btn-lg" data-view-link="terminal">Open the Terminal</button>
+    </div>
+    <h2 class="page-sec-title">Runs on</h2>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="mini-row"><div><strong>Omni Register</strong><small>Two screens for busy counters</small></div><span class="mini-price">$999</span></div>
+        <div class="mini-row"><div><strong>Omni Terminal</strong><small>All-in-one, counter or table</small></div><span class="mini-price">$399</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>Pocket reader for on the go</small></div><span class="mini-price">$69</span></div>
+      </article>
+      <article class="feat-card"><h3>The full lineup</h3><p>Seven ways to take a payment, from a full register to your own phone. See specs, monthly options and what is in the box for each device.</p><div><button class="btn btn-dark" data-view-link="hardware">Browse hardware</button></div></article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Start selling today.<br>Let Alfie handle tomorrow.</h2>
+      <p>Create an account in minutes and take your first payment, card or RenPay, the same day.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="checkout">Get started</button><button class="btn btn-ghost-light btn-lg" data-view-link="terminal">Try the terminal</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ====================== PAGE: HARDWARE ====================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-hardware">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Hardware</span>
+      <h1>Every device in the lineup</h1>
+      <p>Free point-of-sale software on every device. No rental fees, no locked contracts. Buy outright or spread it over 12 months.</p>
+    </div>
+    <div class="hw-grid">
+      <article class="hw-card"><span class="hw-tag">Best for counters</span><h3>Omni Register</h3><p>Two screens: yours runs the sale, theirs checks out fast, with RenPay QR built into the customer display.</p><ul class="check-list"><li>Dual screens: 15.6in staff, 10.1in customer</li><li>Wi-Fi, Ethernet and 4G backup</li><li>Tap, chip, swipe, wallets, Interac, RenPay QR</li><li>Built-in receipt printer</li></ul><div class="hw-price"><strong>$999</strong><span>or $84/mo over 12 months</span></div></article>
+      <article class="hw-card"><span class="hw-tag">Best for tableside</span><h3>Omni Terminal</h3><p>The all-in-one terminal with receipt printing, for the counter or the table.</p><ul class="check-list"><li>5.5in touchscreen with PIN on glass</li><li>Wi-Fi and 4G, works anywhere in the building</li><li>Tap, chip, wallets, Interac, RenPay QR</li><li>Battery: a full shift, about 12 hours</li></ul><div class="hw-price"><strong>$399</strong><span>or $34/mo over 12 months</span></div></article>
+      <article class="hw-card"><span class="hw-tag">Best for tablet POS</span><h3>Omni Stand</h3><p>The swivelling stand that turns a tablet into a full point of sale.</p><ul class="check-list"><li>Fits most 10 to 13in tablets</li><li>Swivels 180 degrees for customer checkout</li><li>Pairs with Omni Reader or Tap on Phone</li><li>Countertop or wall mount options</li></ul><div class="hw-price"><strong>$249</strong><span>or $21/mo over 12 months</span></div></article>
+      <article class="hw-card"><span class="hw-tag">Best on the go</span><h3>Omni Reader</h3><p>The pocket reader for every tap and insert, at markets, on site and on the go.</p><ul class="check-list"><li>Pocket size, 90 grams</li><li>Bluetooth pairing with the Omni app</li><li>Tap, chip, wallets, Interac</li><li>Battery: about a week of market days</li></ul><div class="hw-price"><strong>$69</strong><span>first reader free for new sellers</span></div></article>
+      <article class="hw-card"><h3>Omni Handheld</h3><p>A lighter terminal your team carries all shift, with ordering built in.</p><ul class="check-list"><li>5in touchscreen, one-hand friendly</li><li>Wi-Fi and 4G</li><li>Ordering and bill splitting built in</li><li>Battery: about 10 hours</li></ul><div class="hw-price"><strong>$329</strong><span>or $28/mo over 12 months</span></div></article>
+      <article class="hw-card"><h3>Omni Kiosk</h3><p>Self-serve ordering and payment for busy counters and quick-service lines.</p><ul class="check-list"><li>21.5in customer touchscreen</li><li>Countertop, wall or floor stand mounting</li><li>Built-in receipt printer</li><li>Menu and ordering software included</li></ul><div class="hw-price"><strong>$1,299</strong><span>or $108/mo over 12 months</span></div></article>
+      <article class="hw-card"><h3>Omni Tap on Phone</h3><p>No hardware at all. Your phone becomes the terminal, RenPay QR included.</p><ul class="check-list"><li>Works on recent iPhone and Android phones</li><li>Tap on phone, wallets, RenPay QR</li><li>No reader, no rental, no shipping wait</li><li>Unlimited devices on one account</li></ul><div class="hw-price"><strong>$0</strong><span>included with every account</span></div></article>
+    </div>
+    <p class="fineprint">Omni devices are certified terminals from our processing partner, branded OMNI and running Omni software, so payments and PCI stay with licensed processors, not on your counter.</p>
+    <div class="cta-card page-cta">
+      <h2>See the Register take a payment</h2>
+      <p>The Terminal view runs the real sale flow, card or RenPay QR, through to an Alfie-reconciled receipt.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Open the Terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="pricing">See pricing</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ====================== PAGE: PRICING ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-pricing">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Pricing</span>
+      <h1>You only pay when you get paid</h1>
+      <p>No monthly processing fees, no setup costs, no hidden charges. Every rate below is the whole rate, in plain language, before you take your first payment.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card"><h3>In person</h3><div class="price-num">2.4% <span>+ 15¢</span></div><p>Per tap, insert or swipe on any Omni device.</p><ul class="check-list"><li>Interac debit: 0.7% + 7¢</li><li>RenPay QR: 1.5%, no per-sale fee</li><li>Offline mode included</li></ul></article>
+      <article class="price-card featured"><span class="hw-tag">Most popular</span><h3>Online</h3><div class="price-num">2.7% <span>+ 30¢</span></div><p>Per online checkout, payment link or invoice payment.</p><ul class="check-list"><li>Omni Checkout included</li><li>Apple Pay and Google Pay</li><li>RenPay for returning customers</li></ul><button class="btn btn-grad" data-view-link="checkout">Try checkout</button></article>
+      <article class="price-card"><h3>Keyed in</h3><div class="price-num">3.2% <span>+ 15¢</span></div><p>Per manually entered card, for phone and remote orders.</p><ul class="check-list"><li>Virtual terminal included</li><li>Fraud screening by Alfie</li><li>Custom rates over $250k / year</li></ul></article>
+    </div>
+    <h2 class="page-sec-title">Every rate, in one place</h2>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Processing rates</h3><small>Per successful payment</small></div>
+        <table class="tx-table"><thead><tr><th>Payment type</th><th class="r">Rate</th></tr></thead>
+        <tbody>
+          <tr><td>In person, card</td><td class="r">2.4% + 15¢</td></tr>
+          <tr><td>Interac debit</td><td class="r">0.7% + 7¢</td></tr>
+          <tr><td>RenPay QR</td><td class="r">1.5%, no per-sale fee</td></tr>
+          <tr><td>Online checkout</td><td class="r">2.7% + 30¢</td></tr>
+          <tr><td>Keyed in</td><td class="r">3.2% + 15¢</td></tr>
+        </tbody></table>
+        <p class="panel-note">SaaS and subscription billing runs on the same rates, plus a platform arrangement set by volume. Enterprise pricing is custom. Talk to us before you scale, not after.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Hardware</h3><small>Outright or 12 months</small></div>
+        <div class="mini-row"><div><strong>Omni Register</strong><small>or $84/mo</small></div><span class="mini-price">$999</span></div>
+        <div class="mini-row"><div><strong>Omni Kiosk</strong><small>or $108/mo</small></div><span class="mini-price">$1,299</span></div>
+        <div class="mini-row"><div><strong>Omni Terminal</strong><small>or $34/mo</small></div><span class="mini-price">$399</span></div>
+        <div class="mini-row"><div><strong>Omni Handheld</strong><small>or $28/mo</small></div><span class="mini-price">$329</span></div>
+        <div class="mini-row"><div><strong>Omni Stand</strong><small>or $21/mo</small></div><span class="mini-price">$249</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>first reader free for new sellers</small></div><span class="mini-price">$69</span></div>
+        <div class="mini-row"><div><strong>Tap on Phone</strong><small>included with every account</small></div><span class="mini-price">$0</span></div>
+      </article>
+    </div>
+    <h2 class="page-sec-title">Included with every account</h2>
+    <div class="page-grid">
+      <article class="feat-card"><h3>Point-of-sale software</h3><p>The full Omni POS on every device, with items, inventory, staff and locations in sync.</p></article>
+      <article class="feat-card"><h3>Dashboard and reports</h3><p>Sales, payouts, customers and cash flow, live, plus Alfie reconciliation on every payment.</p></article>
+      <article class="feat-card"><h3>Next-day payouts</h3><p>Card and online sales land in your Renda Smart Spend account the next business day. RenPay settles instantly.</p></article>
+    </div>
+    <p class="fineprint">Concept pricing shown for this build. Final rates are confirmed at sign-up, in plain language, before you take your first payment. Payments are processed by licensed partners; deposits are held by Renda’s banking partner.</p>
+    <div class="cta-card page-cta">
+      <h2>No monthly fee. Start when you are ready.</h2>
+      <p>Create an account in minutes, order a reader, and take your first payment the same day.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="checkout">Get started</button><button class="btn btn-ghost-light btn-lg" data-view-link="terminal">Try the terminal</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ======================== PAGE: FAQ ========================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-faq">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Questions</span>
+      <h1>Asked by sellers like you</h1>
+      <p>The things businesses ask before they switch to Omni, answered plainly. Anything else, Alfie can usually answer from your own numbers once you are set up.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast do I get my money?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Card and online sales pay out to your Renda Smart Spend account the next business day. RenPay QR sales settle instantly, because they never leave Renda.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need a Renda account to use Omni?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Omni works best with one, because payouts, tax set-asides and Alfie all live there. You can start with Tap on Phone and open the account in the same sign-up.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Who handles PCI and card security?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Our licensed processing partners do. Omni devices are certified terminals from manufacturing partners, branded OMNI and running Omni software, so card data never touches your systems or ours unencrypted.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What does Alfie actually do for my business?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Alfie reconciles every payment to its order, sets HST or GST aside as you sell, forecasts your cash flow for the week ahead, and prepares supplier payments and transfers for your approval.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I use Omni for online sales only?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Yes. Checkout, payment links and invoices need no hardware at all. Add a reader or register later and everything lands in the same dashboard.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What happens if my internet goes down mid-rush?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Offline mode keeps you selling. Payments queue securely on the device and process when the connection returns, and Register and Terminal models with 4G backup switch over on their own.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What hardware do I need to start?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>None, if you do not want any. Tap on Phone turns a compatible phone into a terminal the day you sign up. Most sellers add a Reader for $69, and your first reader is free as a new seller.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Are there contracts or monthly fees?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>No monthly processing fees and no locked contracts. You pay the per-payment rate when you sell, and hardware is yours outright or spread over 12 months. Close the account whenever you like.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How does RenPay QR pricing work?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>RenPay QR sales cost a flat 1.5% with no per-sale fee, because the money moves inside Renda instead of over card rails. It settles instantly, and customers pay from their Renda balance in about six seconds.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can Omni bill my software customers too?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Yes. Subscriptions, usage-based billing, trials, invoices and smart dunning run through the same API and account as your payments. See the SaaS and AI billing page for how it works.</p></div></div>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Still deciding? Run a sale.</h2>
+      <p>The fastest answer is the terminal itself. Build an order and take a payment, no account needed.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Try the terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="pricing">See pricing</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ===================== PAGE: SEGMENTS ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-segments">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Who builds on Omni</span>
+      <h1>From first sale to global volume</h1>
+      <p>One platform, three very different kinds of business. Omni starts where you are and keeps up as the way you get paid changes.</p>
+    </div>
+    <div class="page-stack">
+      <article class="seg-card">
+        <span class="seg-tag">Small and mid-size businesses</span>
+        <h3>The counter, the till and the owner</h3>
+        <p>This is the fight Omni was built for: the cafés, shops, salons and services that big payment platforms serve with generic tools and per-device fees. Omni gives them the full stack, POS, hardware, payouts and a finance layer that does the bookkeeping, at one clear rate.</p>
+        <ul class="check-list">
+          <li>POS and hardware with no monthly processing fees</li>
+          <li>Next-day payouts into Renda, RenPay QR at 1.5%</li>
+          <li>Alfie reconciles, reserves tax and forecasts cash flow</li>
+          <li>Live in a day, no contracts, no rental traps</li>
+        </ul>
+        <button class="btn btn-dark" data-view-link="pos">See the point of sale</button>
+      </article>
+      <article class="seg-card">
+        <span class="seg-tag">Developers · Software, SaaS &amp; AI</span>
+        <h3>Built for recurring revenue</h3>
+        <p>Software, SaaS and AI companies live on subscriptions and usage. Omni handles both, with the developer experience those teams expect: clean APIs, test mode that mirrors production, and webhooks for everything.</p>
+        <ul class="check-list">
+          <li>Subscriptions with trials, proration and plan changes</li>
+          <li>Usage-based billing and metering APIs for AI and compute</li>
+          <li>Smart retries and dunning, with Alfie recovering failed payments</li>
+          <li>Invoices, tax calculation and revenue reports built in</li>
+        </ul>
+        <p class="seg-examples">In the model of <strong>Vercel, Supabase, Linear and Hugging Face</strong>: API-first, usage-priced, global from day one.</p>
+        <div class="hero-ctas"><button class="btn btn-dark" data-view-link="saas">Explore SaaS billing</button><button class="btn btn-ghost-dark" data-view-link="billing">Open the Billing screen</button></div>
+      </article>
+      <article class="seg-card dark">
+        <span class="seg-tag light">Enterprise</span>
+        <h3>Omni for large enterprises</h3>
+        <p>High-volume corporations need more than a checkout: custom billing arrangements, serious fraud prevention, global currency support and financial products on top of payments.</p>
+        <ul class="check-list light">
+          <li>Custom and volume pricing, negotiated billing</li>
+          <li>Advanced fraud prevention and risk controls</li>
+          <li>Multi-currency pricing, settlement and reporting</li>
+          <li>Treasury, payouts and working capital with Renda and Alfie</li>
+        </ul>
+        <p class="seg-examples">The segment of <strong>Hertz, Instacart and Capital One</strong>. Omni reaches this tier on the roadmap below, through enterprise partnerships and volume, and it is designed for from the start.</p>
+        <span class="seg-road">Roadmap: SMB launch · SaaS &amp; platforms · Enterprise</span>
+      </article>
+    </div>
+    <p class="fineprint">Company names describe the segment and its model. They are examples of the type of business, not Omni customers.</p>
+    <div class="cta-card page-cta">
+      <h2>Wherever you start, it is one account</h2>
+      <p>A market stall today, a platform tomorrow. The same Omni account, API keys and payouts carry through.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="checkout">Get started</button><button class="btn btn-ghost-light btn-lg" data-view-link="terminal">Try the terminal</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ==================== PAGE: SAAS & AI ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-saas">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">SaaS &amp; AI billing</span>
+      <h1>Subscriptions and usage billing, through the same API</h1>
+      <p>Software, SaaS and AI companies bill with Omni the same way they take payments: recurring subscriptions, usage-based metering, trials, proration, invoices and smart dunning, all in one integration.</p>
+    </div>
+    <div class="page-cols">
+      <div class="page-stack">
+        <article class="feat-card"><h3>Subscriptions</h3><p>Plans, trials, proration and mid-cycle plan changes handled by the API, not by your billing cron jobs. Upgrades apply instantly, downgrades land at cycle end, and every change is invoiced correctly.</p></article>
+        <article class="feat-card"><h3>Usage metering</h3><p>Send usage events as they happen: API calls, tokens, seats, compute minutes. Omni aggregates them in real time and bills on your schedule, per metric, with thresholds your customers can watch.</p></article>
+        <article class="feat-card"><h3>Dunning, by Alfie</h3><p>Failed payments are retried at the moments cards are most likely to clear, card details are updated automatically where networks allow, and customers get polite, well-timed notices. Alfie recovers 84% of failed payments in this demo data.</p></article>
+        <article class="feat-card"><h3>Invoices and tax</h3><p>Every cycle produces a clean invoice with tax calculated for the customer’s region. Revenue, MRR and churn are reported live in the Billing screen.</p></article>
+      </div>
+      <div class="code-card">
+        <div class="code-label">Create a subscription</div>
+        <pre class="code-body"><code>const sub = await omni.subscriptions.create({
+  customer: "cus_loopwork",
+  plan: "pro",
+  trialDays: 14,
+});</code></pre>
+        <div class="code-label">Report a usage event</div>
+        <pre class="code-body"><code>await omni.usage.record({
+  customer: "cus_loopwork",
+  metric: "api_calls",
+  quantity: 1200,
+});</code></pre>
+        <div class="code-foot"><span>subscription.created · usage.recorded</span><span class="mono">billed automatically</span></div>
+      </div>
+    </div>
+    <div class="saas-chips">
+      <span class="metric-chip"><strong>Real time</strong><small>MRR tracked as it moves</small></span>
+      <span class="metric-chip"><strong>Per second</strong><small>Usage events metered</small></span>
+      <span class="metric-chip"><strong>84% recovered</strong><small>Failed payments, by Alfie</small></span>
+      <span class="metric-chip"><strong>One integration</strong><small>Payments and billing together</small></span>
+    </div>
+    <div class="try-strip">
+      <div><h3>See it running, not just described</h3><p>The Billing screen shows a live SaaS business on Omni: MRR, subscriptions, usage metering and the dunning queue. The Console is where your keys, test requests and webhooks live.</p></div>
+      <div class="hero-ctas"><button class="btn btn-grad btn-lg" data-view-link="billing">Open the Billing screen</button><button class="btn btn-ghost-light btn-lg" data-view-link="console">Developer Console</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ===================== PAGE: API REFERENCE ================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-api">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">API reference</span>
+      <h1>One API for payments and billing</h1>
+      <p>REST endpoints for payments, subscriptions, usage, payouts and webhooks. Authenticate with a bearer key, send an idempotency key with every write, and test everything in the sandbox first.</p>
+    </div>
+    <div class="page-stack">
+      <article class="panel">
+        <div class="panel-head"><h3>Payments</h3><small>Cards, wallets, Interac and RenPay</small></div>
+        <table class="tx-table"><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">POST /v1/payments</td><td>Create and confirm a payment</td></tr>
+          <tr><td class="mono">GET /v1/payments/:id</td><td>Retrieve a payment and its status</td></tr>
+          <tr><td class="mono">GET /v1/payments</td><td>List payments, filterable by status and date</td></tr>
+          <tr><td class="mono">POST /v1/payments/:id/refunds</td><td>Refund a payment, in full or in part</td></tr>
+          <tr><td class="mono">POST /v1/checkout/sessions</td><td>Create a hosted Omni Checkout session</td></tr>
+        </tbody></table>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Subscriptions</h3><small>Recurring billing for SaaS and AI</small></div>
+        <table class="tx-table"><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">POST /v1/subscriptions</td><td>Create a subscription, with trial and proration options</td></tr>
+          <tr><td class="mono">GET /v1/subscriptions/:id</td><td>Retrieve a subscription</td></tr>
+          <tr><td class="mono">POST /v1/subscriptions/:id</td><td>Change plan, pause or resume</td></tr>
+          <tr><td class="mono">DELETE /v1/subscriptions/:id</td><td>Cancel at cycle end or immediately</td></tr>
+          <tr><td class="mono">GET /v1/invoices</td><td>List invoices generated by subscriptions</td></tr>
+        </tbody></table>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Usage</h3><small>Metering for usage-based pricing</small></div>
+        <table class="tx-table"><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">POST /v1/usage</td><td>Record a usage event against a customer and metric</td></tr>
+          <tr><td class="mono">GET /v1/usage/:customer</td><td>Aggregated usage for the current cycle</td></tr>
+          <tr><td class="mono">POST /v1/usage/thresholds</td><td>Set a usage threshold that fires a webhook</td></tr>
+        </tbody></table>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Payouts</h3><small>Money out, to Renda</small></div>
+        <table class="tx-table"><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">GET /v1/payouts</td><td>List payouts and their Renda destinations</td></tr>
+          <tr><td class="mono">GET /v1/payouts/:id</td><td>Retrieve a payout, with its payment breakdown</td></tr>
+          <tr><td class="mono">GET /v1/balance</td><td>Available and pending balances by currency</td></tr>
+        </tbody></table>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Webhooks</h3><small>Event delivery endpoints</small></div>
+        <table class="tx-table"><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">POST /v1/webhook_endpoints</td><td>Register an endpoint and choose its events</td></tr>
+          <tr><td class="mono">GET /v1/webhook_endpoints</td><td>List endpoints and delivery health</td></tr>
+          <tr><td class="mono">POST /v1/webhook_endpoints/:id/rotate_secret</td><td>Rotate the signing secret</td></tr>
+        </tbody></table>
+        <p class="panel-note">Full event types and a sample payload live on the Webhooks page.</p>
+      </article>
+      <div class="page-cols">
+        <article class="panel">
+          <div class="panel-head"><h3>Authentication and idempotency</h3></div>
+          <p class="panel-note" style="margin-top:0">Send your secret key as a bearer token: <span class="mono">Authorization: Bearer omni_live_...</span>. Test keys (<span class="mono">omni_test_</span>) only ever touch the sandbox; live keys move real money and belong server-side only. Every POST accepts an <span class="mono">idempotency_key</span>; retrying with the same key returns the original result instead of charging twice.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>Errors and rate limits</h3></div>
+          <table class="tx-table"><thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">402 card_declined</td><td>The card was declined; no charge made</td></tr>
+            <tr><td class="mono">400 invalid_request</td><td>A parameter failed validation</td></tr>
+            <tr><td class="mono">401 authentication</td><td>Missing or invalid API key</td></tr>
+            <tr><td class="mono">429 rate_limit</td><td>Slow down; limit is 100 req/s test, 1,000 req/s live</td></tr>
+            <tr><td class="mono">409 idempotency_conflict</td><td>Same key, different payload</td></tr>
+          </tbody></table>
+        </article>
+      </div>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Keys in minutes, first call today</h2>
+      <p>Open the Console for your test keys, send a request against the sandbox, and watch it land in the log.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="console">Open the Console</button><button class="btn btn-ghost-light btn-lg" data-view-link="sandbox">Explore the sandbox</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ====================== PAGE: SANDBOX ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-sandbox">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Sandbox</span>
+      <h1>Break things here, not in production</h1>
+      <p>The sandbox mirrors production: same endpoints, same webhooks, same payout timing to a test Renda account. Sandbox data never touches real money, real cards or real customers.</p>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Test keys</h3><small>From the Console</small></div>
+        <div class="key-row"><span class="key-kind">Test</span><code>omni_test_4f8c••••••••••••9d21</code></div>
+        <p class="panel-note">Use test keys anywhere in your integration. Requests made with them run against the sandbox and are labelled Test in the Console, the logs and webhook deliveries.</p>
+        <div class="run-row"><button class="btn btn-grad btn-sm" data-view-link="console">Open the Console in test mode</button></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Test cards</h3><small>Any future expiry, any CVC</small></div>
+        <table class="tx-table"><thead><tr><th>Number</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">4242 4242 4242 4242</td><td><span class="status ok">Succeeds</span></td></tr>
+          <tr><td class="mono">4000 0000 0000 0002</td><td><span class="status warn">Declined</span></td></tr>
+          <tr><td class="mono">4000 0000 0000 9995</td><td><span class="status warn">Insufficient funds</span></td></tr>
+          <tr><td class="mono">RenPay test user @sandbox-renpay</td><td><span class="status ok">Pays instantly</span></td></tr>
+        </tbody></table>
+      </article>
+    </div>
+    <h2 class="page-sec-title">Simulate the awkward moments</h2>
+    <div class="page-grid">
+      <article class="feat-card"><h3>Payment events</h3><p>Trigger a succeeded payment, a decline, a dispute or a refund, and watch the matching webhooks fire.</p><div><span class="chip-btn">payment.succeeded</span> <span class="chip-btn">payment.failed</span></div></article>
+      <article class="feat-card"><h3>Billing events</h3><p>Run a subscription renewal, force a failed renewal into the dunning flow, or fire a usage threshold.</p><div><span class="chip-btn">subscription.updated</span> <span class="chip-btn">usage.threshold</span></div></article>
+      <article class="feat-card"><h3>Payout events</h3><p>Advance the clock to payout day and see the money land in the test Renda account, split by Alfie.</p><div><span class="chip-btn">payout.paid</span></div></article>
+    </div>
+    <p class="fineprint">Sandbox balances, customers and payouts are disposable test data. Nothing in the sandbox can move real money, and test keys are rejected by the live API.</p>
+    <div class="cta-card page-cta">
+      <h2>Your sandbox is already on</h2>
+      <p>Every Omni account ships with test keys. Open the Console, run a request, and watch the log respond.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="console">Open the Console</button><button class="btn btn-ghost-light btn-lg" data-view-link="api">Read the API reference</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ===================== PAGE: WEBHOOKS ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-webhooks">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="page-hero">
+      <span class="eyebrow dark">Webhooks</span>
+      <h1>Know the moment money moves</h1>
+      <p>Omni posts a signed JSON event to your endpoint for every payment, payout and subscription change. Verify the signature, return a 200 quickly, and process the event in the background.</p>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Event types</h3><small>Subscribe per endpoint</small></div>
+        <table class="tx-table"><thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">payment.succeeded</td><td>A payment is confirmed</td></tr>
+          <tr><td class="mono">payment.failed</td><td>A payment is declined or errors</td></tr>
+          <tr><td class="mono">payout.paid</td><td>A payout lands in the Renda account</td></tr>
+          <tr><td class="mono">subscription.updated</td><td>A plan changes, pauses or cancels</td></tr>
+          <tr><td class="mono">usage.threshold</td><td>A customer crosses a usage threshold you set</td></tr>
+        </tbody></table>
+      </article>
+      <div class="page-stack">
+        <article class="feat-card"><h3>Delivery and retries</h3><p>Omni expects a 2xx response within 10 seconds. Failed deliveries retry with backoff for 72 hours, and every attempt is visible in the Console. Alfie flags endpoints that keep failing before your customers notice.</p></article>
+        <article class="feat-card"><h3>Signing secrets</h3><p>Each endpoint has its own signing secret. Omni signs the payload with it; verify the signature before trusting the event. Rotate secrets from the Console or the API, with a 24-hour overlap for the old secret.</p></article>
+      </div>
+    </div>
+    <div class="code-card payload-card">
+      <div class="code-label">Sample payload · payment.succeeded</div>
+      <pre class="code-body"><code>{
+  "id": "evt_9f27c1",
+  "type": "payment.succeeded",
+  "created": "2026-11-26T23:42:08Z",
+  "data": {
+    "payment": "pay_8Kd2xQ",
+    "amount": 4850,
+    "currency": "cad",
+    "customer": "cus_loopwork",
+    "payout": "renda:smart-spend, next day"
+  }
+}</code></pre>
+      <div class="code-foot"><span>Signed · Omni-Signature header</span><span class="mono">retries for 72 hours</span></div>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Watch a webhook fire</h2>
+      <p>Run a test request in the Console and see the event appear in the request log, signed and delivered.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="console">Open the Console</button><button class="btn btn-ghost-light btn-lg" data-view-link="api">API reference</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ====================== PAGE: STATUS ======================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-status">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="status-banner">
+      <span class="status-dot"></span>
+      <div><h2>All systems operational</h2><p>Every Omni service is running normally. Updated just now, Toronto time.</p></div>
+    </div>
+    <article class="panel">
+      <div class="panel-head"><h3>Components</h3><small>Uptime, last 90 days</small></div>
+      <div class="dev-row"><div><strong>Payments API</strong><small>Cards, wallets, Interac, checkout</small></div><span class="status ok">Operational · 99.99%</span></div>
+      <div class="dev-row"><div><strong>Terminals</strong><small>Register, Terminal, Reader, Tap on Phone</small></div><span class="status ok">Operational · 99.98%</span></div>
+      <div class="dev-row"><div><strong>RenPay</strong><small>QR payments inside Renda</small></div><span class="status ok">Operational · 99.99%</span></div>
+      <div class="dev-row"><div><strong>Payouts</strong><small>Next-day payouts to Renda</small></div><span class="status ok">Operational · 99.97%</span></div>
+      <div class="dev-row"><div><strong>Dashboard</strong><small>Omni dashboard and mobile app</small></div><span class="status ok">Operational · 99.98%</span></div>
+      <div class="dev-row"><div><strong>Webhooks</strong><small>Event delivery to your endpoints</small></div><span class="status ok">Operational · 99.96%</span></div>
+      <div class="uptime-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="dim"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="dim"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="panel-note">Payments API uptime, last 30 days. Dimmed bars mark days with a resolved incident below.</p>
+    </article>
+    <h2 class="page-sec-title">Incident history</h2>
+    <div class="page-stack">
+      <article class="feat-card"><h3>Nov 18, 2026 · Webhook delivery delays</h3><p>Webhook deliveries ran up to 40 minutes behind for about two hours while a queue backed up. No events were lost; all delayed events were delivered. Resolved the same evening.</p><div><span class="status ok">Resolved</span></div></article>
+      <article class="feat-card"><h3>Oct 29, 2026 · Terminal connectivity in one region</h3><p>Some terminals on one network partner dropped offline mode sync for roughly 90 minutes. Offline sales were preserved on device and synced once service returned. Resolved the same day.</p><div><span class="status ok">Resolved</span></div></article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Built to stay up at your busiest hour</h2>
+      <p>Offline mode on every device means a network problem never stops a sale. Check back here any time for live service health.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Try the terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="console">Developer Console</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ==================== PAGE: BIZ, FOOD ======================= -->
+<!-- ============================================================ -->
+<section class="view" id="view-biz-food">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="biz-hero">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format&fit=crop" alt="Inside a café">
+      <div class="biz-hero-copy"><span class="eyebrow light">Food &amp; beverage</span><h1>Cafés, restaurants and bars</h1><p>Payments that keep up with the rush, and a finance layer that closes the day for you.</p></div>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Built for service</h3></div>
+        <p style="color:var(--ink-soft);font-size:16px">Counter, table or on the move. Split bills, tips and kitchen routing come standard, and RenPay QR at the counter keeps the line moving when cards are slow.</p>
+        <ul class="check-list" style="margin-top:18px">
+          <li>Tableside and counter payments</li><li>Tips, tabs and bill splitting</li><li>RenPay QR for card-free payment</li>
+        </ul>
+        <div class="stat-block"><strong>450,000+</strong><span>food and beverage sellers run on platforms like Omni globally</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Recommended for food &amp; beverage</h3></div>
+        <div class="mini-row"><div><strong>Omni Register</strong><small>Two screens for the counter rush</small></div><span class="mini-price">$999</span></div>
+        <div class="mini-row"><div><strong>Omni Handheld</strong><small>Ordering and payment at the table</small></div><span class="mini-price">$329</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>Patios, food trucks and market stalls</small></div><span class="mini-price">$69</span></div>
+      </article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Run your next service on Omni</h2>
+      <p>Try the Register flow now, or open checkout to see what your guests see.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Try the terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="checkout">See checkout</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ==================== PAGE: BIZ, RETAIL ===================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-biz-retail">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="biz-hero">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format&fit=crop" alt="A clothing retail store">
+      <div class="biz-hero-copy"><span class="eyebrow light">Retail</span><h1>Retail, from first shop to flagship</h1><p>Every till, pop-up and online order in one inventory, one dashboard, one payout.</p></div>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Built for retail</h3></div>
+        <p style="color:var(--ink-soft);font-size:16px">Every till, pop-up and online order in one inventory. Customers tap, scan RenPay, or check out online, and stock updates itself the moment a sale lands.</p>
+        <ul class="check-list" style="margin-top:18px">
+          <li>Real-time inventory across locations</li><li>Online and in-store, one catalogue</li><li>Returns and exchanges without the paper</li>
+        </ul>
+        <div class="stat-block"><strong>$39 billion+</strong><span>generated by retailers on platforms like Omni annually</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Recommended for retail</h3></div>
+        <div class="mini-row"><div><strong>Omni Register</strong><small>The flagship counter setup</small></div><span class="mini-price">$999</span></div>
+        <div class="mini-row"><div><strong>Omni Stand</strong><small>Tablet POS that spins to the customer</small></div><span class="mini-price">$249</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>Pop-ups, markets and queue busting</small></div><span class="mini-price">$69</span></div>
+      </article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Sell everywhere, stock once</h2>
+      <p>Try the Register flow now, or open checkout to see your online storefront payment.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Try the terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="checkout">See checkout</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ==================== PAGE: BIZ, BEAUTY ===================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-biz-beauty">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="biz-hero">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop" alt="Inside a beauty salon">
+      <div class="biz-hero-copy"><span class="eyebrow light">Beauty &amp; wellness</span><h1>Salons, spas and studios</h1><p>Booking, deposits and checkout in one calm flow, from first appointment to tip.</p></div>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Built for beauty &amp; wellness</h3></div>
+        <p style="color:var(--ink-soft);font-size:16px">Booking, deposits and checkout in one flow. Clients book, pay a deposit by RenPay or card, and tip at the chair, while Alfie keeps the day’s money tidy.</p>
+        <ul class="check-list" style="margin-top:18px">
+          <li>Appointments with deposits built in</li><li>No-show protection on every booking</li><li>Tips and rebooking at checkout</li>
+        </ul>
+        <div class="stat-block"><strong>15 million+</strong><span>appointments booked monthly on platforms like Omni globally</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Recommended for beauty &amp; wellness</h3></div>
+        <div class="mini-row"><div><strong>Omni Stand</strong><small>Front desk tablet POS</small></div><span class="mini-price">$249</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>Checkout and tips at the chair</small></div><span class="mini-price">$69</span></div>
+        <div class="mini-row"><div><strong>Omni Tap on Phone</strong><small>For solo stylists and mobile services</small></div><span class="mini-price">$0</span></div>
+      </article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Bookings that pay for themselves</h2>
+      <p>Try the payment flow now, or open checkout to see a deposit being taken.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="terminal">Try the terminal</button><button class="btn btn-ghost-light btn-lg" data-view-link="checkout">See checkout</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- =================== PAGE: BIZ, SERVICES ==================== -->
+<!-- ============================================================ -->
+<section class="view" id="view-biz-services">
+  <div class="wrap page-wrap">
+    <div class="page-head">
+      <button class="btn btn-ghost-dark btn-sm" data-view-link="marketing">← Back to home</button>
+      <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span>
+    </div>
+    <div class="biz-hero">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop" alt="A modern professional office">
+      <div class="biz-hero-copy"><span class="eyebrow light">Professional services</span><h1>Professional services and invoices</h1><p>Quotes, invoices and payment links that get paid faster, and reconcile themselves.</p></div>
+    </div>
+    <div class="page-cols">
+      <article class="panel">
+        <div class="panel-head"><h3>Built for professional services</h3></div>
+        <p style="color:var(--ink-soft);font-size:16px">Send an invoice, a payment link or a quote, and get paid by card, Interac or RenPay. Alfie chases late payers politely and reconciles every payment to its invoice.</p>
+        <ul class="check-list" style="margin-top:18px">
+          <li>Invoices and payment links in seconds</li><li>Card, Interac and RenPay on every invoice</li><li>Automatic reminders and reconciliation</li>
+        </ul>
+        <div class="stat-block"><strong>$93 billion+</strong><span>paid with invoices on platforms like Omni globally</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Recommended for professional services</h3></div>
+        <div class="mini-row"><div><strong>Omni Tap on Phone</strong><small>On-site payments, no hardware</small></div><span class="mini-price">$0</span></div>
+        <div class="mini-row"><div><strong>Omni Reader</strong><small>For client meetings and site visits</small></div><span class="mini-price">$69</span></div>
+        <div class="mini-row"><div><strong>Omni Terminal</strong><small>A proper counter for the office</small></div><span class="mini-price">$399</span></div>
+      </article>
+    </div>
+    <div class="cta-card page-cta">
+      <h2>Get the invoice paid, not just sent</h2>
+      <p>Open checkout to see what your client sees when an invoice lands, or try the terminal for in-person work.</p>
+      <div class="hero-ctas center"><button class="btn btn-grad btn-lg" data-view-link="checkout">See checkout</button><button class="btn btn-ghost-light btn-lg" data-view-link="terminal">Try the terminal</button></div>
     </div>
   </div>
 </section>

@@ -5,7 +5,7 @@ const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 const money = n => "$" + n.toFixed(2);
 
 /* ---------- (a) View switching ---------- */
-const VIEWS = ["marketing","dashboard","terminal","checkout","billing","console"];
+const VIEWS = ["marketing","dashboard","terminal","checkout","billing","console","pos","hardware","pricing","faq","segments","saas","api","sandbox","webhooks","status","biz-food","biz-retail","biz-beauty","biz-services"];
 const glider = $(".vt-glider");
 function moveGlider(btn){
   if(!btn || !glider) return;
