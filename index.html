@@ -285,7 +285,7 @@
     </div>
   </div>
 
-  <!-- ALFIE -->
+  <!-- Alfie -->
   <div class="section wrap" id="alfie">
     <div class="alfie-panel">
       <div class="alfie-copy">
@@ -300,7 +300,7 @@
         </ul>
       </div>
       <div class="alfie-chat">
-        <div class="chat-head"><span class="alfie-label">ALFIE</span><div><strong>Alfie</strong><small>Watching today’s payments</small></div><span class="chat-live">Live</span></div>
+        <div class="chat-head"><div><strong>Alfie</strong><small>Watching today’s payments</small></div><span class="chat-live">Live</span></div>
         <div class="chat-msg alfie"><p>Today is tracking 18% ahead of your usual Thursday. I have set aside <strong>$412.66</strong> in HST and matched all 96 payments.</p><time>Just now · working live</time></div>
         <div class="chat-msg alfie"><p>Your bean supplier invoice ($1,240) is due tomorrow. Your payout covers it with $2,180 to spare. Want me to schedule it?</p>
           <div class="chat-actions"><button class="chip-btn grad" data-alfie-approve>Schedule payment</button><button class="chip-btn ghost">Not now</button><span class="fc-done" hidden>Scheduled ✓</span></div></div>
@@ -510,7 +510,7 @@ checkout.paymentMethods([
         <span class="nav-group">Grow</span>
         <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><a href="#" data-dash-link="reports">Reports</a><a href="#" data-dash-link="settings">Settings</a>
       </nav>
-      <div class="side-alfie"><div><span class="alfie-label">ALFIE</span><strong>Alfie is on</strong><small>Reconciling, reserving tax and preparing payouts as you sell.</small></div></div>
+      <div class="side-alfie"><div><strong>Alfie is on</strong><small>Reconciling, reserving tax and preparing payouts as you sell.</small></div></div>
       <div class="side-user"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner</small></div></div>
     </aside>
 
@@ -532,19 +532,19 @@ checkout.paymentMethods([
 
       <div class="alfie-insights">
         <article class="insight-card">
-          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Done</span></div>
+          <div class="insight-card-head"><span class="insight-state">Done</span></div>
           <strong>HST set aside</strong>
           <p class="insight-amt">$412.66</p>
           <p>Reserved in Sense Save from today’s sales, sale by sale. Nothing for you to do.</p>
         </article>
         <article class="insight-card">
-          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Updated</span></div>
+          <div class="insight-card-head"><span class="insight-state">Updated</span></div>
           <strong>Payout forecast</strong>
           <p class="insight-amt">$3,611.58</p>
           <p>Tomorrow’s payout to Renda Smart Spend, updated after the evening rush.</p>
         </article>
         <article class="insight-card">
-          <div class="insight-card-head"><span class="alfie-label">ALFIE</span><span class="insight-state">Ready for you</span></div>
+          <div class="insight-card-head"><span class="insight-state">Ready for you</span></div>
           <strong>Payroll is prepared</strong>
           <p class="insight-amt">$2,860.00</p>
           <p>Friday payroll for 4 staff is calculated and ready. Tomorrow’s payout covers it in full.</p>
@@ -869,7 +869,7 @@ checkout.paymentMethods([
 
     <aside class="panel alfie-rail" id="alfie-rail" aria-label="Alfie">
       <div class="rail-head">
-        <div class="alfie-title"><span class="alfie-label">ALFIE</span><h3>Alfie</h3><span class="nav-badge" id="alfie-badge" title="Prepared actions waiting for you">2</span></div>
+        <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="alfie-badge" title="Prepared actions waiting for you">2</span></div>
         <div class="rail-head-actions"><button class="rail-btn alfie-open-btn">Expand</button><button class="rail-btn" id="alfie-collapse-btn" aria-label="Collapse Alfie panel">›</button></div>
       </div>
       <button class="rail-strip" id="alfie-strip" aria-label="Expand Alfie panel">
@@ -1035,7 +1035,7 @@ checkout.paymentMethods([
         <span class="nav-group">Manage</span>
         <a href="#">Customers</a><a href="#">Dunning <span class="nav-badge">3</span></a><a href="#">Plans</a><a href="#">Settings</a>
       </nav>
-      <div class="side-alfie"><div><span class="alfie-label">ALFIE</span><strong>Alfie is recovering revenue</strong><small>Retrying failed payments and updating expired cards as you bill.</small></div></div>
+      <div class="side-alfie"><div><strong>Alfie is recovering revenue</strong><small>Retrying failed payments and updating expired cards as you bill.</small></div></div>
       <div class="side-user"><span class="avatar">SR</span><div><strong>Sana Rao</strong><small>Founder</small></div></div>
     </aside>
 
@@ -1045,6 +1045,8 @@ checkout.paymentMethods([
         <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="console">Developer Console</button><button class="btn btn-dark btn-sm">New plan</button></div>
       </div>
 
+      <div class="dash-body" id="bill-body">
+      <div class="dash-content">
       <div class="kpi-row">
         <article class="kpi-card"><span>Monthly recurring revenue</span><strong>$48,290</strong><small class="up">↑ 12.4% vs October</small></article>
         <article class="kpi-card"><span>Active subscriptions</span><strong>1,284</strong><small>96 on free trials</small></article>
@@ -1082,7 +1084,7 @@ checkout.paymentMethods([
         </article>
 
         <article class="panel">
-          <div class="panel-head"><h3>Dunning</h3><span class="alfie-label">ALFIE AT WORK</span></div>
+          <div class="panel-head"><h3>Dunning</h3><small>Alfie at work</small></div>
           <div class="dun-row"><p><strong>Atlas Robotics · $612</strong><small>Card declined, Nov 24. Alfie found a newer card on file.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
           <div class="dun-row"><p><strong>Beacon Legal · $290</strong><small>Card expired. Alfie emailed a one-tap update link.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve reminder</button><span class="fc-done" hidden>Reminder sent ✓</span></div></div>
           <div class="dun-row"><p><strong>Kiln &amp; Co · $145</strong><small>Insufficient funds. Best retry window: payday, Nov 28.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve smart retry</button><span class="fc-done" hidden>Retry set for Nov 28 ✓</span></div></div>
@@ -1096,6 +1098,35 @@ checkout.paymentMethods([
           <div class="payout-row"><div><strong>INV-2212 · Atlas Robotics</strong><small>Usage only · Payment failed</small></div><span class="status warn">In dunning</span></div>
           <div class="payout-row"><div><strong>INV-2211 · Helios Health</strong><small>Pro plan · Annual discount applied</small></div><span class="status pend">Sent</span></div>
         </article>
+      </div>
+      </div>
+
+    <aside class="panel alfie-rail" id="bill-alfie-rail" aria-label="Alfie for billing">
+      <div class="rail-head">
+        <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="bill-alfie-badge" title="Billing items waiting for you">2</span></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-context="billing">Expand</button><button class="rail-btn" id="bill-alfie-collapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+      </div>
+      <button class="rail-strip" id="bill-alfie-strip" aria-label="Expand Alfie panel">
+        <span class="strip-chev">‹</span>
+        <span class="strip-label">ALFIE</span>
+        <span class="nav-badge">2</span>
+      </button>
+      <div class="rail-scroll">
+        <div class="insight"><p><strong>Atlas Robotics is ready to retry.</strong> $612 card payment failed on Nov 24, and Alfie found a newer card on file. One approval and the retry goes out today.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
+        <div class="insight"><p><strong>Recovered $1,940 of $2,314.</strong> Alfie has brought back 84% of this month's failed payments for Loopwork. $374 is still in dunning across 3 invoices.</p></div>
+        <div class="insight"><p><strong>Usage is outrunning the forecast.</strong> $18,940 metered for November, with API calls peaking at 5.6M in a day. MRR is $48,290, up 12.4% on October.</p></div>
+        <div class="alfie-feed">
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie sent Beacon Legal a one-tap card update link</p><time>18 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie rated 42.8M API events against November plans</p><time>1 hr ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie set the Kiln &amp; Co retry for payday, Nov 28</p><time>2 hrs ago</time></div>
+        </div>
+      </div>
+      <div class="rail-ask">
+        <label for="bill-alfie-ask-input">Ask Alfie</label>
+        <div class="ask-row"><input id="bill-alfie-ask-input" type="text" placeholder="Ask about billing…" autocomplete="off"><button class="btn btn-grad btn-sm" id="bill-alfie-ask-send">Send</button></div>
+        <button class="ask-expand alfie-open-btn" data-alfie-context="billing">Open the full conversation</button>
+      </div>
+    </aside>
       </div>
     </div>
   </div>
@@ -2045,10 +2076,10 @@ checkout.paymentMethods([
 <div class="alfie-scrim" id="alfie-scrim" hidden></div>
 <aside class="alfie-drawer" id="alfie-drawer" aria-label="Ask Alfie" aria-hidden="true">
   <div class="drawer-head">
-    <div class="alfie-title"><span class="alfie-label">ALFIE</span><h3>Ask Alfie</h3></div>
+    <div class="alfie-title"><h3>Ask Alfie</h3></div>
     <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
   </div>
-  <div class="alfie-chips">
+  <div class="alfie-chips" id="alfie-chips">
     <button class="alfie-chip">Can we afford a second barista in December?</button>
     <button class="alfie-chip">What is our cash position next Friday?</button>
     <button class="alfie-chip">Why were card fees higher this week?</button>

@@ -436,6 +436,12 @@ if(alfieCollapseBtn && dashBodyEl) alfieCollapseBtn.addEventListener("click", ()
 const alfieStripBtn = $("#alfie-strip");
 if(alfieStripBtn && dashBodyEl) alfieStripBtn.addEventListener("click", () => dashBodyEl.classList.remove("alfie-collapsed"));
 
+const billBodyEl = $("#bill-body");
+const billCollapseBtn = $("#bill-alfie-collapse-btn");
+if(billCollapseBtn && billBodyEl) billCollapseBtn.addEventListener("click", () => billBodyEl.classList.add("alfie-collapsed"));
+const billStripBtn = $("#bill-alfie-strip");
+if(billStripBtn && billBodyEl) billStripBtn.addEventListener("click", () => billBodyEl.classList.remove("alfie-collapsed"));
+
 const alfieDrawer = $("#alfie-drawer");
 const alfieScrim = $("#alfie-scrim");
 const alfieThread = $("#alfie-thread");
@@ -448,7 +454,10 @@ function closeAlfieDrawer(){
   if(alfieDrawer){ alfieDrawer.classList.remove("open"); alfieDrawer.setAttribute("aria-hidden","true"); }
   if(alfieScrim) alfieScrim.hidden = true;
 }
-$$(".alfie-open-btn").forEach(btn => btn.addEventListener("click", openAlfieDrawer));
+$$(".alfie-open-btn").forEach(btn => btn.addEventListener("click", () => {
+  setAlfieContext(btn.dataset.alfieContext || "dashboard");
+  openAlfieDrawer();
+}));
 const alfieDrawerClose = $("#alfie-drawer-close");
 if(alfieDrawerClose) alfieDrawerClose.addEventListener("click", closeAlfieDrawer);
 if(alfieScrim) alfieScrim.addEventListener("click", closeAlfieDrawer);
@@ -468,13 +477,70 @@ function alfieAnswer(q){
     return "Today is a strong day: $3,842.16 in sales across 96 payments, up 18 percent on last Thursday, with the peak between 8 and 10 am. For the week you are at $16,240 of the $20,000 goal, 81 percent, with two days left. Based on your usual Saturday, Alfie expects the weekend to close the gap.";
   return "Here is where Maple & Main stands: $3,842.16 in sales today across 96 payments, $412.66 of HST set aside in Sense Save, and a payout of $3,611.58 landing tomorrow. You are at 81 percent of the $20,000 weekly goal. Ask me about cash position, fees, tax, or whether you can afford something, and I will run it against these numbers.";
 }
+/* Alfie drawer context: "dashboard" (Maple & Main Café) or "billing" (Loopwork AI).
+   The rail that opened the drawer (or last asked a question) sets the context;
+   chips, placeholder and answers follow it. Default is dashboard. */
+let alfieContext = "dashboard";
+const ALFIE_CHIPS = {
+  dashboard: ["Can we afford a second barista in December?","What is our cash position next Friday?","Why were card fees higher this week?"],
+  billing: ["How much did Alfie recover this month?","Why is MRR up this month?","What caused the usage spike?","When is the next invoice run?"]
+};
+const ALFIE_INTROS = {
+  dashboard: "Back to Maple & Main: $3,842.16 in sales today, $412.66 of HST set aside, and $3,611.58 landing tomorrow. Ask me about cash position, fees, or the weekly goal.",
+  billing: "Loopwork AI billing, at a glance: MRR is $48,290, November usage revenue is $18,940, and Alfie has recovered $1,940 of $2,314 in failed payments. Ask me about dunning, the usage spike, or the next invoice run."
+};
+function bindAlfieChip(chip){
+  chip.addEventListener("click", () => {
+    openAlfieDrawer();
+    postAlfieThread(chip.textContent.trim());
+  });
+}
+function setAlfieContext(ctx){
+  if(!ALFIE_CHIPS[ctx]) ctx = "dashboard";
+  const changed = ctx !== alfieContext;
+  alfieContext = ctx;
+  const chipsEl = $("#alfie-chips");
+  if(chipsEl){
+    chipsEl.innerHTML = "";
+    ALFIE_CHIPS[ctx].forEach(text => {
+      const b = document.createElement("button");
+      b.className = "alfie-chip"; b.textContent = text;
+      bindAlfieChip(b);
+      chipsEl.appendChild(b);
+    });
+  }
+  const drawerInput = $("#alfie-drawer-input");
+  if(drawerInput) drawerInput.placeholder = ctx === "billing" ? "Ask Alfie about Loopwork billing…" : "Ask Alfie about Maple & Main…";
+  if(changed && alfieThread){
+    const intro = document.createElement("div");
+    intro.className = "alfie-msg bot"; intro.textContent = ALFIE_INTROS[ctx];
+    alfieThread.appendChild(intro);
+    alfieThread.scrollTop = alfieThread.scrollHeight;
+  }
+}
+function billAlfieAnswer(q){
+  const t = q.toLowerCase();
+  if(/recover|dunning|failed|declin|retry|atlas/.test(t))
+    return "Alfie has recovered $1,940 of the $2,314 in failed payments this month, 84 percent, mostly by finding newer cards on file and timing retries to payday. $374 is still in dunning across 3 invoices. The biggest one, Atlas Robotics at $612, is ready to retry right now: approve it in the Dunning panel or in the billing rail and it goes out today.";
+  if(/mrr|recurring|grow|revenue|up/.test(t))
+    return "MRR is $48,290, up 12.4 percent on October (about $42,960). Growth came from both sides: subscriptions climbed to 1,284 active, and usage revenue added $18,940 on top of plan fees. If trials convert at the usual rate, December opens stronger again.";
+  if(/usage|spike|api|meter|token/.test(t))
+    return "Usage revenue is $18,940 for November. API calls did most of it: 42.8M events worth $9,412, peaking at 5.6M calls in a single day. AI tokens added $7,605 (1.9B tokens) and seats $3,923. The spike tracks your busiest customers scaling mid-month, not a metering error; every event arrived through omni.usage.record and was rated against each plan.";
+  if(/invoice|run|next|bill|dec/.test(t))
+    return "The next invoice run is December 1. All 1,284 active subscriptions renew that day, and November usage gets billed with them: 42.8M API calls, 1.9B tokens and seat counts, rated per plan. Invoices go out automatically, and anything that fails drops straight into dunning for Alfie to work.";
+  if(/trial/.test(t))
+    return "96 of your 1,284 subscriptions are on free trials. The nearest cohort ends December 9, Fernway Studio among them. Alfie sends the conversion nudge three days before a trial ends, with the card already on file, so most upgrades happen without a sales touch.";
+  if(/subscription|plan|customer|active/.test(t))
+    return "You have 1,284 active subscriptions. The largest is Copperline Systems on Enterprise at $4,800 MRR, then Northwind Labs on Scale at $1,450. One account needs eyes: Atlas Robotics is past due at $612, and its retry is waiting on your approval.";
+  return "Here is Loopwork AI billing right now: MRR $48,290 (up 12.4 percent), 1,284 active subscriptions, $18,940 of November usage revenue, and $1,940 of $2,314 in failed payments already recovered by Alfie. Ask me about dunning, the usage spike, or the December 1 invoice run.";
+}
 function postAlfieThread(q){
   if(!alfieThread || !q) return;
   const u = document.createElement("div");
   u.className = "alfie-msg user"; u.textContent = q;
   alfieThread.appendChild(u);
   const a = document.createElement("div");
-  a.className = "alfie-msg bot"; a.textContent = alfieAnswer(q);
+  a.className = "alfie-msg bot"; a.textContent = (alfieContext === "billing" ? billAlfieAnswer : alfieAnswer)(q);
   alfieThread.appendChild(a);
   alfieThread.scrollTop = alfieThread.scrollHeight;
 }
@@ -487,16 +553,17 @@ function submitAlfieAsk(input, openDrawer){
 }
 const railAskInput = $("#alfie-ask-input");
 const railAskSend = $("#alfie-ask-send");
-if(railAskSend) railAskSend.addEventListener("click", () => submitAlfieAsk(railAskInput, true));
-if(railAskInput) railAskInput.addEventListener("keydown", e => { if(e.key === "Enter") submitAlfieAsk(railAskInput, true); });
+if(railAskSend) railAskSend.addEventListener("click", () => { setAlfieContext("dashboard"); submitAlfieAsk(railAskInput, true); });
+if(railAskInput) railAskInput.addEventListener("keydown", e => { if(e.key === "Enter"){ setAlfieContext("dashboard"); submitAlfieAsk(railAskInput, true); } });
+const billAskInput = $("#bill-alfie-ask-input");
+const billAskSend = $("#bill-alfie-ask-send");
+if(billAskSend) billAskSend.addEventListener("click", () => { setAlfieContext("billing"); submitAlfieAsk(billAskInput, true); });
+if(billAskInput) billAskInput.addEventListener("keydown", e => { if(e.key === "Enter"){ setAlfieContext("billing"); submitAlfieAsk(billAskInput, true); } });
 const drawerAskInput = $("#alfie-drawer-input");
 const drawerAskSend = $("#alfie-drawer-send");
 if(drawerAskSend) drawerAskSend.addEventListener("click", () => submitAlfieAsk(drawerAskInput, false));
 if(drawerAskInput) drawerAskInput.addEventListener("keydown", e => { if(e.key === "Enter") submitAlfieAsk(drawerAskInput, false); });
-$$(".alfie-chip").forEach(chip => chip.addEventListener("click", () => {
-  openAlfieDrawer();
-  postAlfieThread(chip.textContent.trim());
-}));
+$$(".alfie-chip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
 const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", settings:"Settings"};
