@@ -849,3 +849,45 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .clip-tile.active img{animation:none}
   .clip-track{transition:none}
 }
+
+/* ---------- round 14: customer story clip cards (BDP size, Harvey controls) ---------- */
+.story-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1330px;margin:0 auto}
+.story-card{position:relative;aspect-ratio:5/8;border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow-sm);isolation:isolate}
+.story-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:storyZoom 14s ease-in-out infinite alternate;will-change:transform}
+.story-card.playing .story-img{animation-duration:8s}
+@keyframes storyZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.story-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,0) 52%,rgba(11,14,17,.38) 76%,rgba(11,14,17,.78) 100%);transition:opacity .35s;pointer-events:none}
+.story-card.playing .story-shade{opacity:.55}
+.story-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .3s,transform .2s,background .2s}
+.story-play:hover{background:rgba(255,255,255,.34);transform:translate(-50%,-50%) scale(1.05)}
+.story-play svg{width:28px;height:28px;margin-left:4px}
+.story-card.playing .story-play{opacity:0;pointer-events:none}
+.story-meta{position:absolute;left:20px;right:20px;bottom:24px;z-index:2;color:#fff;transition:opacity .3s;pointer-events:none}
+.story-meta strong{display:block;font-family:var(--font-d);font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.story-meta span{display:block;font-size:16.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+.story-card.playing .story-meta,.story-card.paused .story-meta{opacity:0}
+.story-controls{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .25s}
+.story-card.playing:hover .story-controls,.story-card.playing:focus-within .story-controls,.story-card.paused:hover .story-controls,.story-card.paused:focus-within .story-controls{opacity:1;pointer-events:auto}
+.story-btn{flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
+.story-btn:hover{background:rgba(255,255,255,.36)}
+.story-btn svg{width:20px;height:20px}
+.story-mute .ico-muted{display:none}
+.story-card.muted .story-mute .ico-sound{display:none}
+.story-card.muted .story-mute .ico-muted{display:block}
+.story-seek{position:relative;flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer}
+.story-seek::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.story-seek-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:#fff}
+.story-knob{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 6px rgba(11,14,17,.45)}
+.story-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:3;opacity:0;transition:opacity .3s}
+.story-progress span{display:block;height:100%;width:0;background:var(--grad)}
+.story-card.playing .story-progress,.story-card.paused .story-progress{opacity:1}
+.story-card:fullscreen{aspect-ratio:auto;border-radius:0;background:#000}
+@media(max-width:1100px){
+  .story-row{grid-template-columns:repeat(2,1fr);max-width:860px}
+}
+@media(max-width:640px){
+  .story-row{grid-template-columns:1fr;max-width:420px}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-img{animation:none}
+}

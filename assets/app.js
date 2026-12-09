@@ -654,3 +654,98 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   });
   startTimers();
 })();
+
+/* ---------- Customer story clip cards (simulated playback) ---------- */
+(function(){
+  const cards = $$("[data-story]");
+  if(!cards.length) return;
+  const DURATION = 30; /* simulated clip length, seconds */
+  const state = new Map();
+  cards.forEach(card => state.set(card, {elapsed:0, timer:null, last:0}));
+
+  function render(card){
+    const s = state.get(card);
+    const pct = Math.min(100, (s.elapsed / DURATION) * 100);
+    const fill = $(".story-seek-fill", card), knob = $(".story-knob", card),
+          strip = $(".story-progress span", card), seek = $(".story-seek", card);
+    if(fill) fill.style.width = pct + "%";
+    if(knob) knob.style.left = pct + "%";
+    if(strip) strip.style.width = pct + "%";
+    if(seek) seek.setAttribute("aria-valuenow", String(Math.round(s.elapsed)));
+  }
+  function stopTimer(card){
+    const s = state.get(card);
+    if(s.timer){ cancelAnimationFrame(s.timer); s.timer = null; }
+  }
+  function reset(card){
+    const s = state.get(card);
+    stopTimer(card);
+    s.elapsed = 0;
+    card.classList.remove("playing", "paused");
+    render(card);
+  }
+  function toRest(card){ /* pause and restore the overlay, keeping position */
+    stopTimer(card);
+    card.classList.remove("playing", "paused");
+    render(card);
+  }
+  function tick(card, now){
+    const s = state.get(card);
+    if(!card.classList.contains("playing")) return;
+    if(s.last) s.elapsed += (now - s.last) / 1000;
+    s.last = now;
+    if(s.elapsed >= DURATION){ reset(card); return; }
+    render(card);
+    s.timer = requestAnimationFrame(t => tick(card, t));
+  }
+  function play(card){
+    cards.forEach(other => { if(other !== card && other.classList.contains("playing")) toRest(other); });
+    const s = state.get(card);
+    if(s.elapsed >= DURATION) s.elapsed = 0;
+    card.classList.remove("paused");
+    card.classList.add("playing");
+    s.last = 0;
+    stopTimer(card);
+    s.timer = requestAnimationFrame(t => tick(card, t));
+  }
+  function pause(card){
+    stopTimer(card);
+    card.classList.remove("playing");
+    card.classList.add("paused");
+    render(card);
+  }
+  cards.forEach(card => {
+    const s = state.get(card);
+    render(card);
+    const playBtn = $(".story-play", card), pauseBtn = $(".story-pause", card),
+          muteBtn = $(".story-mute", card), expandBtn = $(".story-expand", card),
+          seek = $(".story-seek", card);
+    if(playBtn) playBtn.addEventListener("click", () => play(card));
+    if(pauseBtn) pauseBtn.addEventListener("click", () => pause(card));
+    if(muteBtn) muteBtn.addEventListener("click", () => {
+      const muted = card.classList.toggle("muted");
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("aria-label", muteBtn.getAttribute("aria-label").replace(muted ? "Mute" : "Unmute", muted ? "Unmute" : "Mute"));
+    });
+    if(expandBtn) expandBtn.addEventListener("click", () => {
+      if(document.fullscreenElement){ document.exitFullscreen().catch(() => {}); return; }
+      if(card.requestFullscreen) card.requestFullscreen().catch(() => {});
+    });
+    if(seek){
+      seek.addEventListener("click", e => {
+        const r = seek.getBoundingClientRect();
+        if(!r.width) return;
+        s.elapsed = Math.max(0, Math.min(DURATION, ((e.clientX - r.left) / r.width) * DURATION));
+        if(s.elapsed >= DURATION){ reset(card); return; }
+        render(card);
+      });
+      seek.addEventListener("keydown", e => {
+        if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        s.elapsed = Math.max(0, Math.min(DURATION, s.elapsed + (e.key === "ArrowRight" ? 5 : -5)));
+        if(s.elapsed >= DURATION){ reset(card); return; }
+        render(card);
+      });
+    }
+  });
+})();
