@@ -582,3 +582,75 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   settingsSave.disabled = true;
   setTimeout(() => { settingsSave.textContent = original; settingsSave.disabled = false; }, 1600);
 });
+
+/* ---------- (l) Clip carousel below the hero ---------- */
+(function(){
+  const box = $("#clip-box");
+  if(!box) return;
+  const tracks = $$("[data-clip-track]", box);
+  const pauseBtn = $("#clip-pause");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SCENES = 3, STEP_MS = 4000;
+  const state = tracks.map(track => ({track, tiles: $$(".clip-tile", track), index: 0, timer: null}));
+  let paused = false, inView = true;
+
+  function setActive(col){
+    col.tiles.forEach((t, i) => t.classList.toggle("active", i === col.index));
+  }
+  function advance(col){
+    col.index += 1;
+    col.track.style.transition = "";
+    col.track.style.transform = "translateY(-" + (col.index * 100) + "%)";
+    setActive(col);
+    if(col.index === SCENES){
+      /* Landed on the clone of the first tile: snap back seamlessly */
+      setTimeout(() => {
+        col.index = 0;
+        col.track.style.transition = "none";
+        col.track.style.transform = "translateY(0)";
+        setActive(col);
+      }, 950);
+    }
+  }
+  function shouldRun(){
+    return !paused && !reduced && inView && !document.hidden &&
+      $("#view-marketing").classList.contains("active");
+  }
+  function startTimers(){
+    stopTimers();
+    if(!shouldRun()) return;
+    state.forEach((col, i) => {
+      /* Right column offset by half a cycle so the two never change in sync */
+      col.timer = setTimeout(function tick(){
+        if(shouldRun()) advance(col);
+        col.timer = setTimeout(tick, STEP_MS);
+      }, i * (STEP_MS / 2) + STEP_MS);
+    });
+  }
+  function stopTimers(){
+    state.forEach(col => { if(col.timer) clearTimeout(col.timer); col.timer = null; });
+  }
+  state.forEach(setActive);
+  if(reduced){
+    box.classList.add("paused");
+    if(pauseBtn){ pauseBtn.textContent = "Play"; pauseBtn.setAttribute("aria-pressed", "true"); }
+    paused = true;
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      if(inView) startTimers(); else stopTimers();
+    }, {threshold: 0.15}).observe(box);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if(document.hidden) stopTimers(); else startTimers();
+  });
+  if(pauseBtn) pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    box.classList.toggle("paused", paused);
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    if(paused) stopTimers(); else startTimers();
+  });
+  startTimers();
+})();

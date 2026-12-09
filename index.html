@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -139,6 +139,35 @@
       </div>
     </div>
   </div>
+
+  <!-- CLIP CAROUSEL -->
+  <section class="clip-section" aria-label="Omni in the wild">
+    <div class="clip-box" id="clip-box">
+      <div class="clip-cols">
+        <div class="clip-col">
+          <div class="clip-track" data-clip-track>
+            <div class="clip-tile active"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&auto=format&fit=crop" alt="A customer paying at a café counter"></div>
+            <div class="clip-tile"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format&fit=crop" alt="Inside a retail store"></div>
+            <div class="clip-tile"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format&fit=crop" alt="Diners being served in a restaurant"></div>
+            <div class="clip-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&auto=format&fit=crop" alt=""></div>
+          </div>
+        </div>
+        <div class="clip-col clip-col-b">
+          <div class="clip-track" data-clip-track>
+            <div class="clip-tile active"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop" alt="Inside a hair salon"></div>
+            <div class="clip-tile"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80&auto=format&fit=crop" alt="Fresh bread at a bakery"></div>
+            <div class="clip-tile"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80&auto=format&fit=crop" alt="Tapping a card to pay"></div>
+            <div class="clip-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="clip-overlay">
+        <h2>Take the payment. Omni runs everything after it.</h2>
+        <button class="btn btn-grad btn-lg" data-view-link="terminal">See it in action</button>
+      </div>
+      <button class="clip-pause" id="clip-pause" aria-pressed="false">Pause</button>
+    </div>
+  </section>
 
   <!-- LOGO / TRUST STRIP -->
   <div class="strip wrap">
@@ -2093,6 +2122,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=14"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>
