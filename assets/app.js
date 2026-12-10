@@ -749,3 +749,72 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     }
   });
 })();
+
+/* ---------- Business types, alternative full-bleed panel (BDP Design pattern) ---------- */
+(function(){
+  const panel = $("#bt2-panel");
+  if(!panel) return;
+  const slides = $$(".bt2-slide", panel);
+  const writeups = $$(".bt2-writeup", panel);
+  const items = $$(".bt2-item", panel);
+  const list = $("#bt2-list", panel);
+  const toggle = $("#bt2-toggle", panel);
+  const ring = $("#bt2-ring-fg", panel);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DWELL = 5000, CIRC = 131.95;
+  let index = 0, elapsed = 0, last = 0, raf = null;
+  let userPaused = reduced, inView = true;
+
+  function render(){
+    slides.forEach((s, i) => s.classList.toggle("active", i === index));
+    writeups.forEach((w, i) => w.classList.toggle("active", i === index));
+    items.forEach((it, i) => {
+      it.classList.toggle("active", i === index);
+      it.setAttribute("aria-selected", String(i === index));
+    });
+    /* Keep the active kind visible inside the pill bar */
+    const item = items[index];
+    if(item && list){
+      const left = item.offsetLeft, right = left + item.offsetWidth;
+      if(left < list.scrollLeft) list.scrollTo({left: Math.max(0, left - 12), behavior: "smooth"});
+      else if(right > list.scrollLeft + list.clientWidth) list.scrollTo({left: right - list.clientWidth + 12, behavior: "smooth"});
+    }
+    if(ring) ring.style.strokeDashoffset = String(CIRC * (1 - Math.min(1, elapsed / DWELL)));
+  }
+  function shouldRun(){
+    return !userPaused && !reduced && inView && !document.hidden &&
+      $("#view-marketing").classList.contains("active");
+  }
+  function tick(now){
+    raf = requestAnimationFrame(tick);
+    if(!shouldRun()){ last = now; return; }
+    if(last) elapsed += now - last;
+    last = now;
+    if(elapsed >= DWELL){
+      elapsed = 0;
+      index = (index + 1) % slides.length;
+    }
+    render();
+  }
+  function goTo(i){
+    index = i;
+    elapsed = 0;
+    last = 0;
+    render();
+  }
+  items.forEach((item, i) => item.addEventListener("click", () => goTo(i)));
+  function setPaused(paused){
+    userPaused = paused;
+    panel.classList.toggle("bt2-paused", paused);
+    if(toggle) toggle.setAttribute("aria-label", paused ? "Play" : "Pause");
+    last = 0;
+  }
+  if(toggle) toggle.addEventListener("click", () => setPaused(!userPaused));
+  if(reduced) setPaused(true);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(entries => { inView = entries[0].isIntersecting; last = 0; }, {threshold: 0.15}).observe(panel);
+  }
+  document.addEventListener("visibilitychange", () => { last = 0; });
+  render();
+  raf = requestAnimationFrame(tick);
+})();
