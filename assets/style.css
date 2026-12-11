@@ -977,9 +977,6 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
    full-bleed photo / light inset / light inset / black centred,
    write-up anchored bottom-left. Website fonts throughout:
    Satoshi headers, Inter body. */
-.sample-1 .s1-bento-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-bottom:30px;margin-bottom:18px;border-bottom:1px solid #E6E6E6}
-.sample-1 .s1-bento-head h2{font-family:var(--font-d);font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
-.sample-1 .s1-bento-label{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-bottom:10px}
 .sample-1 .s1-bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(430px,34vw,500px);gap:14px}
 .sample-1 .s1-bento-wide{grid-column:span 7}
 .sample-1 .s1-bento-narrow{grid-column:span 5}
@@ -1017,6 +1014,4 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .sample-1 .s1-bento-cell{min-height:400px}
   .sample-1 .s1-bento-light .s1-bento-media{top:24px;right:24px;width:46%}
   .sample-1 .s1-bento-light .s1-bento-text{max-width:88%}
-  .sample-1 .s1-bento-head{align-items:flex-start}
-  .sample-1 .s1-bento-label{padding-bottom:0;padding-top:12px}
 }
