@@ -818,3 +818,60 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   render();
   raf = requestAnimationFrame(tick);
 })();
+
+/* ---------- Sample 1 only: audience toggle zone ----------
+   Guarded: runs only where the toggle markup exists (sample-1.html),
+   so index.html behaviour is unchanged. */
+(function(){
+  const toggle = $(".s1-aud-toggle");
+  if(!toggle) return;
+  const btns = $$(".s1-aud-btn", toggle);
+  const panels = { business: $("#s1-panel-business"), developers: $("#s1-panel-developers") };
+  if(!panels.business || !panels.developers) return;
+  function setAudience(name){
+    if(!panels[name]) name = "business";
+    btns.forEach(b => {
+      const on = b.dataset.audience === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    Object.entries(panels).forEach(([key, panel]) => { panel.hidden = key !== name; });
+  }
+  btns.forEach(b => b.addEventListener("click", () => setAudience(b.dataset.audience)));
+  toggle.addEventListener("keydown", e => {
+    if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const next = btns.find(b => !b.classList.contains("active"));
+    if(next){ setAudience(next.dataset.audience); next.focus(); }
+  });
+  /* In-page anchors into the zone: flip to the right panel, then scroll. */
+  function audienceFor(el){
+    if(panels.business.contains(el)) return "business";
+    if(panels.developers.contains(el)) return "developers";
+    return null;
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id && document.getElementById(id);
+    if(!target) return;
+    const aud = audienceFor(target);
+    if(!aud) return;
+    e.preventDefault();
+    setAudience(aud);
+    setView("marketing", false);
+    history.replaceState(null, "", "#" + id);
+    requestAnimationFrame(() => target.scrollIntoView({behavior:"smooth"}));
+  });
+  /* Deep links (#developers, #alfie, ...): open the right panel on load/hash change. */
+  function syncFromHash(){
+    const id = location.hash.replace("#", "");
+    const target = id && document.getElementById(id);
+    if(!target) return;
+    const aud = audienceFor(target);
+    if(aud) setAudience(aud);
+  }
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+})();
