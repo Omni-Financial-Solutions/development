@@ -935,3 +935,76 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 @media(prefers-reduced-motion:reduce){
   .bt2-slide,.bt2-writeup{transition-duration:.01s}
 }
+
+/* ============================================================
+   SAMPLE 1 ONLY (body.sample-1): merged header row, dropdown
+   hover bridge, clip-first home, new hardware design.
+   Every rule is scoped under .sample-1 so index.html is
+   visually and behaviourally untouched.
+   ============================================================ */
+/* one header row: logo left, nav centre, actions right */
+.sample-1 .topbar{padding:10px 28px;gap:26px}
+.sample-1 .s1-nav{max-width:none;margin:0;padding:0;flex:1 1 auto;display:flex;justify-content:center}
+.sample-1 .s1-nav .mkt-links{flex-wrap:nowrap}
+.sample-1 .top-actions{flex:none}
+@media(max-width:1400px){.sample-1 .demo-pill{display:none}}
+@media(max-width:1180px){
+  .sample-1 .topbar{gap:16px;padding:10px 20px}
+  .sample-1 .mkt-dd-btn,.sample-1 .mkt-plain{padding:8px 9px;font-size:14px}
+  .sample-1 .top-actions{gap:9px}
+  .sample-1 .link-quiet{font-size:14px}
+}
+@media(max-width:980px){
+  .sample-1 .topbar{flex-wrap:wrap;row-gap:6px}
+  .sample-1 .s1-nav{order:3;flex-basis:100%;justify-content:flex-start}
+  .sample-1 .s1-nav .mkt-links{flex-wrap:wrap}
+}
+/* dropdowns: no hover gap, invisible bridge, gentle close delay.
+   (Was top:calc(100% + 8px) with display toggling, so the panel
+   vanished while the pointer crossed the 8px gap.) */
+.sample-1 .mkt-dd-panel{
+  top:calc(100% + 12px);z-index:200;display:block;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);
+  transition:opacity .18s ease,transform .18s ease,visibility 0s linear .28s;
+}
+.sample-1 .mkt-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.sample-1 .mkt-dd:hover .mkt-dd-panel,
+.sample-1 .mkt-dd:focus-within .mkt-dd-panel,
+.sample-1 .mkt-dd.open .mkt-dd-panel{
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;
+  transition:opacity .18s ease,transform .18s ease,visibility 0s;
+  animation:none;
+}
+.sample-1 .s1-nav .mkt-dd:last-child .mkt-dd-panel{left:auto;right:0}
+@media(max-width:860px){
+  .sample-1 .mkt-dd{width:auto}
+  .sample-1 .mkt-dd-panel{position:absolute;min-width:208px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:8px}
+  .sample-1 .mkt-dd:hover .mkt-dd-panel{display:block}
+}
+/* clip box is now the first section under the header */
+.sample-1 .clip-section{margin-top:28px}
+/* hardware, Sample 1 design: featured Register + row of three */
+.sample-1 .s1-hw .sec-head{margin-bottom:40px}
+.sample-1 .s1-hw-feature{display:grid;grid-template-columns:1.15fr 1fr;gap:0;padding:0;overflow:hidden;outline:none}
+.sample-1 .s1-hw-feature-media{position:relative;min-height:420px}
+.sample-1 .s1-hw-feature-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sample-1 .s1-hw-feature-media .hw-tag{top:20px;left:20px;right:auto}
+.sample-1 .s1-hw-feature-body{padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
+.sample-1 .s1-hw-kicker{font-family:var(--font-d);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark)}
+.sample-1 .s1-hw-feature-body h3{font-size:34px}
+.sample-1 .s1-hw-feature-body>p{font-size:16.5px;flex:none}
+.sample-1 .s1-hw-feature-body .check-list{margin-top:4px}
+.sample-1 .s1-hw-feature-foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sample-1 .s1-hw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;align-items:stretch}
+.sample-1 .s1-hw-card{padding:0;overflow:hidden;gap:0}
+.sample-1 .s1-hw-photo{width:100%;height:220px;object-fit:cover}
+.sample-1 .s1-hw-card-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sample-1 .s1-hw-card-body p{flex:1}
+.sample-1 .s1-hw-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:6px}
+.sample-1 .s1-hw .hw-more{font-family:var(--font-d);font-weight:700;font-size:14px;color:var(--accent-dark);white-space:nowrap;padding-bottom:4px}
+@media(max-width:980px){
+  .sample-1 .s1-hw-feature{grid-template-columns:1fr}
+  .sample-1 .s1-hw-feature-media{min-height:300px}
+  .sample-1 .s1-hw-row{grid-template-columns:1fr}
+  .sample-1 .s1-hw-photo{height:240px}
+}
