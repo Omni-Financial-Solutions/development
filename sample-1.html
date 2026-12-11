@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -248,56 +248,43 @@
   </section>
 
 
-  <!-- HARDWARE (Sample 1 design) -->
-  <div class="section wrap s1-hw" id="hardware">
-    <div class="sec-head left">
-      <span class="eyebrow dark">Hardware</span>
-      <h2>Hardware that earns its place on the counter.</h2>
-      <p>Free point-of-sale software on every device. No rental fees, no locked contracts. Omni devices are certified terminals from our manufacturing partners, branded OMNI and running Omni software, so payments and PCI stay with licensed processors, not on your counter.</p>
+  <!-- HARDWARE (Sample 1 bento design) -->
+  <div class="section wrap s1-bento" id="hardware">
+    <div class="s1-bento-head">
+      <h2>A device for every<br>counter and pocket.</h2>
+      <span class="s1-bento-label">// Hardware</span>
     </div>
-    <article class="hw-card clickable s1-hw-feature" data-device="register" tabindex="0" role="button" aria-label="See Omni Register details">
-      <div class="s1-hw-feature-media">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=80&auto=format&fit=crop" alt="A customer paying at a café counter with Omni Register">
-        <span class="hw-tag">Best for counters</span>
-      </div>
-      <div class="s1-hw-feature-body">
-        <span class="s1-hw-kicker">Featured</span>
-        <h3>Omni Register</h3>
-        <p>Two screens: yours runs the sale, theirs checks out fast, with RenPay QR built into the customer display.</p>
-        <ul class="check-list">
-          <li>Dual screens: 15.6in staff, 10.1in customer</li>
-          <li>Tap, chip, swipe, wallets, Interac and RenPay QR</li>
-          <li>Built-in receipt printer and cash drawer port</li>
-        </ul>
-        <div class="s1-hw-feature-foot">
-          <div class="hw-price"><strong>$999</strong><span>or $84/mo over 12 months</span></div>
-          <button class="btn btn-dark" data-view-link="terminal">See it in action</button>
+    <div class="s1-bento-grid">
+      <article class="hw-card clickable s1-bento-cell s1-bento-dark" data-device="register" tabindex="0" role="button" aria-label="See Omni Register details">
+        <div class="s1-bento-media"><img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=900&q=80&auto=format&fit=crop" alt="Omni Register and reader on a counter, seen from above"></div>
+        <div class="s1-bento-text">
+          <h3>Omni Register</h3>
+          <div class="s1-bento-price"><strong>$999</strong><span>or $84/mo over 12 months</span></div>
+          <p>Two screens, one for the sale and one for checkout, with RenPay QR built in.</p>
         </div>
-      </div>
-    </article>
-    <div class="s1-hw-row">
-      <article class="hw-card clickable s1-hw-card" data-device="terminal" tabindex="0" role="button" aria-label="See Omni Terminal details">
-        <img class="s1-hw-photo" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1000&q=80&auto=format&fit=crop" alt="Taking a card payment with Omni Terminal">
-        <div class="s1-hw-card-body">
+      </article>
+      <article class="hw-card clickable s1-bento-cell" data-device="terminal" tabindex="0" role="button" aria-label="See Omni Terminal details">
+        <div class="s1-bento-media"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80&auto=format&fit=crop" alt="A handheld Omni Terminal beside a laptop"></div>
+        <div class="s1-bento-text">
           <h3>Omni Terminal</h3>
+          <div class="s1-bento-price"><strong>$399</strong><span>or $34/mo over 12 months</span></div>
           <p>The all-in-one terminal with receipt printing, for the counter or the table.</p>
-          <div class="s1-hw-card-foot"><div class="hw-price"><strong>$399</strong><span>or $34/mo over 12 months</span></div><span class="hw-more">See details →</span></div>
         </div>
       </article>
-      <article class="hw-card clickable s1-hw-card" data-device="stand" tabindex="0" role="button" aria-label="See Omni Stand details">
-        <img class="s1-hw-photo" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=80&auto=format&fit=crop" alt="A café counter set up with Omni Stand">
-        <div class="s1-hw-card-body">
+      <article class="hw-card clickable s1-bento-cell" data-device="stand" tabindex="0" role="button" aria-label="See Omni Stand details">
+        <div class="s1-bento-media"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=900&q=80&auto=format&fit=crop" alt="A tablet set up as a point of sale on Omni Stand"></div>
+        <div class="s1-bento-text">
           <h3>Omni Stand</h3>
+          <div class="s1-bento-price"><strong>$249</strong><span>or $21/mo over 12 months</span></div>
           <p>The swivelling stand that turns a tablet into a full point of sale.</p>
-          <div class="s1-hw-card-foot"><div class="hw-price"><strong>$249</strong><span>or $21/mo over 12 months</span></div><span class="hw-more">See details →</span></div>
         </div>
       </article>
-      <article class="hw-card clickable s1-hw-card" data-device="reader" tabindex="0" role="button" aria-label="See Omni Reader details">
-        <img class="s1-hw-photo" src="https://images.unsplash.com/photo-1556741533-6e6a62bd8b49?w=1000&q=80&auto=format&fit=crop" alt="Tapping a card on the pocket-sized Omni Reader">
-        <div class="s1-hw-card-body">
+      <article class="hw-card clickable s1-bento-cell s1-bento-dark" data-device="reader" tabindex="0" role="button" aria-label="See Omni Reader details">
+        <div class="s1-bento-media"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=900&q=80&auto=format&fit=crop" alt="The pocket-sized Omni Reader, ready for the next tap"></div>
+        <div class="s1-bento-text">
           <h3>Omni Reader</h3>
-          <p>The pocket reader for every tap and insert, at markets, on site and on the go.</p>
-          <div class="s1-hw-card-foot"><div class="hw-price"><strong>$69</strong><span>first reader free for new sellers</span></div><span class="hw-more">See details →</span></div>
+          <div class="s1-bento-price"><strong>$69</strong><span>first reader free for new sellers</span></div>
+          <p>The pocket reader for every tap and insert, at markets and on the go.</p>
         </div>
       </article>
     </div>
@@ -2181,6 +2168,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=21"></script>
+<script src="assets/app.js?v=22"></script>
 </body>
 </html>
