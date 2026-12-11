@@ -1019,12 +1019,12 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 /* ============================================================
    SAMPLE 1 ONLY: audience zone (business / developers toggle)
    ============================================================ */
-.sample-1 .s1-zone{background:#F3F1EC;padding:88px 0 40px;margin-top:8px}
+.sample-1 .s1-zone{background:#F4F4F4;padding:88px 0 40px;margin-top:8px}
 .sample-1 .s1-zone-head{display:flex;align-items:center;justify-content:space-between;gap:48px;max-width:1456px}
 .sample-1 .s1-zone-copy{max-width:760px}
 .sample-1 .s1-zone-head h2{font-family:var(--font-d);font-size:clamp(36px,4.6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:18px 0 14px}
 .sample-1 .s1-zone-head p{font-size:18px;color:var(--ink-soft);max-width:660px}
-.sample-1 .s1-aud-toggle{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:3px;width:372px;max-width:100%;height:48px;background:#E9E7E1;border:1px solid rgba(11,14,17,.06);border-radius:999px;padding:3px}
+.sample-1 .s1-aud-toggle{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:3px;width:372px;max-width:100%;height:48px;background:#F4F4F4;border:1px solid rgba(11,14,17,.16);box-shadow:0 4px 16px rgba(11,14,17,.08),inset 0 1px 0 rgba(255,255,255,.7);border-radius:999px;padding:3px}
 .sample-1 .s1-aud-btn{appearance:none;border:0;background:transparent;border-radius:999px;padding:0 18px;text-align:center;white-space:nowrap;cursor:pointer;color:var(--ink-soft);font-family:var(--font-d);font-size:15px;font-weight:700;letter-spacing:-.01em;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
 .sample-1 .s1-aud-btn:not(.active):hover{color:var(--ink)}
 .sample-1 .s1-aud-btn.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(11,14,17,.14),0 1px 2px rgba(11,14,17,.10)}
