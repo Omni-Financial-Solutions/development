@@ -52,6 +52,11 @@ promoted.
 - "Start selling today. Let Alfie handle tomorrow." closing section and
   its black background removed: done directly on main before Sample 1
   existed.
+- "One platform" bento redesign: built directly on main 2026-12-11
+  with the user's approval (uneven 2x2 bento replacing the five icon
+  cards, Build with APIs card removed from the section). Sample 1
+  still has the old five-card version, so this is now a main-ahead
+  difference to reconcile when Sample 1 is next reset.
 
 ## Promotion process
 
