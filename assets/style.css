@@ -940,47 +940,40 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .bt2-slide,.bt2-writeup{transition-duration:.01s}
 }
 
-/* One platform bento (main home): uneven 2x2 (7/5 then 5/7),
-   full-bleed photo / light inset / light inset / black centred,
-   write-up anchored bottom-left. Same metrics as the Sample 1
-   hardware bento. Website fonts: Satoshi headers, Inter body. */
-.platform-bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(430px,34vw,500px);gap:14px}
-.platform-bento-wide{grid-column:span 7}
-.platform-bento-narrow{grid-column:span 5}
-.platform-bento-cell{position:relative;display:block;overflow:hidden;border-radius:14px;box-shadow:none;padding:0}
-.platform-bento-cell img{transition:transform .5s ease}
-.platform-bento-cell:hover img{transform:scale(1.04)}
-.platform-bento-text{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
-.platform-bento-text h3{font-family:var(--font-d);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.12}
-.platform-bento-text p{font-family:var(--font-b);font-size:15px;line-height:1.55;margin-top:8px}
-.platform-bento-link{position:relative;z-index:3}
-.platform-bento-photo{color:#fff}
-.platform-bento-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.platform-bento-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 45%,rgba(5,5,5,.72) 100%)}
-.platform-bento-photo .platform-bento-text{max-width:45%}
-.platform-bento-photo .platform-bento-text p{color:rgba(255,255,255,.88)}
-.platform-bento-photo .platform-bento-link{color:#fff}
-.platform-bento-light{background:#F4F4F4;color:var(--ink)}
-.platform-bento-light .platform-bento-media{position:absolute;top:36px;right:36px;width:40%;aspect-ratio:1;border-radius:10px;overflow:hidden}
-.platform-bento-light .platform-bento-media img{width:100%;height:100%;object-fit:cover}
-.platform-bento-light .platform-bento-text{max-width:72%}
-.platform-bento-light .platform-bento-text p{color:var(--ink-soft)}
-.platform-bento-black{background:#050505;color:#fff}
-.platform-bento-black .platform-bento-media{width:45%;aspect-ratio:16/10;margin:52px auto 0;border-radius:10px;overflow:hidden}
-.platform-bento-black .platform-bento-media img{width:100%;height:100%;object-fit:cover}
-.platform-bento-black .platform-bento-text{max-width:45%}
-.platform-bento-black .platform-bento-text p{color:rgba(255,255,255,.78)}
+/* One platform (main home): editorial index list. Numbered
+   full-width rows on hairlines, thumbnail right, grey hover.
+   Replaced the uneven bento (tried and rejected 2026-12-11,
+   kept in git history at 191c39f). Satoshi/Inter, ink/silver. */
+.platform-index{border-top:1px solid var(--line)}
+.platform-index-row{position:relative;display:grid;grid-template-columns:64px 1fr 1.25fr 180px;gap:32px;align-items:center;padding:40px 24px;border-bottom:1px solid var(--line);transition:background .25s ease}
+.platform-index-row:hover,.platform-index-row:focus-within{background:#F4F4F4}
+.platform-index-row.is-linked{cursor:pointer}
+.platform-index-num{font-family:var(--font-m);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.platform-index-row h3{font-family:var(--font-d);font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.1;transition:transform .25s ease}
+.platform-index-row:hover h3{transform:translateX(6px)}
+.platform-index-body p{font-family:var(--font-b);font-size:16px;line-height:1.55;color:var(--ink-soft);max-width:52ch}
+.platform-index-link{position:static}
+.platform-index-link::after{content:"";position:absolute;inset:0}
+.platform-index-link:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.platform-index-thumb{width:180px;height:120px;border-radius:14px;overflow:hidden}
+.platform-index-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.platform-index-row:hover .platform-index-thumb img{transform:scale(1.05)}
 @media(max-width:980px){
-  .platform-bento-grid{grid-template-columns:1fr;grid-auto-rows:auto}
-  .platform-bento-wide,.platform-bento-narrow{grid-column:auto}
-  .platform-bento-cell{min-height:440px}
-  .platform-bento-photo .platform-bento-text,.platform-bento-black .platform-bento-text{max-width:75%}
-  .platform-bento-black .platform-bento-media{width:62%}
+  .platform-index-row{grid-template-columns:48px 1fr 140px;gap:24px;padding:32px 16px}
+  .platform-index-body{grid-column:2}
+  .platform-index-thumb{grid-column:3;grid-row:1/span 2;width:140px;height:104px}
+  .platform-index-row h3{font-size:27px}
 }
-@media(max-width:560px){
-  .platform-bento-cell{min-height:400px}
-  .platform-bento-light .platform-bento-media{top:24px;right:24px;width:46%}
-  .platform-bento-light .platform-bento-text{max-width:88%}
+@media(max-width:640px){
+  .platform-index-row{grid-template-columns:40px 1fr;gap:14px 18px;padding:28px 8px}
+  .platform-index-body{grid-column:2}
+  .platform-index-thumb{grid-column:2;grid-row:auto;width:100%;height:180px}
+  .platform-index-row h3{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .platform-index-row,.platform-index-row h3,.platform-index-thumb img{transition:none}
+  .platform-index-row:hover h3{transform:none}
+  .platform-index-row:hover .platform-index-thumb img{transform:none}
 }
 
 /* ============================================================
