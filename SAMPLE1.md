@@ -1,0 +1,66 @@
+# Sample 1: experiment copy of the Omni home page
+
+## Purpose
+
+Sample 1 is a test copy of the home page. New home page ideas are built and
+judged there first. The main build (`index.html`) stays untouched until a
+change is explicitly approved for promotion. This file is the decision
+record: what differs, what is still pending, and what has already been
+promoted.
+
+## How to switch
+
+- Main: https://omni-financial-solutions.github.io/development/
+  (footer, Company column: "Sample 1" goes to the experiment)
+- Sample 1: https://omni-financial-solutions.github.io/development/sample-1.html
+  (topbar "Main site" link, and footer Company column "Back to main",
+  both return to main)
+
+## Code separation rules (so the two never tangle)
+
+1. Experiment markup lives only in `sample-1.html`. `index.html` changes
+   only when the user approves promoting an item, or for the shared asset
+   version bump.
+2. Experiment CSS lives in one clearly marked section at the end of
+   `assets/style.css`, every rule scoped under `body.sample-1`
+   (the class is on the `<body>` tag of `sample-1.html` only).
+3. Experiment JS in `assets/app.js` is guarded: it runs only when its
+   markup exists, so `index.html` behaviour is unchanged.
+4. Shared assets are versioned (`assets/style.css?v=NN`,
+   `assets/app.js?v=NN`); bump the version in BOTH files on every deploy
+   so HTML, CSS and JS never cache-skew.
+5. Sample 1 classes are prefixed `s1-` so they are easy to find, audit
+   and remove.
+
+## Decision table: Sample 1 differences vs main
+
+| # | Difference | Status |
+|---|------------|--------|
+| a | Nav merged into the logo header row (one header: logo, nav, actions) | PENDING |
+| b | First hero removed; the clip box opens the page | PENDING |
+| c | First Business types section removed; full-bleed version only | PENDING |
+| d | Hardware as uneven bento, two up and two down (Register wide photo, Terminal and Stand light inset, Reader wide black), people-free photos, "See more devices" goes to the Hardware screen, the two footnote lines deleted, section header "Hardware that earns its place on the counter." | PENDING |
+| e | Audience toggle zone below Hardware: "For business / For developers" compact segmented pill right of the zone header, zone background and pill track in the bento card grey #F4F4F4, no sticky, normal scroll; business panel holds How it works, RenPay, Alfie; developers panel holds API, SaaS & AI billing, Who builds on Omni; Customer stories stays below, shared | PENDING |
+| f | No page switcher at the top of Sample 1 (home page only entry; header and footer links still reach the other screens) | PENDING |
+
+## Already promoted or done directly on main
+
+- Dropdown hover fix (invisible bridge over the hover gap): built in
+  Sample 1, promoted to main 2026-12-11, now in the base CSS rules.
+- Pricing section removed from the home screen: done directly on main
+  before Sample 1 existed; all pricing lives on the Pricing screen.
+- "Start selling today. Let Alfie handle tomorrow." closing section and
+  its black background removed: done directly on main before Sample 1
+  existed.
+
+## Promotion process
+
+1. User picks an item from the decision table.
+2. Port that item alone into `index.html` (markup plus un-scoping its
+   CSS from `body.sample-1` into the base rules, and un-guarding its JS
+   if needed).
+3. Commit, push, verify on the live main page.
+4. Mark the item PROMOTED here with the date and commit.
+5. When the table is settled, either reset `sample-1.html` to a fresh
+   copy of the new main for the next round of experiments, or delete
+   Sample 1 and its scoped CSS/JS entirely.

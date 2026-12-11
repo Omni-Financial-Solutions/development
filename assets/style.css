@@ -941,16 +941,20 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 }
 
 /* ============================================================
-   SAMPLE 1 ONLY (body.sample-1): merged header row, dropdown
-   hover bridge, clip-first home, new hardware design.
-   Every rule is scoped under .sample-1 so index.html is
-   visually and behaviourally untouched.
+   SAMPLE 1 ONLY (body.sample-1): experiment copy of the home
+   page. Every rule is scoped under .sample-1 so index.html is
+   visually and behaviourally untouched. See SAMPLE1.md for
+   the decision log and separation rules.
+   Contents: merged header row, clip-first home, hardware
+   bento, audience toggle zone.
    ============================================================ */
 /* one header row: logo left, nav centre, actions right */
 .sample-1 .topbar{padding:10px 28px;gap:26px}
 .sample-1 .s1-nav{max-width:none;margin:0;padding:0;flex:1 1 auto;display:flex;justify-content:center}
 .sample-1 .s1-nav .mkt-links{flex-wrap:nowrap}
 .sample-1 .top-actions{flex:none}
+.sample-1 .s1-main-link{text-decoration:none}
+@media(max-width:1180px){.sample-1 .s1-main-link{display:none}}
 @media(max-width:1400px){.sample-1 .demo-pill{display:none}}
 @media(max-width:1180px){
   .sample-1 .topbar{gap:16px;padding:10px 20px}
@@ -1016,9 +1020,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .sample-1 .s1-bento-light .s1-bento-text{max-width:88%}
 }
 
-/* ============================================================
-   SAMPLE 1 ONLY: audience zone (business / developers toggle)
-   ============================================================ */
+/* audience zone (business / developers toggle) */
 .sample-1 .s1-zone{background:#F4F4F4;padding:88px 0 40px;margin-top:8px}
 .sample-1 .s1-zone-head{display:flex;align-items:center;justify-content:space-between;gap:48px;max-width:1456px}
 .sample-1 .s1-zone-copy{max-width:760px}
