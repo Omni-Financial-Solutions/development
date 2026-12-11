@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/style.css?v=26">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -292,16 +292,14 @@
   <!-- AUDIENCE ZONE (Sample 1): business / developers toggle -->
   <div class="s1-zone" id="audience-zone">
     <div class="wrap s1-zone-head">
-      <span class="eyebrow dark">Who Omni is for</span>
-      <h2>One platform, two ways in.</h2>
-      <p>Omni serves two audiences: businesses taking payments in store and online, and developers building payments into their own product. Pick your side.</p>
-    </div>
-    <div class="s1-aud-sticky">
-      <div class="wrap">
-        <div class="s1-aud-toggle" role="tablist" aria-label="Choose your audience">
-          <button type="button" role="tab" id="s1-tab-business" class="s1-aud-btn active" data-audience="business" aria-selected="true" aria-controls="s1-panel-business"><strong>For business</strong><span>Stores, cafes and sellers</span></button>
-          <button type="button" role="tab" id="s1-tab-developers" class="s1-aud-btn" data-audience="developers" aria-selected="false" aria-controls="s1-panel-developers" tabindex="-1"><strong>For developers</strong><span>API, billing and platforms</span></button>
-        </div>
+      <div class="s1-zone-copy">
+        <span class="eyebrow dark">Who Omni is for</span>
+        <h2>One platform, two ways in.</h2>
+        <p>Omni serves two audiences: businesses taking payments in store and online, and developers building payments into their own product. Pick your side.</p>
+      </div>
+      <div class="s1-aud-toggle" role="tablist" aria-label="Choose your audience">
+        <button type="button" role="tab" id="s1-tab-business" class="s1-aud-btn active" data-audience="business" aria-selected="true" aria-controls="s1-panel-business">For business</button>
+        <button type="button" role="tab" id="s1-tab-developers" class="s1-aud-btn" data-audience="developers" aria-selected="false" aria-controls="s1-panel-developers" tabindex="-1">For developers</button>
       </div>
     </div>
     <div class="s1-aud-panel" id="s1-panel-business" role="tabpanel" aria-labelledby="s1-tab-business">
@@ -2190,6 +2188,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=25"></script>
+<script src="assets/app.js?v=26"></script>
 </body>
 </html>
