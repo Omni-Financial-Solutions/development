@@ -582,14 +582,18 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .mkt-dd-btn:hover,.mkt-dd.open .mkt-dd-btn{color:var(--ink);background:var(--paper-2)}
 .dd-caret{font-size:10px;transition:transform .2s}
 .mkt-dd:hover .dd-caret,.mkt-dd:focus-within .dd-caret,.mkt-dd.open .dd-caret{transform:rotate(180deg)}
-.mkt-dd-panel{position:absolute;top:calc(100% + 8px);left:0;min-width:208px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:none;z-index:70}
-.mkt-dd:hover .mkt-dd-panel,.mkt-dd:focus-within .mkt-dd-panel,.mkt-dd.open .mkt-dd-panel{display:block;animation:viewIn .25s cubic-bezier(.3,.7,.3,1) both}
+/* dropdown panel: invisible bridge over the gap + gentle close delay,
+   so the panel never vanishes while the pointer moves down into it */
+.mkt-dd-panel{position:absolute;top:calc(100% + 12px);left:0;min-width:208px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:block;z-index:200;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .28s}
+.mkt-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.mkt-dd:hover .mkt-dd-panel,.mkt-dd:focus-within .mkt-dd-panel,.mkt-dd.open .mkt-dd-panel{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
 .dd-item{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:12px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .dd-item strong{font-family:var(--font-d);font-weight:700;font-size:14.5px}
 .dd-item:hover{background:var(--paper)}
 @media(max-width:860px){
   .mkt-dd{width:100%}
-  .mkt-dd-panel{position:static;min-width:0;box-shadow:none;border:none;padding:4px 0 8px 14px}
+  .mkt-dd-panel{position:static;min-width:0;box-shadow:none;border:none;padding:4px 0 8px 14px;opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none}
+  .mkt-dd-panel::before{display:none}
   .mkt-dd:hover .mkt-dd-panel{display:none}
   .mkt-dd.open .mkt-dd-panel,.mkt-dd:focus-within .mkt-dd-panel{display:block}
 }
@@ -959,22 +963,8 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .sample-1 .s1-nav{order:3;flex-basis:100%;justify-content:flex-start}
   .sample-1 .s1-nav .mkt-links{flex-wrap:wrap}
 }
-/* dropdowns: no hover gap, invisible bridge, gentle close delay.
-   (Was top:calc(100% + 8px) with display toggling, so the panel
-   vanished while the pointer crossed the 8px gap.) */
-.sample-1 .mkt-dd-panel{
-  top:calc(100% + 12px);z-index:200;display:block;
-  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);
-  transition:opacity .18s ease,transform .18s ease,visibility 0s linear .28s;
-}
-.sample-1 .mkt-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
-.sample-1 .mkt-dd:hover .mkt-dd-panel,
-.sample-1 .mkt-dd:focus-within .mkt-dd-panel,
-.sample-1 .mkt-dd.open .mkt-dd-panel{
-  opacity:1;visibility:visible;pointer-events:auto;transform:none;
-  transition:opacity .18s ease,transform .18s ease,visibility 0s;
-  animation:none;
-}
+/* dropdown hover bridge now lives in the base rules (rolled out
+   from Sample 1 to the real home 2026-12-11) */
 .sample-1 .s1-nav .mkt-dd:last-child .mkt-dd-panel{left:auto;right:0}
 @media(max-width:860px){
   .sample-1 .mkt-dd{width:auto}
