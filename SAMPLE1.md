@@ -62,6 +62,14 @@ promoted.
   main-ahead difference. Build with APIs card removed from the
   section in every version.
 
+- "How it works / Selling in three steps" (main, noted 2026-12-11
+  before redesign exploration): eyebrow "How it works", headline
+  "Selling in three steps", supporting "From the box to your first
+  payout, most sellers are live the same day." Three step cards in a
+  grid (.steps-grid / .step-card / .step-num): 1 Order your reader,
+  2 Take payments anywhere, 3 Get paid into Renda, copy as live at
+  commit 0fcdc95. Restore point if the redesign is rejected.
+
 ## Promotion process
 
 1. User picks an item from the decision table.
