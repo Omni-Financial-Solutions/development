@@ -899,3 +899,59 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     if(head) head.addEventListener("click", () => open(panel));
   });
 })();
+
+/* ---------- RenPay QR scan moment (main home dark band;
+   guarded, so Sample 1 without this markup is unaffected) ---------- */
+(() => {
+  const panel = $("[data-renpay-demo]");
+  if(!panel) return;
+  const bar = $(".renpay-band-progress i", panel);
+  const count = $(".renpay-band-count", panel);
+  const status = $(".renpay-band-status-text", panel);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const SCAN_MS = 3200, PAID_MS = 3000;
+  let raf = 0, timer = 0, visible = false, running = false;
+  function setPaid(){
+    panel.classList.remove("is-scanning");
+    panel.classList.add("is-paid");
+    if(bar) bar.style.width = "100%";
+    if(count) count.textContent = "6.0s";
+    if(status) status.textContent = "Paid with RenPay";
+  }
+  function stop(){
+    running = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+  }
+  function cycle(){
+    if(!visible || reduced.matches) return;
+    running = true;
+    panel.classList.remove("is-paid");
+    panel.classList.add("is-scanning");
+    if(status) status.textContent = "Scan with RenPay";
+    const t0 = performance.now();
+    const tick = now => {
+      if(!running) return;
+      const p = Math.min(1, (now - t0) / SCAN_MS);
+      if(bar) bar.style.width = (p * 100).toFixed(1) + "%";
+      if(count) count.textContent = (p * 6).toFixed(1) + "s";
+      if(p < 1){ raf = requestAnimationFrame(tick); }
+      else {
+        setPaid();
+        timer = setTimeout(cycle, PAID_MS);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  if(reduced.matches){ setPaid(); return; }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if(visible && !running) cycle();
+      if(!visible) stop();
+    }, {threshold:.35}).observe(panel);
+  } else {
+    visible = true;
+    cycle();
+  }
+})();

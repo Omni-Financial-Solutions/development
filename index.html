@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=35">
+<link rel="stylesheet" href="assets/style.css?v=36">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -438,23 +438,39 @@
     </div>
   </div>
 
-  <!-- RENPAY SPOTLIGHT -->
-  <div class="section wrap" id="renpay">
-    <div class="renpay-panel">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format&fit=crop" alt="Guests paying and dining in a restaurant">
-      <div class="renpay-copy">
-        <span class="eyebrow dark">RenPay at the counter</span>
+  <!-- RENPAY SPOTLIGHT: dark band with live QR scan moment (main) -->
+  <section class="renpay-band" id="renpay">
+    <div class="wrap renpay-band-grid">
+      <div class="renpay-band-copy">
+        <span class="eyebrow light">RenPay at the counter</span>
         <h2>The QR code that skips the card entirely</h2>
         <p>Your customer scans, confirms in RenPay, and the money moves inside Renda. No card, no card rails, no card fees, and it settles instantly, not next day.</p>
-        <ul class="check-list">
+        <ul class="renpay-band-points">
           <li><strong>1.5% flat</strong> on RenPay QR sales, with no per-sale fee</li>
           <li>Paid from the customer’s Renda balance in about six seconds</li>
           <li>Every scan is a new RenPay user meeting your business</li>
         </ul>
         <button class="btn btn-grad" data-view-link="terminal">See RenPay on the terminal</button>
       </div>
+      <div class="renpay-band-stage">
+        <div class="renpay-band-panel" data-renpay-demo>
+          <div class="renpay-band-panel-head"><span>Maple &amp; Main Café</span><span class="renpay-band-tag">RenPay QR</span></div>
+          <div class="renpay-band-amount">$18.40</div>
+          <div class="renpay-band-qrwrap">
+            <div class="qr-box renpay-band-qr" data-qr="228" role="img" aria-label="RenPay QR code"></div>
+            <span class="renpay-band-scanline" aria-hidden="true"></span>
+            <div class="renpay-band-paid" aria-hidden="true"><span class="renpay-band-check">✓</span><strong>Paid</strong><small>Settled instantly</small></div>
+          </div>
+          <div class="renpay-band-status"><span class="renpay-band-status-text">Scan with RenPay</span><span class="renpay-band-count">0.0s</span></div>
+          <div class="renpay-band-progress"><i></i></div>
+        </div>
+        <div class="renpay-band-fees">
+          <div class="renpay-band-fee"><span>Card · 2.4% + 15¢</span><strong>You keep $17.81</strong></div>
+          <div class="renpay-band-fee is-renpay"><span>RenPay QR · 1.5% flat</span><strong>You keep $18.12</strong><em>31¢ more on this sale</em></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Alfie -->
   <div class="section wrap" id="alfie">
@@ -2300,6 +2316,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=35"></script>
+<script src="assets/app.js?v=36"></script>
 </body>
 </html>

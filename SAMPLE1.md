@@ -85,6 +85,21 @@ promoted.
   zone business panel). Design 1 now lives only in history
   (restore point 0fcdc95); Design 2 in history at 4ea8efe.
 
+- "RenPay at the counter" (main, restore point noted 2026-12-12
+  before redesign): split panel layout (.renpay-panel): restaurant
+  photo left, copy right with eyebrow "RenPay at the counter",
+  headline "The QR code that skips the card entirely", supporting
+  line, three-point check-list (1.5% flat / about six seconds /
+  every scan a new RenPay user), "See RenPay on the terminal"
+  button to the Terminal view. Copy as live at commit 05c97dc.
+  Sample 1 still runs this design inside its audience zone.
+- "RenPay at the counter" redesigned directly on main 2026-12-12,
+  verdict pending: dark full-bleed band, copy verbatim (layout
+  rework only, no rewording), designed QR checkout panel with
+  looping scan-to-Paid animation and a card vs RenPay QR fee strip
+  on an $18.40 sale (keep $17.81 vs $18.12). Main-ahead
+  difference; Sample 1 keeps the restore-point design above.
+
 ## Promotion process
 
 1. User picks an item from the decision table.

@@ -1103,3 +1103,52 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .sample-1 .s1-aud-toggle{width:100%;max-width:400px}
   .sample-1 .s1-aud-btn{padding:0 10px;font-size:14.5px}
 }
+
+/* RenPay dark band with live QR scan moment (main home;
+   Sample 1 keeps the old split panel inside its audience zone) */
+.renpay-band{background:#050505;color:#fff;padding:clamp(72px,8vw,112px) 0;scroll-margin-top:72px}
+.renpay-band-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,88px);align-items:center}
+.renpay-band-copy h2{font-size:clamp(36px,4.4vw,56px);font-weight:800;margin:20px 0 18px;max-width:560px}
+.renpay-band-copy>p{font-size:17.5px;line-height:1.6;color:rgba(255,255,255,.8);max-width:540px}
+.renpay-band-points{list-style:none;display:grid;gap:14px;margin:30px 0 34px}
+.renpay-band-points li{position:relative;padding-left:26px;font-size:16px;color:rgba(255,255,255,.86)}
+.renpay-band-points li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:2px;border-radius:2px;background:var(--grad)}
+.renpay-band-points strong{color:#fff}
+.renpay-band-stage{max-width:460px;width:100%;justify-self:end}
+.renpay-band-panel{background:#fff;color:var(--ink);border-radius:28px;padding:26px 26px 22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75)}
+.renpay-band-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-d);font-weight:700;font-size:15px}
+.renpay-band-tag{font-family:var(--font-m);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-tint);padding:5px 10px;border-radius:999px}
+.renpay-band-amount{font-family:var(--font-d);font-weight:800;font-size:44px;letter-spacing:-.02em;margin:14px 0 18px}
+.renpay-band-qrwrap{position:relative;width:228px;height:228px;margin:0 auto}
+.renpay-band-qr{border:none;border-radius:14px;padding:10px;transition:opacity .45s ease,filter .45s ease}
+.renpay-band-panel.is-paid .renpay-band-qr{opacity:.18;filter:grayscale(1)}
+.renpay-band-scanline{position:absolute;left:6px;right:6px;top:6px;height:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 14px rgba(152,161,171,.9);opacity:0;pointer-events:none}
+.renpay-band-panel.is-scanning .renpay-band-scanline{opacity:1;animation:renpayScan 1.6s ease-in-out infinite alternate}
+@keyframes renpayScan{from{transform:translateY(0)}to{transform:translateY(210px)}}
+.renpay-band-paid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.renpay-band-panel.is-paid .renpay-band-paid{opacity:1;transform:none}
+.renpay-band-check{width:64px;height:64px;border-radius:50%;background:var(--grad);color:#17191C;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(110,118,128,.65);margin-bottom:8px}
+.renpay-band-paid strong{font-family:var(--font-d);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.renpay-band-paid small{font-size:14px;color:var(--ink-soft)}
+.renpay-band-status{display:flex;align-items:center;justify-content:space-between;margin-top:20px;font-family:var(--font-d);font-weight:700;font-size:14.5px}
+.renpay-band-count{font-family:var(--font-m);font-weight:600;color:var(--accent-dark)}
+.renpay-band-progress{height:5px;border-radius:5px;background:var(--accent-tint);margin-top:10px;overflow:hidden}
+.renpay-band-progress i{display:block;height:100%;width:0;border-radius:5px;background:var(--grad)}
+.renpay-band-fees{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.renpay-band-fee{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.renpay-band-fee span{font-size:13px;color:rgba(255,255,255,.66)}
+.renpay-band-fee strong{font-family:var(--font-d);font-weight:800;font-size:19px}
+.renpay-band-fee em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.66)}
+.renpay-band-fee.is-renpay{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3)}
+@media(max-width:980px){
+  .renpay-band-grid{grid-template-columns:1fr}
+  .renpay-band-stage{justify-self:start}
+}
+@media(max-width:520px){
+  .renpay-band-fees{grid-template-columns:1fr}
+  .renpay-band-panel{padding:22px 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .renpay-band-panel.is-scanning .renpay-band-scanline{animation:none;opacity:0}
+  .renpay-band-paid,.renpay-band-qr{transition:none}
+}
