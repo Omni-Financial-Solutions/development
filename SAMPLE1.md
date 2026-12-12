@@ -54,11 +54,12 @@ promoted.
   existed.
 - "One platform" section: redesigned directly on main 2026-12-11.
   An uneven 2x2 bento was built first and rejected by the user the
-  same day (kept in git history at 191c39f); main now carries an
-  editorial numbered index list instead. Build with APIs card
-  removed from the section in both versions. Sample 1 still has the
-  old five-card version, so this is a main-ahead difference to
-  reconcile when Sample 1 is next reset.
+  same day (kept in git history at 191c39f), then an editorial
+  numbered index list, also rejected (5ef7a66). Main now carries
+  expanding photo accordion panels, verdict pending. Build with
+  APIs card removed from the section in every version. Sample 1
+  still has the old five-card version, so this is a main-ahead
+  difference to reconcile when Sample 1 is next reset.
 
 ## Promotion process
 

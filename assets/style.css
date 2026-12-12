@@ -940,40 +940,46 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .bt2-slide,.bt2-writeup{transition-duration:.01s}
 }
 
-/* One platform (main home): editorial index list. Numbered
-   full-width rows on hairlines, thumbnail right, grey hover.
-   Replaced the uneven bento (tried and rejected 2026-12-11,
-   kept in git history at 191c39f). Satoshi/Inter, ink/silver. */
-.platform-index{border-top:1px solid var(--line)}
-.platform-index-row{position:relative;display:grid;grid-template-columns:64px 1fr 1.25fr 180px;gap:32px;align-items:center;padding:40px 24px;border-bottom:1px solid var(--line);transition:background .25s ease}
-.platform-index-row:hover,.platform-index-row:focus-within{background:#F4F4F4}
-.platform-index-row.is-linked{cursor:pointer}
-.platform-index-num{font-family:var(--font-m);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
-.platform-index-row h3{font-family:var(--font-d);font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.1;transition:transform .25s ease}
-.platform-index-row:hover h3{transform:translateX(6px)}
-.platform-index-body p{font-family:var(--font-b);font-size:16px;line-height:1.55;color:var(--ink-soft);max-width:52ch}
-.platform-index-link{position:static}
-.platform-index-link::after{content:"";position:absolute;inset:0}
-.platform-index-link:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
-.platform-index-thumb{width:180px;height:120px;border-radius:14px;overflow:hidden}
-.platform-index-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.platform-index-row:hover .platform-index-thumb img{transform:scale(1.05)}
-@media(max-width:980px){
-  .platform-index-row{grid-template-columns:48px 1fr 140px;gap:24px;padding:32px 16px}
-  .platform-index-body{grid-column:2}
-  .platform-index-thumb{grid-column:3;grid-row:1/span 2;width:140px;height:104px}
-  .platform-index-row h3{font-size:27px}
+/* One platform (main home): expanding photo accordion panels.
+   Four tall photo panels; the open panel grows, the rest narrow
+   to title only. Replaced the uneven bento (191c39f) and the
+   editorial index list (5ef7a66), both tried and rejected
+   2026-12-11 and kept in git history. Satoshi/Inter, ink/white. */
+.platform-accordion{display:flex;gap:14px;height:560px}
+.platform-panel{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;background:var(--ink);transition:flex-grow .6s cubic-bezier(.22,.61,.21,1)}
+.platform-panel.is-open{flex-grow:2.6}
+.platform-panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.platform-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,9,.82) 0%,rgba(5,7,9,.42) 42%,rgba(5,7,9,0) 68%)}
+.platform-panel-content{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;color:#fff;pointer-events:none}
+.platform-panel-num{display:block;font-family:var(--font-m);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.platform-panel h3{margin:0}
+.platform-panel-head{font-family:var(--font-d);font-weight:800;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;line-height:1.12;color:#fff;text-align:left;padding:0;pointer-events:auto;cursor:pointer}
+.platform-panel-head::after{content:"";position:absolute;inset:0}
+.platform-panel-head:focus-visible{outline:none}
+.platform-panel:focus-within{outline:2px solid #F4F4F4;outline-offset:3px}
+.platform-panel-body{width:400px;max-width:100%;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease .12s,transform .35s ease .12s,visibility 0s linear .45s}
+.platform-panel.is-open .platform-panel-body{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease .18s,transform .4s ease .18s,visibility 0s}
+.platform-panel-body p{font-family:var(--font-b);font-size:16px;line-height:1.55;color:rgba(255,255,255,.88);margin-top:12px}
+.platform-panel-link{position:relative;z-index:3;font-family:var(--font-d);font-weight:700;font-size:15px;color:#fff;padding:0;margin-top:16px;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:2px;transition:border-color .2s ease}
+.platform-panel-link:hover{border-color:#fff}
+.platform-panel-link:focus-visible{outline:2px solid #F4F4F4;outline-offset:4px;border-radius:2px}
+@media(max-width:1100px){
+  .platform-accordion{height:500px}
+  .platform-panel-body{width:300px}
+  .platform-panel-content{left:22px;right:22px;bottom:22px}
 }
-@media(max-width:640px){
-  .platform-index-row{grid-template-columns:40px 1fr;gap:14px 18px;padding:28px 8px}
-  .platform-index-body{grid-column:2}
-  .platform-index-thumb{grid-column:2;grid-row:auto;width:100%;height:180px}
-  .platform-index-row h3{font-size:24px}
+@media(max-width:860px){
+  .platform-accordion{flex-direction:column;height:auto;gap:10px}
+  .platform-panel{flex:none;height:72px;border-radius:16px;transition:height .55s cubic-bezier(.22,.61,.21,1)}
+  .platform-panel.is-open{height:360px}
+  .platform-panel-content{left:20px;right:20px;bottom:18px}
+  .platform-panel-num{display:none}
+  .platform-panel-head{font-size:21px}
+  .platform-panel-body{width:auto}
+  .platform-panel:not(.is-open) .platform-panel-content{bottom:50%;transform:translateY(50%)}
 }
 @media(prefers-reduced-motion:reduce){
-  .platform-index-row,.platform-index-row h3,.platform-index-thumb img{transition:none}
-  .platform-index-row:hover h3{transform:none}
-  .platform-index-row:hover .platform-index-thumb img{transform:none}
+  .platform-panel,.platform-panel-body,.platform-panel.is-open .platform-panel-body{transition:none}
 }
 
 /* ============================================================

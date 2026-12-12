@@ -875,3 +875,27 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   window.addEventListener("hashchange", syncFromHash);
   syncFromHash();
 })();
+
+/* ---------- One platform expanding photo accordion (main home only;
+   guarded, so Sample 1 without this markup is unaffected) ---------- */
+(() => {
+  const acc = $(".platform-accordion");
+  if(!acc) return;
+  const panels = $$(".platform-panel", acc);
+  if(!panels.length) return;
+  function open(panel){
+    panels.forEach(p => {
+      const on = p === panel;
+      p.classList.toggle("is-open", on);
+      const head = $(".platform-panel-head", p);
+      if(head) head.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+  const hoverable = window.matchMedia("(hover:hover) and (min-width:861px)");
+  panels.forEach(panel => {
+    panel.addEventListener("mouseenter", () => { if(hoverable.matches) open(panel); });
+    panel.addEventListener("focusin", () => open(panel));
+    const head = $(".platform-panel-head", panel);
+    if(head) head.addEventListener("click", () => open(panel));
+  });
+})();
