@@ -140,13 +140,6 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .strip strong{font-family:var(--font-d);font-size:16.5px;color:var(--ink-soft)}
 
 /* products */
-.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.prod-card{background:var(--card);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
-.prod-card.big{grid-column:span 2;grid-row:span 2;padding:0;overflow:hidden}
-.prod-card.big img{height:300px;width:100%;object-fit:cover}
-.prod-card.big .prod-body{padding:30px}
-.prod-card h3{font-size:21px;margin-bottom:9px}
-.prod-card p{color:var(--ink-soft);font-size:15.5px}
 .p-ico{display:inline-flex;width:42px;height:42px;border-radius:13px;background:var(--paper-2);align-items:center;justify-content:center;font-size:17px;font-weight:700;margin-bottom:16px;color:var(--ink)}
 
 /* business types */
@@ -435,7 +428,6 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 
 /* ---------- responsive ---------- */
 @media(max-width:1080px){
-  .prod-grid{grid-template-columns:repeat(2,1fr)}
   .hw-grid{grid-template-columns:repeat(2,1fr)}
   .kpi-row{grid-template-columns:repeat(2,1fr)}
   .dash-grid{grid-template-columns:1fr}
@@ -462,8 +454,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .cust-amount{font-size:42px}
 }
 @media(max-width:520px){
-  .prod-grid,.hw-grid,.pos-items,.kpi-row{grid-template-columns:1fr 1fr}
-  .prod-card.big{grid-column:span 2}
+  .hw-grid,.pos-items,.kpi-row{grid-template-columns:1fr 1fr}
   .hero-proof{gap:20px}
   .field-row{grid-template-columns:1fr}
   .brand-sub{display:none}
