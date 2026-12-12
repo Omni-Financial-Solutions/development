@@ -72,15 +72,18 @@ promoted.
 
 - "How it works" design iterations on main (naming user-set
   2026-12-12). Design 1: original three step cards grid, noted
-  above as the restore point, still in Sample 1. Design 2:
+  above as the restore point. Design 2:
   sticky-visual scrolling steps, built directly on main 2026-12-12
   (4ea8efe): left sticky visual crossfading per step (device photo,
   reader photo, designed payout panel), right scrolling steps with
   progress line. Design 3: three tall portrait photo cards side by
   side (numeral, title and copy anchored bottom-left over a dark
   gradient, payout chip on card 3), built on main 2026-12-12,
-  verdict pending. Sample 1 still has Design 1, so this is a
-  main-ahead difference to reconcile at the next Sample 1 reset.
+  verdict pending. Design 3 was replicated into Sample 1 on
+  2026-12-12 per user, WITHOUT the 01/02/03 numerals (main keeps
+  them; everything else identical, section sits in the audience
+  zone business panel). Design 1 now lives only in history
+  (restore point 0fcdc95); Design 2 in history at 4ea8efe.
 
 ## Promotion process
 
