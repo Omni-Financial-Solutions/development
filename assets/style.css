@@ -973,53 +973,33 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .platform-panel,.platform-panel-body,.platform-panel.is-open .platform-panel-body{transition:none}
 }
 
-/* How it works (main home): sticky visual + scrolling steps.
-   Left visual pins under the header and crossfades per step;
-   right column steps activate as they reach mid-viewport.
-   Replaced the three step cards grid 2026-12-12 (restore point
-   noted in SAMPLE1.md; Sample 1 keeps the old cards). */
-/* retained animation transform would break position:sticky inside
-   the marketing view; end state is identical without the fill */
-#view-marketing.active{animation-fill-mode:backwards}
-.how-sticky{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(40px,5vw,72px);align-items:start}
-.how-visual{position:sticky;top:96px;height:min(600px,calc(100vh - 140px));min-height:440px;border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow-sm)}
-.how-frame{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}
-.how-frame.is-active{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}
-.how-frame>img{width:100%;height:100%;object-fit:cover}
-.how-chip{position:absolute;left:22px;bottom:22px;z-index:2;font-family:var(--font-d);font-weight:700;font-size:13px;color:var(--ink);background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;box-shadow:var(--shadow-sm)}
-.how-frame-payout{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 20% 0%,#232A30 0%,#0B0E11 62%);padding:40px}
-.how-payout-card{width:min(430px,100%);color:#fff}
-.how-payout-eyebrow{display:block;font-family:var(--font-m);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.how-payout-amount{display:block;font-family:var(--font-d);font-weight:800;font-size:clamp(44px,4.6vw,64px);letter-spacing:-.02em;line-height:1.05;margin:14px 0 30px}
-.how-payout-rows{border-top:1px solid var(--line-light)}
-.how-payout-rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-light);font-size:15px;color:rgba(255,255,255,.78)}
-.how-payout-rows strong{font-family:var(--font-m);font-weight:600;font-size:15px;color:#fff;white-space:nowrap}
-.how-payout-rows>.how-payout-total{color:#fff;font-weight:600}
-.how-payout-note{display:block;margin-top:22px;font-size:14px;color:rgba(255,255,255,.62)}
-.how-steps{position:relative;--how-progress:33.333%}
-.how-steps::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
-.how-steps::after{content:"";position:absolute;left:10px;top:8px;width:2px;height:calc((100% - 16px)*var(--how-progress)/100);border-radius:2px;background:var(--ink);transition:height .5s ease}
-.how-step{position:relative;min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:48px 0 48px 52px;opacity:.45;transition:opacity .45s ease}
-.how-step.is-active{opacity:1}
-.how-step::before{content:"";position:absolute;left:4px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);transform:translateY(-50%);transition:background .3s ease,border-color .3s ease}
-.how-step.is-active::before{background:var(--ink);border-color:var(--ink)}
-.how-step-num{font-family:var(--font-m);font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--accent-dark)}
-.how-step h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;margin:14px 0 14px}
-.how-step p{font-size:17px;line-height:1.6;color:var(--ink-soft);max-width:46ch}
-.how-step-visual{display:none}
+/* How it works, Design 3 (main home): three tall portrait photo
+   cards. Design 1 = step cards grid (restore point, still in
+   Sample 1); Design 2 = sticky visual (4ea8efe). See SAMPLE1.md. */
+.how-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how-card{position:relative;transition:transform .35s ease}
+.how-card:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-23px;z-index:3;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font-family:var(--font-d);font-weight:700;font-size:15px;line-height:30px;text-align:center;box-shadow:var(--shadow-sm);transform:translateY(-50%)}
+.how-card-media{position:relative;height:600px;border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow-sm)}
+.how-card-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.how-card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,.04) 34%,rgba(11,14,17,.62) 68%,rgba(11,14,17,.92) 100%)}
+.how-card:hover{transform:translateY(-4px)}
+.how-card:hover .how-card-media>img{transform:scale(1.04)}
+.how-card-copy{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;color:#fff}
+.how-card-num{display:block;font-family:var(--font-d);font-weight:800;font-size:60px;line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.26);-webkit-text-stroke:1.5px rgba(255,255,255,.78);margin-bottom:14px}
+.how-card-copy h3{font-size:28px;font-weight:800;margin-bottom:10px}
+.how-card-copy p{font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.86)}
+.how-card-chip{position:absolute;top:22px;left:22px;right:22px;z-index:2;font-family:var(--font-d);font-weight:600;font-size:13px;color:#fff;background:rgba(11,14,17,.42);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 15px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.how-card-chip strong{font-family:var(--font-m);font-weight:600}
 @media(max-width:980px){
-  .how-sticky{grid-template-columns:1fr;gap:0}
-  .how-visual{display:none}
-  .how-steps::before,.how-steps::after{display:none}
-  .how-step{min-height:0;padding:0 0 52px;opacity:1}
-  .how-step::before{display:none}
-  .how-step-visual{display:block;position:relative;height:320px;border-radius:20px;overflow:hidden;margin-bottom:26px;background:var(--ink)}
-  .how-step-visual>img{width:100%;height:100%;object-fit:cover}
-  .how-step-visual-payout{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 20% 0%,#232A30 0%,#0B0E11 62%);padding:32px 28px;height:auto;min-height:320px}
-  .how-payout-amount{font-size:44px}
+  .how-cards{grid-template-columns:1fr;gap:18px}
+  .how-card-media{height:420px}
+  .how-card:not(:last-child)::after{display:none}
+  .how-card:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .how-frame,.how-frame.is-active,.how-step,.how-steps::after{transition:none}
+  .how-card,.how-card-media>img{transition:none}
+  .how-card:hover{transform:none}
+  .how-card:hover .how-card-media>img{transform:none}
 }
 
 /* ============================================================

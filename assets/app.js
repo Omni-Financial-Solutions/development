@@ -899,27 +899,3 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     if(head) head.addEventListener("click", () => open(panel));
   });
 })();
-
-/* ---------- How it works sticky visual (main home only; guarded,
-   so Sample 1 without this markup is unaffected) ---------- */
-(() => {
-  const wrap = $(".how-sticky");
-  if(!wrap) return;
-  const steps = $$(".how-step", wrap);
-  const frames = $$(".how-frame", wrap);
-  const rail = $(".how-steps", wrap);
-  if(!steps.length || !frames.length) return;
-  function activate(i){
-    steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
-    frames.forEach((f, j) => f.classList.toggle("is-active", j === i));
-    if(rail) rail.style.setProperty("--how-progress", ((i + 1) / steps.length * 100).toFixed(3));
-  }
-  if("IntersectionObserver" in window){
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if(e.isIntersecting) activate(steps.indexOf(e.target));
-      });
-    }, {rootMargin: "-45% 0px -45% 0px", threshold: 0});
-    steps.forEach(s => io.observe(s));
-  }
-})();
