@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=32">
+<link rel="stylesheet" href="assets/style.css?v=33">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -403,10 +403,59 @@
       <h2>Selling in three steps</h2>
       <p>From the box to your first payout, most sellers are live the same day.</p>
     </div>
-    <div class="steps-grid">
-      <article class="step-card"><span class="step-num">1</span><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=900&q=80&auto=format&fit=crop" alt="Unboxing a payment terminal at a counter"><h3>Order your reader</h3><p>Create an account in minutes and order a reader or register. Your first reader is free, and Tap on Phone works while it ships.</p></article>
-      <article class="step-card"><span class="step-num">2</span><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop" alt="A customer paying at a café counter"><h3>Take payments anywhere</h3><p>Counter, table, market stall or online. Cards, tap, wallets, Interac and RenPay QR, all on the same account.</p></article>
-      <article class="step-card"><span class="step-num">3</span><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80&auto=format&fit=crop" alt="Reviewing business finances on a laptop"><h3>Get paid into Renda</h3><p>Payouts land in your Renda account the next day. Alfie handles the rest: reconciliation, tax set aside and a clear view of what is yours to spend.</p></article>
+    <div class="how-sticky">
+      <div class="how-visual" aria-hidden="true">
+        <figure class="how-frame is-active" data-how-frame="0">
+          <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=1400&q=80&auto=format&fit=crop" alt="">
+          <figcaption class="how-chip">Day one</figcaption>
+        </figure>
+        <figure class="how-frame" data-how-frame="1">
+          <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=1400&q=80&auto=format&fit=crop" alt="">
+          <figcaption class="how-chip">First sale</figcaption>
+        </figure>
+        <div class="how-frame how-frame-payout" data-how-frame="2">
+          <div class="how-payout-card">
+            <span class="how-payout-eyebrow">Payout to Renda</span>
+            <strong class="how-payout-amount">$3,611.58</strong>
+            <div class="how-payout-rows">
+              <div><span>Sales matched by Alfie</span><strong>96 payments</strong></div>
+              <div><span>Tax set aside</span><strong>$412.66</strong></div>
+              <div class="how-payout-total"><span>Yours to spend</span><strong>$3,198.92</strong></div>
+            </div>
+            <span class="how-payout-note">Landed in your Renda account, next morning.</span>
+          </div>
+          <span class="how-chip">Next morning</span>
+        </div>
+      </div>
+      <div class="how-steps">
+        <article class="how-step is-active" data-how-step="0">
+          <div class="how-step-visual" aria-hidden="true"><img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=1000&q=80&auto=format&fit=crop" alt=""><span class="how-chip">Day one</span></div>
+          <span class="how-step-num">01</span>
+          <h3>Order your reader</h3>
+          <p>Create an account in minutes and order a reader or register. Your first reader is free, and Tap on Phone works while it ships.</p>
+        </article>
+        <article class="how-step" data-how-step="1">
+          <div class="how-step-visual" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=1000&q=80&auto=format&fit=crop" alt=""><span class="how-chip">First sale</span></div>
+          <span class="how-step-num">02</span>
+          <h3>Take payments anywhere</h3>
+          <p>Counter, table, market stall or online. Cards, tap, wallets, Interac and RenPay QR, all on the same account.</p>
+        </article>
+        <article class="how-step" data-how-step="2">
+          <div class="how-step-visual how-step-visual-payout" aria-hidden="true"><div class="how-payout-card">
+            <span class="how-payout-eyebrow">Payout to Renda</span>
+            <strong class="how-payout-amount">$3,611.58</strong>
+            <div class="how-payout-rows">
+              <div><span>Sales matched by Alfie</span><strong>96 payments</strong></div>
+              <div><span>Tax set aside</span><strong>$412.66</strong></div>
+              <div class="how-payout-total"><span>Yours to spend</span><strong>$3,198.92</strong></div>
+            </div>
+            <span class="how-payout-note">Landed in your Renda account, next morning.</span>
+          </div><span class="how-chip">Next morning</span></div>
+          <span class="how-step-num">03</span>
+          <h3>Get paid into Renda</h3>
+          <p>Payouts land in your Renda account the next day. Alfie handles the rest: reconciliation, tax set aside and a clear view of what is yours to spend.</p>
+        </article>
+      </div>
     </div>
   </div>
 
@@ -2272,6 +2321,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=32"></script>
+<script src="assets/app.js?v=33"></script>
 </body>
 </html>

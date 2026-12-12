@@ -70,6 +70,13 @@ promoted.
   2 Take payments anywhere, 3 Get paid into Renda, copy as live at
   commit 0fcdc95. Restore point if the redesign is rejected.
 
+- "How it works" sticky-visual redesign built directly on main
+  2026-12-12, verdict pending: left sticky visual crossfading per
+  step (device photo, reader photo, designed payout panel), right
+  scrolling steps with progress line. Sample 1 keeps the old three
+  step cards noted above, so this is a main-ahead difference to
+  reconcile at the next Sample 1 reset.
+
 ## Promotion process
 
 1. User picks an item from the decision table.
