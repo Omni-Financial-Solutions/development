@@ -114,13 +114,18 @@ promoted.
   (260x260) with smooth rounded corners at bottom right, scan
   animation removed, fee chip removed, and the three points now
   use the developer section check-list checkmarks (check-list
-  light) instead of silver dashes. Sample 1 unchanged.
+  light) instead of silver dashes. Ported into Sample 1
+  2026-12-15 per user, replacing the old split panel inside the
+  audience zone business panel; RenPay now matches main on both
+  pages (split panel CSS removed as dead).
 - Main home section headlines set to the clip headline's boldness
   2026-12-15 per user: .clip-overlay h2 computes to 700, so main
-  marketing .sec-head h2 went 800 to 700 (scoped
-  body:not(.sample-1) #view-marketing). First hero h1 stays 800,
+  marketing .sec-head h2 went 800 to 700. First hero h1 stays 800,
   clip headline unchanged, Alfie/Developers headlines already 700.
-  Sample 1 headlines unchanged (still 800).
+  Ported to Sample 1 2026-12-15 per user: the :not(.sample-1)
+  scope was dropped so marketing .sec-head h2 is 700 on both
+  pages, and the audience zone header ("One platform, two ways
+  in.") also went 800 to 700. Headline weight now matches main.
 
 ## Promotion process
 
