@@ -109,6 +109,12 @@ promoted.
   chip under the QR card (hidden on small screens). Dark band
   above is the restore point (9aadc98); Sample 1 still keeps the
   original split panel in its audience zone.
+- RenPay photo section adjusted on main 2026-12-15 per user:
+  image taller (2:1, 680px minimum at desktop), QR card square
+  (260x260) with smooth rounded corners at bottom right, scan
+  animation removed, fee chip removed, and the three points now
+  use the developer section check-list checkmarks (check-list
+  light) instead of silver dashes. Sample 1 unchanged.
 
 ## Promotion process
 
