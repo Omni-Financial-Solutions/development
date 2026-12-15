@@ -81,6 +81,10 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .sec-head{max-width:680px;margin:0 auto 48px;text-align:center}
 .sec-head.left{margin-left:0;text-align:left}
 .sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin:18px 0 14px}
+/* Main home only (2026-12-15): section headlines at the clip headline's
+   boldness (.clip-overlay h2 computes to 700). First hero h1 excluded;
+   Sample 1 keeps 800 via the :not(.sample-1) scope. */
+body:not(.sample-1) #view-marketing .sec-head h2{font-weight:700}
 .sec-head p{font-size:17.5px;color:var(--ink-soft)}
 .sec-sub{font-size:17.5px;color:var(--ink-soft);margin:16px 0 22px;max-width:520px}
 .check-list{list-style:none;display:grid;gap:10px}

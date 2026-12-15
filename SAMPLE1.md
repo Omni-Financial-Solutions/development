@@ -115,6 +115,12 @@ promoted.
   animation removed, fee chip removed, and the three points now
   use the developer section check-list checkmarks (check-list
   light) instead of silver dashes. Sample 1 unchanged.
+- Main home section headlines set to the clip headline's boldness
+  2026-12-15 per user: .clip-overlay h2 computes to 700, so main
+  marketing .sec-head h2 went 800 to 700 (scoped
+  body:not(.sample-1) #view-marketing). First hero h1 stays 800,
+  clip headline unchanged, Alfie/Developers headlines already 700.
+  Sample 1 headlines unchanged (still 800).
 
 ## Promotion process
 
