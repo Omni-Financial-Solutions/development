@@ -93,12 +93,22 @@ promoted.
   every scan a new RenPay user), "See RenPay on the terminal"
   button to the Terminal view. Copy as live at commit 05c97dc.
   Sample 1 still runs this design inside its audience zone.
-- "RenPay at the counter" redesigned directly on main 2026-12-12,
-  verdict pending: dark full-bleed band, copy verbatim (layout
-  rework only, no rewording), designed QR checkout panel with
-  looping scan-to-Paid animation and a card vs RenPay QR fee strip
-  on an $18.40 sale (keep $17.81 vs $18.12). Main-ahead
-  difference; Sample 1 keeps the restore-point design above.
+- "RenPay at the counter" redesigned directly on main 2026-12-12:
+  dark full-bleed band, copy verbatim (layout rework only, no
+  rewording), designed QR checkout panel with looping scan-to-Paid
+  animation and a card vs RenPay QR fee strip on an $18.40 sale
+  (keep $17.81 vs $18.12). Restore point: commit 9aadc98.
+- "RenPay at the counter" reworked again on main 2026-12-15,
+  verdict pending, following the Square payments page section
+  "Find the information you need to keep going.": light section,
+  header (eyebrow + headline verbatim) above one wide full-column
+  photo (21:9, about 600px tall, customer paying at a counter
+  terminal), supporting line, three points and button bottom-left
+  over a scrim, floating white QR card right with $18.40 and
+  "Paid · Settled instantly", fee comparison kept as a frosted
+  chip under the QR card (hidden on small screens). Dark band
+  above is the restore point (9aadc98); Sample 1 still keeps the
+  original split panel in its audience zone.
 
 ## Promotion process
 
