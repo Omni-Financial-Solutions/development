@@ -1209,3 +1209,52 @@ body.sample-1{background:#FFFFFF}
   .alfie-b-stat{padding:26px 24px}
 }
 @media(prefers-reduced-motion:reduce){.alfie-b-live i{animation:none}}
+
+/* Alfie alternative C on main home, below B for comparison
+   (2026-12-16). First-hero layout without the black background:
+   words left, photo with float-card stickers right, light ground.
+   Alfie gradient used only in these accents. */
+.alfie-c{padding-top:16px}
+.alfie-c-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,56px);align-items:center}
+.alfie-c-eyebrow{background:#fff;border-color:var(--line);color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.alfie-c-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(120deg,#00F6FF,#03484B);flex:none}
+.alfie-c-copy h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:18px 0 14px}
+.alfie-c-copy>p{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:540px}
+.alfie-c-list{margin-top:24px}
+.alfie-c-list strong{color:var(--ink)}
+.alfie-c-thread{display:grid;gap:8px;margin-top:22px}
+.alfie-c-thread:empty{margin-top:0}
+.alfie-c-msg{justify-self:start;max-width:92%;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:6px;padding:11px 14px;font-size:14px;line-height:1.5;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.alfie-c-msg-user{justify-self:end;background:var(--ink);color:#fff;border-color:transparent;border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.alfie-c-ask{margin-top:22px;display:flex;align-items:center;gap:10px;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;box-shadow:var(--shadow-sm)}
+.alfie-c-ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px}
+.alfie-c-ask input::placeholder{color:var(--muted)}
+.alfie-c-ask button{width:36px;height:36px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff;font-weight:800}
+.alfie-c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.alfie-c-visual{position:relative;min-height:560px}
+.alfie-c-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+.alfie-c-sticker{max-width:320px}
+.alfie-c-ico{background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff}
+.alfie-c-sticker-matched{top:24px;left:-18px}
+.alfie-c-sticker-ahead{top:118px;right:18px;animation-delay:-1.5s}
+.alfie-c-sticker-tax{bottom:138px;left:-24px;animation-delay:-3s}
+.alfie-c-sticker-supplier{bottom:22px;right:18px;max-width:330px;animation-delay:-4.5s}
+.alfie-c-schedule{font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(120deg,#00A9B5,#03484B);border-radius:999px;padding:8px 14px}
+.alfie-c-schedule:hover{filter:brightness(1.12)}
+.alfie-c-scheduled{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:var(--accent-dark)}
+@media(max-width:1080px){
+  .alfie-c-grid{grid-template-columns:1fr}
+  .alfie-c-visual{min-height:520px}
+  .alfie-c-sticker-matched{left:14px}
+  .alfie-c-sticker-tax{left:14px}
+}
+@media(max-width:620px){
+  .alfie-c{padding-top:4px}
+  .alfie-c-visual{min-height:580px}
+  .alfie-c-sticker{max-width:min(262px,calc(100% - 24px));padding:12px 14px}
+  .alfie-c-sticker-matched{top:14px;left:12px}
+  .alfie-c-sticker-ahead{top:134px;right:12px}
+  .alfie-c-sticker-tax{bottom:164px;left:12px}
+  .alfie-c-sticker-supplier{bottom:14px;right:12px;max-width:min(292px,calc(100% - 24px))}
+}
+@media(prefers-reduced-motion:reduce){.alfie-c-sticker{animation:none}}

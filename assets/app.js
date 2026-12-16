@@ -944,3 +944,36 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     });
   }
 })();
+
+/* ---------- Alfie alternative C section (main home only; guarded) ---------- */
+(() => {
+  const section = $(".alfie-c");
+  if(!section) return;
+  const schedule = $(".alfie-c-schedule", section);
+  const scheduled = $(".alfie-c-scheduled", section);
+  if(schedule && scheduled){
+    schedule.addEventListener("click", () => {
+      schedule.hidden = true;
+      scheduled.hidden = false;
+    });
+  }
+  const form = $(".alfie-c-ask", section);
+  const input = $("#alfie-c-ask-input", section);
+  const thread = $(".alfie-c-thread", section);
+  if(form && input && thread){
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if(!q) return;
+      const user = document.createElement("div");
+      user.className = "alfie-c-msg alfie-c-msg-user";
+      user.textContent = q;
+      thread.appendChild(user);
+      const reply = document.createElement("div");
+      reply.className = "alfie-c-msg";
+      reply.textContent = "I am watching today’s payments live. Sales, fees and payouts are matched, HST is set aside, and I will prepare the next move for your approval.";
+      thread.appendChild(reply);
+      input.value = "";
+    });
+  }
+})();

@@ -139,6 +139,12 @@ promoted.
   tiles in varied spans. Current section untouched. Original vs
   B choice pending; when chosen, remove the loser section and its
   code. Sample 1 unchanged apart from asset bump.
+- Alternative C added below B on main 2026-12-16 per user idea:
+  reuse the first hero layout (words left, photo with sticker
+  cards right) without the black background, on the light page
+  ground. Original vs B vs C choice pending; when chosen, remove
+  the loser sections and their code. Sample 1 unchanged apart
+  from asset bump.
 
 ## Promotion process
 
