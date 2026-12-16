@@ -128,6 +128,14 @@ promoted.
   pages, and the audience zone header ("One platform, two ways
   in.") also went 800 to 700. Headline weight now matches main.
 
+- "Alfie, inside Omni" alternative design built directly on main
+  2026-12-16, placed directly below the current Alfie section so
+  the user can compare; current section untouched. Alternative:
+  centred header, four capability cards, then a wide dark live
+  panel with an event feed beside the Alfie conversation and Ask
+  Alfie capsule. Choice pending; when chosen, remove the loser
+  section and its code. Sample 1 unchanged apart from asset bump.
+
 ## Promotion process
 
 1. User picks an item from the decision table.

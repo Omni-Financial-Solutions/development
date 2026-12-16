@@ -899,3 +899,48 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     if(head) head.addEventListener("click", () => open(panel));
   });
 })();
+
+/* ---------- Alfie alternative section (main home only; guarded) ---------- */
+(() => {
+  const section = $(".alfie-alt");
+  if(!section) return;
+  const schedule = $(".alfie-alt-schedule", section);
+  const notNow = $(".alfie-alt-not-now", section);
+  const scheduled = $(".alfie-alt-scheduled", section);
+  if(schedule && scheduled){
+    schedule.addEventListener("click", () => {
+      schedule.hidden = true;
+      if(notNow) notNow.hidden = true;
+      scheduled.hidden = false;
+    });
+  }
+  if(notNow && schedule){
+    notNow.addEventListener("click", () => {
+      notNow.hidden = true;
+      schedule.textContent = "Schedule payment";
+    });
+  }
+  const form = $(".alfie-alt-ask", section);
+  const input = $("#alfie-alt-ask-input", section);
+  const thread = $(".alfie-alt-thread", section);
+  if(form && input && thread){
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if(!q) return;
+      const user = document.createElement("div");
+      user.className = "alfie-alt-msg alfie-alt-msg-user";
+      const userText = document.createElement("p");
+      userText.textContent = q;
+      user.appendChild(userText);
+      thread.appendChild(user);
+      const reply = document.createElement("div");
+      reply.className = "alfie-alt-msg";
+      const replyText = document.createElement("p");
+      replyText.textContent = "I am watching today’s payments live. Sales, fees and payouts are matched, HST is set aside, and I will prepare the next move for your approval.";
+      reply.appendChild(replyText);
+      thread.appendChild(reply);
+      input.value = "";
+    });
+  }
+})();

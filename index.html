@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=41">
+<link rel="stylesheet" href="assets/style.css?v=42">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -492,6 +492,94 @@
       </div>
     </div>
   </div>
+
+  <!-- Alfie alternative design, below current for comparison -->
+  <section class="section wrap alfie-alt" aria-label="Alfie, inside Omni">
+    <div class="sec-head alfie-alt-head">
+      <span class="eyebrow dark alfie-alt-eyebrow">Alfie, inside Omni</span>
+      <h2>Omni takes the payment. Alfie does the finance.</h2>
+      <p>Every Omni payment is understood the moment it lands. Alfie matches it to an order, reserves the tax, updates your forecast and prepares the next move, then asks for one tap, not a weekend of bookkeeping.</p>
+    </div>
+    <div class="alfie-alt-cards">
+      <article class="alfie-alt-card">
+        <span class="alfie-alt-icon" aria-hidden="true">01</span>
+        <h3>Reconciliation, done</h3>
+        <p>sales, fees and payouts matched automatically</p>
+      </article>
+      <article class="alfie-alt-card">
+        <span class="alfie-alt-icon" aria-hidden="true">02</span>
+        <h3>Tax, set aside</h3>
+        <p>HST / GST reserved in Sense Save as you sell</p>
+      </article>
+      <article class="alfie-alt-card">
+        <span class="alfie-alt-icon" aria-hidden="true">03</span>
+        <h3>Cash flow, seen early</h3>
+        <p>shortfalls flagged days before they bite</p>
+      </article>
+      <article class="alfie-alt-card">
+        <span class="alfie-alt-icon" aria-hidden="true">04</span>
+        <h3>Actions, prepared</h3>
+        <p>supplier payments and transfers drafted for approval</p>
+      </article>
+    </div>
+    <div class="alfie-alt-panel">
+      <div class="alfie-alt-panel-head">
+        <div><strong>Alfie</strong><span>Watching today’s payments</span></div>
+        <span class="alfie-alt-live"><i aria-hidden="true"></i>Live</span>
+      </div>
+      <div class="alfie-alt-panel-grid">
+        <div class="alfie-alt-feed" aria-label="Alfie activity today">
+          <div class="alfie-alt-event">
+            <span class="alfie-alt-tick" aria-hidden="true">✓</span>
+            <div><strong>Payment landed</strong><small>$18.40 · RenPay QR</small></div>
+            <time>Just now</time>
+          </div>
+          <div class="alfie-alt-event">
+            <span class="alfie-alt-tick" aria-hidden="true">✓</span>
+            <div><strong>Matched to order</strong><small>Order #1043 · fees reconciled</small></div>
+            <time>9:41 am</time>
+          </div>
+          <div class="alfie-alt-event">
+            <span class="alfie-alt-tick" aria-hidden="true">✓</span>
+            <div><strong>HST reserved</strong><small>$412.66 set aside in Sense Save</small></div>
+            <time>Today</time>
+          </div>
+          <div class="alfie-alt-event">
+            <span class="alfie-alt-tick" aria-hidden="true">✓</span>
+            <div><strong>Forecast updated</strong><small>Tracking 18% ahead of your usual Thursday</small></div>
+            <time>Today</time>
+          </div>
+          <div class="alfie-alt-event">
+            <span class="alfie-alt-tick alfie-alt-tick-wait" aria-hidden="true">•</span>
+            <div><strong>Supplier payment prepared</strong><small>$1,240 due tomorrow · waiting for approval</small></div>
+            <time>Next</time>
+          </div>
+        </div>
+        <div class="alfie-alt-chat">
+          <div class="alfie-alt-msg">
+            <p>Today is tracking 18% ahead of your usual Thursday. I have set aside <strong>$412.66</strong> in HST and matched all 96 payments.</p>
+            <time>Just now · working live</time>
+          </div>
+          <div class="alfie-alt-msg">
+            <p>Your bean supplier invoice ($1,240) is due tomorrow. Your payout covers it with $2,180 to spare. Want me to schedule it?</p>
+            <div class="alfie-alt-actions">
+              <button class="alfie-alt-schedule" type="button">Schedule payment</button>
+              <button class="alfie-alt-not-now" type="button">Not now</button>
+              <span class="alfie-alt-scheduled" hidden>Scheduled ✓</span>
+            </div>
+          </div>
+          <div class="alfie-alt-msg alfie-alt-msg-user"><p>What were my best hours this week?</p></div>
+          <div class="alfie-alt-msg"><p>Weekday mornings, 8 to 10. RenPay QR payments made up 31% of those sales, your fastest checkout by far.</p></div>
+          <div class="alfie-alt-thread" aria-live="polite"></div>
+          <form class="alfie-alt-ask">
+            <label class="alfie-alt-sr" for="alfie-alt-ask-input">Ask Alfie</label>
+            <input id="alfie-alt-ask-input" type="text" placeholder="Ask Alfie about your money…" autocomplete="off">
+            <button type="submit" aria-label="Send question to Alfie">↑</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- DEVELOPERS -->
   <div class="section wrap" id="developers">
@@ -2311,6 +2399,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=41"></script>
+<script src="assets/app.js?v=42"></script>
 </body>
 </html>
