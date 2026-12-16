@@ -1176,64 +1176,94 @@ body.sample-1{background:#FFFFFF}
 @media(prefers-reduced-motion:reduce){.alfie-home-sticker{animation:none}}
 
 /* ============================================================
-   MAIN HOME SPACING TRIAL (2026-12-16, verdict pending)
-   Shopify POS page rhythm borrowed for the main home marketing
-   screen only: generous section padding, header-to-content
-   gap, card padding and gutters on an 8px scale. Spacing only:
-   no font family, weight or size changes, no colour, copy,
-   image or layout-structure changes. Every rule is scoped
-   body:not(.sample-1) #view-marketing so Sample 1 and the
-   other main screens are untouched. Reversible: delete this
-   block to restore the previous spacing. See SAMPLE1.md.
+   HOME SPACING TRIAL (2026-12-16, verdict pending)
+   Shopify POS page rhythm borrowed for the home marketing
+   screen, applied to main first and extended to Sample 1 the
+   same day per user: generous section padding, header-to-
+   content gap, card padding and gutters on an 8px scale.
+   Spacing only: no font family, weight or size changes, no
+   colour, copy, image or layout-structure changes. Rules are
+   scoped #view-marketing so the other screens are untouched;
+   Sample 1 adaptations (clip-first page, hardware bento,
+   audience zone) follow the shared rules. Reversible: delete
+   this block to restore the previous spacing. See SAMPLE1.md.
    ============================================================ */
 /* section rhythm: 88px -> 112px vertical (mobile 60 -> 72) */
-body:not(.sample-1) #view-marketing .section{padding-top:112px;padding-bottom:112px}
+#view-marketing .section{padding-top:112px;padding-bottom:112px}
 /* clip box outer rhythm (internal design untouched) */
-body:not(.sample-1) #view-marketing .clip-section{margin-top:64px;margin-bottom:48px}
+#view-marketing .clip-section{margin-top:64px;margin-bottom:48px}
 /* business-types full-bleed: header block sits 64px above panel */
-body:not(.sample-1) #view-marketing .bt2-head{padding-bottom:64px}
+#view-marketing .bt2-head{padding-bottom:64px}
 /* section headers: eyebrow -> headline 24, headline -> support 20,
    header block -> content 48 -> 64, support line-height 1.5 */
-body:not(.sample-1) #view-marketing .sec-head{margin-bottom:64px}
-body:not(.sample-1) #view-marketing .sec-head h2{margin:24px 0 20px}
-body:not(.sample-1) #view-marketing .sec-head p{line-height:1.5}
-body:not(.sample-1) #view-marketing .renpay-photo-head{margin-bottom:64px}
-body:not(.sample-1) #view-marketing .sec-sub{margin:20px 0 24px;line-height:1.5}
-body:not(.sample-1) #view-marketing .dev-split h2{margin-top:24px}
-body:not(.sample-1) #view-marketing .alfie-home-copy h2{margin:24px 0 20px}
-body:not(.sample-1) #view-marketing .alfie-home-list{margin-top:32px}
-body:not(.sample-1) #view-marketing .alfie-home-ask{margin-top:24px}
-body:not(.sample-1) #view-marketing .renpay-photo-points{margin:24px 0 32px}
-body:not(.sample-1) #view-marketing .check-list{gap:12px}
+#view-marketing .sec-head{margin-bottom:64px}
+#view-marketing .sec-head h2{margin:24px 0 20px}
+#view-marketing .sec-head p{line-height:1.5}
+#view-marketing .renpay-photo-head{margin-bottom:64px}
+#view-marketing .sec-sub{margin:20px 0 24px;line-height:1.5}
+#view-marketing .dev-split h2{margin-top:24px}
+#view-marketing .alfie-home-copy h2{margin:24px 0 20px}
+#view-marketing .alfie-home-list{margin-top:32px}
+#view-marketing .alfie-home-ask{margin-top:24px}
+#view-marketing .renpay-photo-points{margin:24px 0 32px}
+#view-marketing .check-list{gap:12px}
 /* cards and grids: gutters toward 24, padding toward 32-40 */
-body:not(.sample-1) #view-marketing .platform-accordion{gap:24px}
-body:not(.sample-1) #view-marketing .platform-panel-content{left:32px;right:32px;bottom:32px}
-body:not(.sample-1) #view-marketing .platform-panel-body p{margin-top:16px}
-body:not(.sample-1) #view-marketing .bt-tabs{margin-bottom:32px}
-body:not(.sample-1) #view-marketing .bt-copy{padding:clamp(32px,4vw,40px)}
-body:not(.sample-1) #view-marketing .hw-grid{gap:24px}
-body:not(.sample-1) #view-marketing .hw-card{padding:32px;gap:16px}
-body:not(.sample-1) #view-marketing .how-cards{gap:24px}
-body:not(.sample-1) #view-marketing .how-card:not(:last-child)::after{right:-27px}
-body:not(.sample-1) #view-marketing .how-card-copy{left:32px;right:32px;bottom:32px}
-body:not(.sample-1) #view-marketing .how-card-num{margin-bottom:16px}
-body:not(.sample-1) #view-marketing .how-card-copy h3{margin-bottom:16px}
-body:not(.sample-1) #view-marketing .saas-panel{margin-top:64px;padding:clamp(32px,4vw,40px)}
-body:not(.sample-1) #view-marketing .seg-grid{gap:24px}
-body:not(.sample-1) #view-marketing .seg-card{padding:40px;gap:16px}
-body:not(.sample-1) #view-marketing .story-row{gap:24px}
-body:not(.sample-1) #view-marketing .faq-list{gap:16px}
-body:not(.sample-1) #view-marketing .faq-q{padding:24px 32px}
-body:not(.sample-1) #view-marketing .faq-a{padding:0 32px 24px}
-body:not(.sample-1) #view-marketing .gallery-band{gap:24px;margin-bottom:24px}
-body:not(.sample-1) #view-marketing .see-more-row{margin-top:32px}
+#view-marketing .platform-accordion{gap:24px}
+#view-marketing .platform-panel-content{left:32px;right:32px;bottom:32px}
+#view-marketing .platform-panel-body p{margin-top:16px}
+#view-marketing .bt-tabs{margin-bottom:32px}
+#view-marketing .bt-copy{padding:clamp(32px,4vw,40px)}
+#view-marketing .hw-grid{gap:24px}
+#view-marketing .hw-card{padding:32px;gap:16px}
+#view-marketing .how-cards{gap:24px}
+#view-marketing .how-card:not(:last-child)::after{right:-27px}
+#view-marketing .how-card-copy{left:32px;right:32px;bottom:32px}
+#view-marketing .how-card-num{margin-bottom:16px}
+#view-marketing .how-card-copy h3{margin-bottom:16px}
+#view-marketing .saas-panel{margin-top:64px;padding:clamp(32px,4vw,40px)}
+#view-marketing .seg-grid{gap:24px}
+#view-marketing .seg-card{padding:40px;gap:16px}
+#view-marketing .story-row{gap:24px}
+#view-marketing .faq-list{gap:16px}
+#view-marketing .faq-q{padding:24px 32px}
+#view-marketing .faq-a{padding:0 32px 24px}
+#view-marketing .gallery-band{gap:24px;margin-bottom:24px}
+#view-marketing .see-more-row{margin-top:32px}
 @media(max-width:860px){
-  body:not(.sample-1) #view-marketing .section{padding-top:72px;padding-bottom:72px}
-  body:not(.sample-1) #view-marketing .sec-head{margin-bottom:48px}
-  body:not(.sample-1) #view-marketing .renpay-photo-head{margin-bottom:48px}
-  body:not(.sample-1) #view-marketing .clip-section{margin-top:40px;margin-bottom:32px}
-  body:not(.sample-1) #view-marketing .platform-accordion{gap:16px}
-  body:not(.sample-1) #view-marketing .seg-card{padding:32px}
-  body:not(.sample-1) #view-marketing .faq-q{padding:20px 24px}
-  body:not(.sample-1) #view-marketing .faq-a{padding:0 24px 20px}
+  #view-marketing .section{padding-top:72px;padding-bottom:72px}
+  #view-marketing .sec-head{margin-bottom:48px}
+  #view-marketing .renpay-photo-head{margin-bottom:48px}
+  #view-marketing .clip-section{margin-top:40px;margin-bottom:32px}
+  #view-marketing .platform-accordion{gap:16px}
+  #view-marketing .seg-card{padding:32px}
+  #view-marketing .faq-q{padding:20px 24px}
+  #view-marketing .faq-a{padding:0 24px 20px}
+}
+
+/* Sample 1 adaptations to the spacing trial (2026-12-16):
+   clip box opens the page under the merged header, so it sits
+   closer to the top than on main (40px, bottom margin stays
+   the shared 48); hardware bento gutters join the 24px rhythm
+   (was the reference 14) with write-up inset 32; audience zone
+   takes the full 112px section rhythm at its top edge, zone
+   header follows eyebrow/headline/support spacing, first
+   section in each audience panel sits 64px under the zone
+   header (header-to-content), later zone sections keep the
+   shared 112px so zone sections breathe like main sections,
+   and the last zone section's 112px bottom padding closes the
+   grey zone (zone bottom padding 0). White background kept. */
+body.sample-1 #view-marketing .clip-section{margin-top:40px}
+body.sample-1 #view-marketing .s1-bento-grid{gap:24px}
+body.sample-1 #view-marketing .s1-bento-cell{padding:0;gap:0}
+body.sample-1 #view-marketing .s1-bento-text{left:32px;right:32px;bottom:32px}
+body.sample-1 #view-marketing .s1-zone{padding:112px 0 0;margin-top:0}
+body.sample-1 #view-marketing .s1-zone-head h2{margin:24px 0 20px}
+body.sample-1 #view-marketing .s1-zone-head p{line-height:1.5}
+body.sample-1 #view-marketing .s1-aud-panel>.section:first-child{padding-top:64px}
+@media(max-width:860px){
+  body.sample-1 #view-marketing .clip-section{margin-top:32px}
+  body.sample-1 #view-marketing .s1-zone{padding-top:72px}
+  body.sample-1 #view-marketing .s1-zone-head{gap:32px}
+  body.sample-1 #view-marketing .s1-aud-panel>.section:first-child{padding-top:48px}
+  body.sample-1 #view-marketing .s1-bento-text{left:24px;right:24px;bottom:24px}
 }

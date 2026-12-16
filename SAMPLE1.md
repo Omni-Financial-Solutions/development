@@ -181,6 +181,28 @@ promoted.
   (+1,063, +7.6%), mobile 21,973 -> 22,696px (+723, +3.3%),
   headless-measured. Density / one-idea-per-section is a later
   decision, not part of this trial.
+- Spacing trial extended to Sample 1 2026-12-16 per user, so
+  the rhythm now applies to both pages; verdict still pending,
+  including the dial noted on main (112px section padding vs
+  about 80px if it reads too airy). The scoped block's
+  :not(.sample-1) was dropped; Sample 1 adaptations follow the
+  shared rules in assets/style.css: clip box (first under the
+  merged header) margin-top 40px desktop / 32 mobile instead of
+  main's 64/40, bottom margin shared 48/32; hardware bento
+  gutters 14 -> 24px for consistency with the trial (reference
+  gap was 14), bento write-up inset 26/24 -> 32/32 (24 mobile),
+  bento cells keep padding 0; audience zone padding 88/40 ->
+  112 top / 0 bottom with margin-top 8 -> 0, zone header
+  eyebrow/headline/support on the shared 24/20/1.5 rhythm,
+  first section in each audience panel 64px under the zone
+  header (48 mobile, header-to-content), later zone sections
+  at the shared 112px (72 mobile) so zone sections breathe
+  like main sections, last zone section's bottom padding
+  closes the grey zone. White #FFFFFF background kept; fonts,
+  colours, copy and layouts unchanged. Sample 1 page length:
+  desktop 10,853 -> 11,654px (+801, +7.4%), mobile
+  15,087 -> 15,478px (+391, +2.6%), headless-measured
+  before/after; main page length unchanged at 15,024px.
 
 ## Promotion process
 
