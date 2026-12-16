@@ -148,8 +148,15 @@ promoted.
 - C chosen by user 2026-12-16 ("this one is good") and ported to
   Sample 1 the same day, replacing Sample 1's Alfie section inside
   the audience zone business panel (C on the zone #F4F4F4, white
-  stickers, Schedule/Ask working). Main still carries original,
-  B and C pending the final cleanup decision there.
+  stickers, Schedule/Ask working).
+- Main cleaned up 2026-12-16 per user ("clean up on main"): C is
+  the settled "Alfie, inside Omni" design on both main and
+  Sample 1, in the original section position on main (between
+  RenPay and Developers). Original section and alternative B
+  removed completely (markup, alfie-b CSS/JS, old split panel
+  CSS); classes renamed alfie-c- to alfie-home-. Restore points
+  in git history: original as of pre-fd474fc, B at bc3eb64,
+  A at fd474fc.
 
 ## Promotion process
 

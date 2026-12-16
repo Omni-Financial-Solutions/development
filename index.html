@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=45">
+<link rel="stylesheet" href="assets/style.css?v=46">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -467,136 +467,42 @@
     </div>
   </section>
 
-  <!-- Alfie -->
-  <div class="section wrap" id="alfie">
-    <div class="alfie-panel">
-      <div class="alfie-copy">
-        <span class="eyebrow light"> Alfie, inside Omni</span>
+  <!-- Alfie, inside Omni (settled design C, 2026-12-16):
+       first-hero layout, words left, photo with sticker cards right,
+       no black background. Original and B removed; see SAMPLE1.md. -->
+  <section class="section wrap alfie-home" id="alfie" aria-label="Alfie, inside Omni">
+    <div class="alfie-home-grid">
+      <div class="alfie-home-copy">
+        <span class="eyebrow dark alfie-home-eyebrow">Alfie, inside Omni</span>
         <h2>Omni takes the payment.<br>Alfie does the finance.</h2>
         <p>Every Omni payment is understood the moment it lands. Alfie matches it to an order, reserves the tax, updates your forecast and prepares the next move, then asks for one tap, not a weekend of bookkeeping.</p>
-        <ul class="alfie-list">
+        <ul class="check-list alfie-home-list">
           <li><strong>Reconciliation, done:</strong> sales, fees and payouts matched automatically</li>
           <li><strong>Tax, set aside:</strong> HST / GST reserved in Sense Save as you sell</li>
           <li><strong>Cash flow, seen early:</strong> shortfalls flagged days before they bite</li>
           <li><strong>Actions, prepared:</strong> supplier payments and transfers drafted for approval</li>
         </ul>
-      </div>
-      <div class="alfie-chat">
-        <div class="chat-head"><div><strong>Alfie</strong><small>Watching today’s payments</small></div><span class="chat-live">Live</span></div>
-        <div class="chat-msg alfie"><p>Today is tracking 18% ahead of your usual Thursday. I have set aside <strong>$412.66</strong> in HST and matched all 96 payments.</p><time>Just now · working live</time></div>
-        <div class="chat-msg alfie"><p>Your bean supplier invoice ($1,240) is due tomorrow. Your payout covers it with $2,180 to spare. Want me to schedule it?</p>
-          <div class="chat-actions"><button class="chip-btn grad" data-alfie-approve>Schedule payment</button><button class="chip-btn ghost">Not now</button><span class="fc-done" hidden>Scheduled ✓</span></div></div>
-        <div class="chat-msg user"><p>What were my best hours this week?</p></div>
-        <div class="chat-msg alfie"><p>Weekday mornings, 8 to 10. RenPay QR payments made up 31% of those sales, your fastest checkout by far.</p></div>
-        <div class="chat-input"><span>Ask Alfie about your money…</span><span class="send-dot">↑</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Alfie alternative B, below current for comparison (replaced A 2026-12-16) -->
-  <section class="section wrap alfie-b" aria-label="Alfie, inside Omni">
-    <div class="alfie-b-head">
-      <div>
-        <span class="eyebrow dark alfie-b-eyebrow">Alfie, inside Omni</span>
-        <h2>Omni takes the payment. Alfie does the finance.</h2>
-      </div>
-      <p>Every Omni payment is understood the moment it lands. Alfie matches it to an order, reserves the tax, updates your forecast and prepares the next move, then asks for one tap, not a weekend of bookkeeping.</p>
-    </div>
-    <div class="alfie-b-grid">
-      <article class="alfie-b-chat">
-        <div class="alfie-b-chat-head">
-          <div><strong>Alfie</strong><span>Watching today’s payments</span></div>
-          <span class="alfie-b-live"><i aria-hidden="true"></i>Live</span>
-        </div>
-        <div class="alfie-b-msg">
-          <p>Today is tracking 18% ahead of your usual Thursday. I have set aside <strong>$412.66</strong> in HST and matched all 96 payments.</p>
-          <time>Just now · working live</time>
-        </div>
-        <div class="alfie-b-msg">
-          <p>Your bean supplier invoice ($1,240) is due tomorrow. Your payout covers it with $2,180 to spare. Want me to schedule it?</p>
-          <div class="alfie-b-actions">
-            <button class="alfie-b-schedule" type="button">Schedule payment</button>
-            <button class="alfie-b-not-now" type="button">Not now</button>
-            <span class="alfie-b-scheduled" hidden>Scheduled ✓</span>
-          </div>
-        </div>
-        <div class="alfie-b-msg alfie-b-msg-user"><p>What were my best hours this week?</p></div>
-        <div class="alfie-b-msg"><p>Weekday mornings, 8 to 10. RenPay QR payments made up 31% of those sales, your fastest checkout by far.</p></div>
-        <div class="alfie-b-thread" aria-live="polite"></div>
-        <form class="alfie-b-ask">
-          <label class="alfie-b-sr" for="alfie-b-ask-input">Ask Alfie</label>
-          <input id="alfie-b-ask-input" type="text" placeholder="Ask Alfie about your money…" autocomplete="off">
-          <button type="submit" aria-label="Send question to Alfie">↑</button>
-        </form>
-      </article>
-      <article class="alfie-b-stat">
-        <span class="alfie-b-stat-label">Matched today</span>
-        <strong class="alfie-b-stat-num">96</strong>
-        <span class="alfie-b-stat-sub">payments matched today</span>
-        <div class="alfie-b-stat-rows">
-          <div><span>HST set aside</span><strong>$412.66</strong></div>
-          <div><span>Tracking today</span><strong>18% ahead</strong></div>
-        </div>
-      </article>
-      <article class="alfie-b-cap alfie-b-cap-wide">
-        <span class="alfie-b-icon" aria-hidden="true">✓</span>
-        <h3>Reconciliation, done</h3>
-        <p>sales, fees and payouts matched automatically</p>
-      </article>
-      <article class="alfie-b-cap">
-        <span class="alfie-b-icon" aria-hidden="true">%</span>
-        <h3>Tax, set aside</h3>
-        <p>HST / GST reserved in Sense Save as you sell</p>
-      </article>
-      <article class="alfie-b-cap">
-        <span class="alfie-b-icon" aria-hidden="true">↗</span>
-        <h3>Cash flow, seen early</h3>
-        <p>shortfalls flagged days before they bite</p>
-      </article>
-      <article class="alfie-b-cap">
-        <span class="alfie-b-icon" aria-hidden="true">✎</span>
-        <h3>Actions, prepared</h3>
-        <p>supplier payments and transfers drafted for approval</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Alfie alternative C, below B for comparison (2026-12-16):
-       first-hero layout without the black background. Words left,
-       photo with sticker cards right, on the light page ground. -->
-  <section class="section wrap alfie-c" aria-label="Alfie, inside Omni">
-    <div class="alfie-c-grid">
-      <div class="alfie-c-copy">
-        <span class="eyebrow dark alfie-c-eyebrow">Alfie, inside Omni</span>
-        <h2>Omni takes the payment.<br>Alfie does the finance.</h2>
-        <p>Every Omni payment is understood the moment it lands. Alfie matches it to an order, reserves the tax, updates your forecast and prepares the next move, then asks for one tap, not a weekend of bookkeeping.</p>
-        <ul class="check-list alfie-c-list">
-          <li><strong>Reconciliation, done:</strong> sales, fees and payouts matched automatically</li>
-          <li><strong>Tax, set aside:</strong> HST / GST reserved in Sense Save as you sell</li>
-          <li><strong>Cash flow, seen early:</strong> shortfalls flagged days before they bite</li>
-          <li><strong>Actions, prepared:</strong> supplier payments and transfers drafted for approval</li>
-        </ul>
-        <div class="alfie-c-thread" aria-live="polite"></div>
-        <form class="alfie-c-ask">
-          <label class="alfie-c-sr" for="alfie-c-ask-input">Ask Alfie</label>
-          <input id="alfie-c-ask-input" type="text" placeholder="Ask Alfie about your money…" autocomplete="off">
+        <div class="alfie-home-thread" aria-live="polite"></div>
+        <form class="alfie-home-ask">
+          <label class="alfie-home-sr" for="alfie-home-ask-input">Ask Alfie</label>
+          <input id="alfie-home-ask-input" type="text" placeholder="Ask Alfie about your money…" autocomplete="off">
           <button type="submit" aria-label="Send question to Alfie">↑</button>
         </form>
       </div>
-      <div class="alfie-c-visual">
-        <img class="alfie-c-photo" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1400&q=80&auto=format&fit=crop" alt="Inside a bright café, customers at tables and staff behind the counter">
-        <div class="float-card alfie-c-sticker alfie-c-sticker-matched">
-          <div class="fc-row"><span class="fc-ico alfie-c-ico">✓</span><div><strong>96 payments matched today</strong><small>Sales, fees and payouts reconciled</small></div></div>
+      <div class="alfie-home-visual">
+        <img class="alfie-home-photo" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1400&q=80&auto=format&fit=crop" alt="Inside a bright café, customers at tables and staff behind the counter">
+        <div class="float-card alfie-home-sticker alfie-home-sticker-matched">
+          <div class="fc-row"><span class="fc-ico alfie-home-ico">✓</span><div><strong>96 payments matched today</strong><small>Sales, fees and payouts reconciled</small></div></div>
         </div>
-        <div class="float-card alfie-c-sticker alfie-c-sticker-ahead">
-          <div class="fc-row"><span class="fc-ico alfie-c-ico">↗</span><div><strong>18% ahead</strong><small>of your usual Thursday</small></div></div>
+        <div class="float-card alfie-home-sticker alfie-home-sticker-ahead">
+          <div class="fc-row"><span class="fc-ico alfie-home-ico">↗</span><div><strong>18% ahead</strong><small>of your usual Thursday</small></div></div>
         </div>
-        <div class="float-card alfie-c-sticker alfie-c-sticker-tax">
+        <div class="float-card alfie-home-sticker alfie-home-sticker-tax">
           <div><strong>$412.66 HST set aside</strong><small>Reserved in Sense Save as you sell</small></div>
         </div>
-        <div class="float-card alfie-c-sticker alfie-c-sticker-supplier">
+        <div class="float-card alfie-home-sticker alfie-home-sticker-supplier">
           <div><strong>Supplier invoice $1,240 due tomorrow</strong><small>Your payout covers it, $2,180 to spare</small></div>
-          <div class="fc-actions"><button class="alfie-c-schedule" type="button">Schedule</button><span class="alfie-c-scheduled" hidden>Scheduled ✓</span></div>
+          <div class="fc-actions"><button class="alfie-home-schedule" type="button">Schedule</button><span class="alfie-home-scheduled" hidden>Scheduled ✓</span></div>
         </div>
       </div>
     </div>
@@ -1197,7 +1103,7 @@ checkout.paymentMethods([
     <aside class="panel alfie-rail" id="alfie-rail" aria-label="Alfie">
       <div class="rail-head">
         <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="alfie-badge" title="Prepared actions waiting for you">2</span></div>
-        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn">Expand</button><button class="rail-btn rail-collapse-btn" id="alfie-collapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn">Expand</button><button class="rail-btn rail-collapse-btn" id="alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
       </div>
       <button class="rail-strip" id="alfie-strip" aria-label="Expand Alfie panel">
         <span class="strip-chev">‹</span>
@@ -1431,7 +1337,7 @@ checkout.paymentMethods([
     <aside class="panel alfie-rail" id="bill-alfie-rail" aria-label="Alfie for billing">
       <div class="rail-head">
         <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="bill-alfie-badge" title="Billing items waiting for you">2</span></div>
-        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-context="billing">Expand</button><button class="rail-btn rail-collapse-btn" id="bill-alfie-collapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-homeontext="billing">Expand</button><button class="rail-btn rail-collapse-btn" id="bill-alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
       </div>
       <button class="rail-strip" id="bill-alfie-strip" aria-label="Expand Alfie panel">
         <span class="strip-chev">‹</span>
@@ -1451,7 +1357,7 @@ checkout.paymentMethods([
       <div class="rail-ask">
         <label for="bill-alfie-ask-input">Ask Alfie</label>
         <div class="ask-row"><input id="bill-alfie-ask-input" type="text" placeholder="Ask about billing…" autocomplete="off"><button class="btn btn-grad btn-sm" id="bill-alfie-ask-send">Send</button></div>
-        <button class="ask-expand alfie-open-btn" data-alfie-context="billing">Open the full conversation</button>
+        <button class="ask-expand alfie-open-btn" data-alfie-homeontext="billing">Open the full conversation</button>
       </div>
     </aside>
       </div>
@@ -2406,10 +2312,10 @@ checkout.paymentMethods([
     <div class="alfie-title"><h3>Ask Alfie</h3></div>
     <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
   </div>
-  <div class="alfie-chips" id="alfie-chips">
-    <button class="alfie-chip">Can we afford a second barista in December?</button>
-    <button class="alfie-chip">What is our cash position next Friday?</button>
-    <button class="alfie-chip">Why were card fees higher this week?</button>
+  <div class="alfie-homehips" id="alfie-homehips">
+    <button class="alfie-homehip">Can we afford a second barista in December?</button>
+    <button class="alfie-homehip">What is our cash position next Friday?</button>
+    <button class="alfie-homehip">Why were card fees higher this week?</button>
   </div>
   <div class="alfie-thread" id="alfie-thread">
     <div class="alfie-msg bot">Hi Jordan. Today at Maple &amp; Main is reconciled: $3,842.16 in sales across 96 payments, $412.66 of HST set aside, and $3,611.58 on its way to you tomorrow. Ask me anything about the week.</div>
@@ -2420,6 +2326,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=45"></script>
+<script src="assets/app.js?v=46"></script>
 </body>
 </html>

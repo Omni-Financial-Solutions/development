@@ -183,28 +183,9 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .reader-ring{width:38px;height:38px;border-radius:50%;border:3px solid var(--accent);position:relative}
 .reader-ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--accent);opacity:.35}
 
-/* ---------- Alfie panel (marketing) ---------- */
-.alfie-panel{background:var(--ink);color:#fff;border-radius:36px;padding:clamp(32px,4.6vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px);box-shadow:var(--shadow)}
-.alfie-copy h2{font-size:clamp(30px,3.8vw,44px);margin:20px 0 16px}
-.alfie-copy p{color:#C7CED4;font-size:17px}
-.alfie-list{list-style:none;display:grid;gap:14px;margin-top:28px}
-.alfie-list li{font-size:15.5px;color:#C7CED4;padding-left:18px;border-left:3px solid var(--accent)}
-.alfie-list strong{color:#fff}
-.alfie-chat{background:#fff;color:var(--ink);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
-.chat-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.chat-head>div{flex:1}
-.chat-head strong{font-family:var(--font-d);font-size:15.5px;display:block}
-.chat-head small{font-size:12.5px;color:var(--muted)}
+/* live pill (billing panel) */
 .chat-live{font-family:var(--font-m);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-tint);padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
 .chat-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-.chat-msg{max-width:88%;padding:13px 16px;border-radius:18px;font-size:14.5px;line-height:1.5}
-.chat-msg p{margin:0}
-.chat-msg time{display:block;font-size:11.5px;color:var(--accent-dark);font-weight:600;margin-top:7px}
-.chat-msg.alfie{background:var(--paper);border-bottom-left-radius:6px;align-self:flex-start}
-.chat-msg.user{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
-.chat-actions{display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap}
-.chat-input{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:999px;padding:11px 11px 11px 18px;color:var(--muted);font-size:14px}
-.send-dot{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 /* developers */
 .dev-split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,4vw,60px);align-items:center}
@@ -435,7 +416,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
   .hw-grid{grid-template-columns:repeat(2,1fr)}
   .kpi-row{grid-template-columns:repeat(2,1fr)}
   .dash-grid{grid-template-columns:1fr}
-  .hero-card,.alfie-panel,.bt-panel,.dev-split{grid-template-columns:1fr}
+  .hero-card,.bt-panel,.dev-split{grid-template-columns:1fr}
   .hero-visual{min-height:420px}
   .bt-img{min-height:280px}
 }
@@ -468,7 +449,6 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .alfie-label{font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.14em;color:#565D66;flex:none}
 .side-alfie .alfie-label{display:block;margin-bottom:3px}
 .alfie-title .alfie-label{font-size:12px}
-.chat-head .alfie-label{font-size:12px}
 .grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hw-card.clickable{cursor:pointer;transition:transform .15s,box-shadow .15s}
 .hw-card.clickable:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
@@ -624,7 +604,7 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 
 /* ---------- round 6: dashboard Alfie, subtle but present ---------- */
 .dash-body{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:18px;align-items:start}
-.dash-body.alfie-collapsed{grid-template-columns:minmax(0,1fr) 52px}
+.dash-body.alfie-homeollapsed{grid-template-columns:minmax(0,1fr) 52px}
 .dash-content{min-width:0}
 .alfie-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
 .insight-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:6px;align-content:start;box-shadow:0 8px 22px -14px rgba(11,14,17,.12)}
@@ -649,9 +629,9 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .ask-expand{font-family:var(--font-d);font-weight:700;font-size:12.5px;color:var(--accent-dark);margin-top:9px;padding:2px 0}
 .ask-expand:hover{text-decoration:underline}
 .rail-strip{display:none}
-.dash-body.alfie-collapsed .alfie-rail{padding:14px 0;align-items:stretch}
-.dash-body.alfie-collapsed .rail-head,.dash-body.alfie-collapsed .rail-scroll,.dash-body.alfie-collapsed .rail-ask{display:none}
-.dash-body.alfie-collapsed .rail-strip{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:4px 0;color:var(--ink)}
+.dash-body.alfie-homeollapsed .alfie-rail{padding:14px 0;align-items:stretch}
+.dash-body.alfie-homeollapsed .rail-head,.dash-body.alfie-homeollapsed .rail-scroll,.dash-body.alfie-homeollapsed .rail-ask{display:none}
+.dash-body.alfie-homeollapsed .rail-strip{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:4px 0;color:var(--ink)}
 .strip-label{writing-mode:vertical-rl;font-family:var(--font-d);font-weight:800;font-size:11.5px;letter-spacing:.22em;color:var(--ink-soft)}
 .strip-chev{font-size:17px;line-height:1;color:var(--muted)}
 .alfie-scrim{position:fixed;inset:0;background:rgba(11,14,17,.42);z-index:190}
@@ -659,9 +639,9 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .alfie-drawer.open{transform:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
 .drawer-head .alfie-title h3{font-size:19px}
-.alfie-chips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 2px}
-.alfie-chip{font-family:var(--font-d);font-weight:600;font-size:12.5px;padding:8px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink);text-align:left;transition:background .15s}
-.alfie-chip:hover{background:var(--accent-tint)}
+.alfie-homehips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 2px}
+.alfie-homehip{font-family:var(--font-d);font-weight:600;font-size:12.5px;padding:8px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink);text-align:left;transition:background .15s}
+.alfie-homehip:hover{background:var(--accent-tint)}
 .alfie-thread{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
 .alfie-msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
 .alfie-msg.bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
@@ -671,13 +651,13 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .drawer-ask input:focus{outline:none;border-color:var(--accent)}
 @media(max-width:1180px){
   .dash-body{grid-template-columns:minmax(0,1fr) 300px}
-  .dash-body.alfie-collapsed{grid-template-columns:minmax(0,1fr) 52px}
+  .dash-body.alfie-homeollapsed{grid-template-columns:minmax(0,1fr) 52px}
 }
 @media(max-width:1080px){
-  .dash-body,.dash-body.alfie-collapsed{grid-template-columns:1fr}
+  .dash-body,.dash-body.alfie-homeollapsed{grid-template-columns:1fr}
   .alfie-rail{position:static;max-height:none}
-  .dash-body.alfie-collapsed .rail-strip{flex-direction:row;justify-content:center}
-  .dash-body.alfie-collapsed .strip-label{writing-mode:horizontal-tb}
+  .dash-body.alfie-homeollapsed .rail-strip{flex-direction:row;justify-content:center}
+  .dash-body.alfie-homeollapsed .strip-label{writing-mode:horizontal-tb}
   .alfie-insights{grid-template-columns:1fr}
 }
 
@@ -1146,115 +1126,51 @@ body.sample-1{background:#FFFFFF}
   .renpay-photo-copy>p{font-size:16px}
 }
 
-/* Alfie alternative B on main home, below current section for
-   comparison (2026-12-16, replaced alternative A). Bento mosaic.
-   Alfie gradient used only in these accents. */
-.alfie-b{padding-top:16px}
-.alfie-b-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:40px}
-.alfie-b-eyebrow{background:#fff;border-color:var(--line);color:var(--ink-soft);box-shadow:var(--shadow-sm)}
-.alfie-b-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(120deg,#00F6FF,#03484B);flex:none}
-.alfie-b-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:18px 0 0;max-width:640px}
-.alfie-b-head p{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:520px;justify-self:end;padding-bottom:6px}
-.alfie-b-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.alfie-b-chat{grid-column:span 7;grid-row:span 2;background:#050505;color:#fff;border-radius:20px;padding:clamp(26px,3.4vw,40px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
-.alfie-b-chat-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line-light);margin-bottom:8px}
-.alfie-b-chat-head strong{font-family:var(--font-d);font-size:20px;font-weight:700;display:block;line-height:1.15}
-.alfie-b-chat-head span{display:block;color:#C7CED4;font-size:14px;margin-top:3px}
-.alfie-b-live{display:inline-flex;align-items:center;gap:8px;flex:none;font-family:var(--font-m);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--line-light);border-radius:999px;padding:7px 11px}
-.alfie-b-live i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#00F6FF,#03484B);box-shadow:0 0 0 4px rgba(0,246,255,.16);animation:alfieBPulse 2s infinite}
-@keyframes alfieBPulse{0%,100%{box-shadow:0 0 0 3px rgba(0,246,255,.22)}50%{box-shadow:0 0 0 7px rgba(0,246,255,.05)}}
-.alfie-b-msg{align-self:flex-start;max-width:92%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:18px;border-bottom-left-radius:6px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:#EEF2F4}
-.alfie-b-msg p{margin:0}
-.alfie-b-msg time{display:block;font-size:11.5px;font-weight:600;color:#9AA4AC;margin-top:7px}
-.alfie-b-msg-user{align-self:flex-end;background:#fff;color:var(--ink);border-bottom-left-radius:18px;border-bottom-right-radius:6px}
-.alfie-b-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
-.alfie-b-schedule{font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(120deg,#00A9B5,#03484B);border-radius:999px;padding:8px 14px}
-.alfie-b-schedule:hover{filter:brightness(1.12)}
-.alfie-b-not-now{font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px}
-.alfie-b-not-now:hover{background:rgba(255,255,255,.1)}
-.alfie-b-scheduled{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:#fff}
-.alfie-b-thread{display:contents}
-.alfie-b-ask{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 7px 7px 18px}
-.alfie-b-ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:14px}
-.alfie-b-ask input::placeholder{color:#9AA4AC}
-.alfie-b-ask button{width:36px;height:36px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff;font-weight:800}
-.alfie-b-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.alfie-b-stat{grid-column:span 5;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
-.alfie-b-stat::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#00F6FF,#03484B)}
-.alfie-b-stat-label{font-family:var(--font-m);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.alfie-b-stat-num{font-family:var(--font-d);font-size:clamp(64px,7vw,96px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:14px 0 6px;background:linear-gradient(120deg,#00A9B5,#03484B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.alfie-b-stat-sub{font-family:var(--font-d);font-size:17px;font-weight:700;color:var(--ink)}
-.alfie-b-stat-rows{margin-top:auto;padding-top:24px;display:grid;gap:0}
-.alfie-b-stat-rows div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
-.alfie-b-stat-rows span{font-size:14px;color:var(--ink-soft)}
-.alfie-b-stat-rows strong{font-family:var(--font-d);font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
-.alfie-b-cap{grid-column:span 4;background:#F4F4F4;border:1px solid var(--line);border-radius:20px;padding:26px 24px 28px}
-.alfie-b-cap-wide{grid-column:span 5;background:#fff;box-shadow:var(--shadow-sm)}
-.alfie-b-icon{width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff;font-family:var(--font-d);font-size:16px;font-weight:700;margin-bottom:20px}
-.alfie-b-cap h3{font-size:20px;font-weight:700;margin-bottom:9px}
-.alfie-b-cap p{font-size:15px;line-height:1.55;color:var(--ink-soft)}
-@media(max-width:1080px){
-  .alfie-b-head{grid-template-columns:1fr;gap:18px}
-  .alfie-b-head p{justify-self:start;padding-bottom:0}
-  .alfie-b-chat{grid-column:span 12;grid-row:auto}
-  .alfie-b-stat{grid-column:span 12}
-  .alfie-b-cap,.alfie-b-cap-wide{grid-column:span 6}
-}
-@media(max-width:620px){
-  .alfie-b{padding-top:4px}
-  .alfie-b-grid{gap:14px}
-  .alfie-b-cap,.alfie-b-cap-wide{grid-column:span 12}
-  .alfie-b-chat{border-radius:20px;padding:24px 20px}
-  .alfie-b-msg{max-width:100%}
-  .alfie-b-stat{padding:26px 24px}
-}
-@media(prefers-reduced-motion:reduce){.alfie-b-live i{animation:none}}
-
-/* Alfie alternative C on main home, below B for comparison
+/* Alfie, inside Omni (settled design C) on main home, below B for comparison
    (2026-12-16). First-hero layout without the black background:
    words left, photo with float-card stickers right, light ground.
    Alfie gradient used only in these accents. */
-.alfie-c{padding-top:16px}
-.alfie-c-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,56px);align-items:center}
-.alfie-c-eyebrow{background:#fff;border-color:var(--line);color:var(--ink-soft);box-shadow:var(--shadow-sm)}
-.alfie-c-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(120deg,#00F6FF,#03484B);flex:none}
-.alfie-c-copy h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:18px 0 14px}
-.alfie-c-copy>p{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:540px}
-.alfie-c-list{margin-top:24px}
-.alfie-c-list strong{color:var(--ink)}
-.alfie-c-thread{display:grid;gap:8px;margin-top:22px}
-.alfie-c-thread:empty{margin-top:0}
-.alfie-c-msg{justify-self:start;max-width:92%;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:6px;padding:11px 14px;font-size:14px;line-height:1.5;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
-.alfie-c-msg-user{justify-self:end;background:var(--ink);color:#fff;border-color:transparent;border-bottom-left-radius:16px;border-bottom-right-radius:6px}
-.alfie-c-ask{margin-top:22px;display:flex;align-items:center;gap:10px;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;box-shadow:var(--shadow-sm)}
-.alfie-c-ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px}
-.alfie-c-ask input::placeholder{color:var(--muted)}
-.alfie-c-ask button{width:36px;height:36px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff;font-weight:800}
-.alfie-c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.alfie-c-visual{position:relative;min-height:560px}
-.alfie-c-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
-.alfie-c-sticker{max-width:320px}
-.alfie-c-ico{background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff}
-.alfie-c-sticker-matched{top:24px;left:-18px}
-.alfie-c-sticker-ahead{top:118px;right:18px;animation-delay:-1.5s}
-.alfie-c-sticker-tax{bottom:138px;left:-24px;animation-delay:-3s}
-.alfie-c-sticker-supplier{bottom:22px;right:18px;max-width:330px;animation-delay:-4.5s}
-.alfie-c-schedule{font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(120deg,#00A9B5,#03484B);border-radius:999px;padding:8px 14px}
-.alfie-c-schedule:hover{filter:brightness(1.12)}
-.alfie-c-scheduled{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:var(--accent-dark)}
+.alfie-home{padding-top:16px}
+.alfie-home-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,56px);align-items:center}
+.alfie-home-eyebrow{background:#fff;border-color:var(--line);color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.alfie-home-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(120deg,#00F6FF,#03484B);flex:none}
+.alfie-home-copy h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:18px 0 14px}
+.alfie-home-copy>p{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:540px}
+.alfie-home-list{margin-top:24px}
+.alfie-home-list strong{color:var(--ink)}
+.alfie-home-thread{display:grid;gap:8px;margin-top:22px}
+.alfie-home-thread:empty{margin-top:0}
+.alfie-home-msg{justify-self:start;max-width:92%;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:6px;padding:11px 14px;font-size:14px;line-height:1.5;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.alfie-home-msg-user{justify-self:end;background:var(--ink);color:#fff;border-color:transparent;border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.alfie-home-ask{margin-top:22px;display:flex;align-items:center;gap:10px;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;box-shadow:var(--shadow-sm)}
+.alfie-home-ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px}
+.alfie-home-ask input::placeholder{color:var(--muted)}
+.alfie-home-ask button{width:36px;height:36px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff;font-weight:800}
+.alfie-home-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.alfie-home-visual{position:relative;min-height:560px}
+.alfie-home-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+.alfie-home-sticker{max-width:320px}
+.alfie-home-ico{background:linear-gradient(135deg,#00F6FF,#03484B);color:#fff}
+.alfie-home-sticker-matched{top:24px;left:-18px}
+.alfie-home-sticker-ahead{top:118px;right:18px;animation-delay:-1.5s}
+.alfie-home-sticker-tax{bottom:138px;left:-24px;animation-delay:-3s}
+.alfie-home-sticker-supplier{bottom:22px;right:18px;max-width:330px;animation-delay:-4.5s}
+.alfie-home-schedule{font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(120deg,#00A9B5,#03484B);border-radius:999px;padding:8px 14px}
+.alfie-home-schedule:hover{filter:brightness(1.12)}
+.alfie-home-scheduled{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:var(--accent-dark)}
 @media(max-width:1080px){
-  .alfie-c-grid{grid-template-columns:1fr}
-  .alfie-c-visual{min-height:520px}
-  .alfie-c-sticker-matched{left:14px}
-  .alfie-c-sticker-tax{left:14px}
+  .alfie-home-grid{grid-template-columns:1fr}
+  .alfie-home-visual{min-height:520px}
+  .alfie-home-sticker-matched{left:14px}
+  .alfie-home-sticker-tax{left:14px}
 }
 @media(max-width:620px){
-  .alfie-c{padding-top:4px}
-  .alfie-c-visual{min-height:580px}
-  .alfie-c-sticker{max-width:min(262px,calc(100% - 24px));padding:12px 14px}
-  .alfie-c-sticker-matched{top:14px;left:12px}
-  .alfie-c-sticker-ahead{top:134px;right:12px}
-  .alfie-c-sticker-tax{bottom:164px;left:12px}
-  .alfie-c-sticker-supplier{bottom:14px;right:12px;max-width:min(292px,calc(100% - 24px))}
+  .alfie-home{padding-top:4px}
+  .alfie-home-visual{min-height:580px}
+  .alfie-home-sticker{max-width:min(262px,calc(100% - 24px));padding:12px 14px}
+  .alfie-home-sticker-matched{top:14px;left:12px}
+  .alfie-home-sticker-ahead{top:134px;right:12px}
+  .alfie-home-sticker-tax{bottom:164px;left:12px}
+  .alfie-home-sticker-supplier{bottom:14px;right:12px;max-width:min(292px,calc(100% - 24px))}
 }
-@media(prefers-reduced-motion:reduce){.alfie-c-sticker{animation:none}}
+@media(prefers-reduced-motion:reduce){.alfie-home-sticker{animation:none}}

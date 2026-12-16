@@ -122,7 +122,7 @@ $$(".code-tab").forEach(tab => tab.addEventListener("click", () => {
 
 /* ---------- (e) Alfie approve ---------- */
 $$("[data-alfie-approve]").forEach(btn => btn.addEventListener("click", () => {
-  const wrap = btn.closest(".fc-actions, .chat-actions, .insight");
+  const wrap = btn.closest(".fc-actions, .insight");
   const done = wrap ? wrap.querySelector(".fc-done") : null;
   btn.hidden = true;
   if(done) done.hidden = false;
@@ -438,8 +438,8 @@ $$(".dash-body").forEach(body => {
   if(!rail) return;
   const collapseBtn = rail.querySelector(".rail-collapse-btn");
   const stripBtn = rail.querySelector(".rail-strip");
-  if(collapseBtn) collapseBtn.addEventListener("click", () => body.classList.add("alfie-collapsed"));
-  if(stripBtn) stripBtn.addEventListener("click", () => body.classList.remove("alfie-collapsed"));
+  if(collapseBtn) collapseBtn.addEventListener("click", () => body.classList.add("alfie-homeollapsed"));
+  if(stripBtn) stripBtn.addEventListener("click", () => body.classList.remove("alfie-homeollapsed"));
 });
 
 const alfieDrawer = $("#alfie-drawer");
@@ -499,12 +499,12 @@ function setAlfieContext(ctx){
   if(!ALFIE_CHIPS[ctx]) ctx = "dashboard";
   const changed = ctx !== alfieContext;
   alfieContext = ctx;
-  const chipsEl = $("#alfie-chips");
+  const chipsEl = $("#alfie-homehips");
   if(chipsEl){
     chipsEl.innerHTML = "";
     ALFIE_CHIPS[ctx].forEach(text => {
       const b = document.createElement("button");
-      b.className = "alfie-chip"; b.textContent = text;
+      b.className = "alfie-homehip"; b.textContent = text;
       bindAlfieChip(b);
       chipsEl.appendChild(b);
     });
@@ -563,7 +563,7 @@ const drawerAskInput = $("#alfie-drawer-input");
 const drawerAskSend = $("#alfie-drawer-send");
 if(drawerAskSend) drawerAskSend.addEventListener("click", () => submitAlfieAsk(drawerAskInput, false));
 if(drawerAskInput) drawerAskInput.addEventListener("keydown", e => { if(e.key === "Enter") submitAlfieAsk(drawerAskInput, false); });
-$$(".alfie-chip").forEach(bindAlfieChip);
+$$(".alfie-homehip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
 const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", settings:"Settings"};
@@ -900,77 +900,33 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   });
 })();
 
-/* ---------- Alfie alternative B section (main home only; guarded) ---------- */
-(() => {
-  const section = $(".alfie-b");
-  if(!section) return;
-  const schedule = $(".alfie-b-schedule", section);
-  const notNow = $(".alfie-b-not-now", section);
-  const scheduled = $(".alfie-b-scheduled", section);
-  if(schedule && scheduled){
-    schedule.addEventListener("click", () => {
-      schedule.hidden = true;
-      if(notNow) notNow.hidden = true;
-      scheduled.hidden = false;
-    });
-  }
-  if(notNow && schedule){
-    notNow.addEventListener("click", () => {
-      notNow.hidden = true;
-      schedule.textContent = "Schedule payment";
-    });
-  }
-  const form = $(".alfie-b-ask", section);
-  const input = $("#alfie-b-ask-input", section);
-  const thread = $(".alfie-b-thread", section);
-  if(form && input && thread){
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      const q = input.value.trim();
-      if(!q) return;
-      const user = document.createElement("div");
-      user.className = "alfie-b-msg alfie-b-msg-user";
-      const userText = document.createElement("p");
-      userText.textContent = q;
-      user.appendChild(userText);
-      thread.appendChild(user);
-      const reply = document.createElement("div");
-      reply.className = "alfie-b-msg";
-      const replyText = document.createElement("p");
-      replyText.textContent = "I am watching today’s payments live. Sales, fees and payouts are matched, HST is set aside, and I will prepare the next move for your approval.";
-      reply.appendChild(replyText);
-      thread.appendChild(reply);
-      input.value = "";
-    });
-  }
-})();
 
-/* ---------- Alfie alternative C section (main home only; guarded) ---------- */
+/* ---------- Alfie, inside Omni section (settled design C; guarded) ---------- */
 (() => {
-  const section = $(".alfie-c");
+  const section = $(".alfie-home");
   if(!section) return;
-  const schedule = $(".alfie-c-schedule", section);
-  const scheduled = $(".alfie-c-scheduled", section);
+  const schedule = $(".alfie-home-schedule", section);
+  const scheduled = $(".alfie-home-scheduled", section);
   if(schedule && scheduled){
     schedule.addEventListener("click", () => {
       schedule.hidden = true;
       scheduled.hidden = false;
     });
   }
-  const form = $(".alfie-c-ask", section);
-  const input = $("#alfie-c-ask-input", section);
-  const thread = $(".alfie-c-thread", section);
+  const form = $(".alfie-home-ask", section);
+  const input = $("#alfie-home-ask-input", section);
+  const thread = $(".alfie-home-thread", section);
   if(form && input && thread){
     form.addEventListener("submit", e => {
       e.preventDefault();
       const q = input.value.trim();
       if(!q) return;
       const user = document.createElement("div");
-      user.className = "alfie-c-msg alfie-c-msg-user";
+      user.className = "alfie-home-msg alfie-home-msg-user";
       user.textContent = q;
       thread.appendChild(user);
       const reply = document.createElement("div");
-      reply.className = "alfie-c-msg";
+      reply.className = "alfie-home-msg";
       reply.textContent = "I am watching today’s payments live. Sales, fees and payouts are matched, HST is set aside, and I will prepare the next move for your approval.";
       thread.appendChild(reply);
       input.value = "";
