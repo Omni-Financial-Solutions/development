@@ -900,13 +900,13 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
   });
 })();
 
-/* ---------- Alfie alternative section (main home only; guarded) ---------- */
+/* ---------- Alfie alternative B section (main home only; guarded) ---------- */
 (() => {
-  const section = $(".alfie-alt");
+  const section = $(".alfie-b");
   if(!section) return;
-  const schedule = $(".alfie-alt-schedule", section);
-  const notNow = $(".alfie-alt-not-now", section);
-  const scheduled = $(".alfie-alt-scheduled", section);
+  const schedule = $(".alfie-b-schedule", section);
+  const notNow = $(".alfie-b-not-now", section);
+  const scheduled = $(".alfie-b-scheduled", section);
   if(schedule && scheduled){
     schedule.addEventListener("click", () => {
       schedule.hidden = true;
@@ -920,22 +920,22 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
       schedule.textContent = "Schedule payment";
     });
   }
-  const form = $(".alfie-alt-ask", section);
-  const input = $("#alfie-alt-ask-input", section);
-  const thread = $(".alfie-alt-thread", section);
+  const form = $(".alfie-b-ask", section);
+  const input = $("#alfie-b-ask-input", section);
+  const thread = $(".alfie-b-thread", section);
   if(form && input && thread){
     form.addEventListener("submit", e => {
       e.preventDefault();
       const q = input.value.trim();
       if(!q) return;
       const user = document.createElement("div");
-      user.className = "alfie-alt-msg alfie-alt-msg-user";
+      user.className = "alfie-b-msg alfie-b-msg-user";
       const userText = document.createElement("p");
       userText.textContent = q;
       user.appendChild(userText);
       thread.appendChild(user);
       const reply = document.createElement("div");
-      reply.className = "alfie-alt-msg";
+      reply.className = "alfie-b-msg";
       const replyText = document.createElement("p");
       replyText.textContent = "I am watching today’s payments live. Sales, fees and payouts are matched, HST is set aside, and I will prepare the next move for your approval.";
       reply.appendChild(replyText);

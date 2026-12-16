@@ -128,13 +128,17 @@ promoted.
   pages, and the audience zone header ("One platform, two ways
   in.") also went 800 to 700. Headline weight now matches main.
 
-- "Alfie, inside Omni" alternative design built directly on main
-  2026-12-16, placed directly below the current Alfie section so
-  the user can compare; current section untouched. Alternative:
-  centred header, four capability cards, then a wide dark live
-  panel with an event feed beside the Alfie conversation and Ask
-  Alfie capsule. Choice pending; when chosen, remove the loser
-  section and its code. Sample 1 unchanged apart from asset bump.
+- "Alfie, inside Omni" alternative A built directly on main
+  2026-12-16 below the current Alfie section (centred header, four
+  capability cards, wide dark live panel), then replaced by
+  alternative B the same day per user ("build b, replace A with
+  B"): A markup/CSS/JS removed completely. B is a bento mosaic
+  below the current section: editorial header row (headline left,
+  supporting right), large dark conversation tile, stat tile (96
+  payments matched, $412.66 HST, 18% ahead), four capability
+  tiles in varied spans. Current section untouched. Original vs
+  B choice pending; when chosen, remove the loser section and its
+  code. Sample 1 unchanged apart from asset bump.
 
 ## Promotion process
 
