@@ -145,6 +145,11 @@ promoted.
   ground. Original vs B vs C choice pending; when chosen, remove
   the loser sections and their code. Sample 1 unchanged apart
   from asset bump.
+- C chosen by user 2026-12-16 ("this one is good") and ported to
+  Sample 1 the same day, replacing Sample 1's Alfie section inside
+  the audience zone business panel (C on the zone #F4F4F4, white
+  stickers, Schedule/Ask working). Main still carries original,
+  B and C pending the final cleanup decision there.
 
 ## Promotion process
 
