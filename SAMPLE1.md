@@ -158,6 +158,30 @@ promoted.
   in git history: original as of pre-fd474fc, B at bc3eb64,
   A at fd474fc.
 
+- Main home spacing trial 2026-12-16, verdict pending, borrowing
+  the Shopify POS page rhythm (user: content "spaced out, like
+  breathing room, cohesive and not packed"; fonts unchanged).
+  Spacing only, one scoped override block at the end of
+  assets/style.css (body:not(.sample-1) #view-marketing), so
+  Sample 1 and the other main screens are untouched; delete the
+  block to revert. Before -> after (desktop): section vertical
+  padding 88 -> 112px (mobile 60 -> 72; Alfie section top
+  16 -> 112, its tightening exception removed), header block to
+  content 48 -> 64px (RenPay header 36 -> 64), eyebrow to
+  headline 18 -> 24, headline to supporting 14 -> 20, supporting
+  line-height to 1.5, clip box outer margin 44/32 -> 64/48,
+  business-types header to panel 44 -> 64. Card gutters to 24px
+  (One platform panels 14, hardware 18, How it works 16,
+  segments 22, stories 16, gallery 14; FAQ list 12 -> 16) and
+  card padding toward 32-40 (hardware 28 -> 32, segments
+  34 -> 40, business-types copy 48 -> 40, SaaS panel margin
+  56 -> 64 and padding to 40, FAQ question 20/24 -> 24/32).
+  No content, sections, colours, fonts, copy, images or layout
+  structures changed. Page length: desktop 13,961 -> 15,024px
+  (+1,063, +7.6%), mobile 21,973 -> 22,696px (+723, +3.3%),
+  headless-measured. Density / one-idea-per-section is a later
+  decision, not part of this trial.
+
 ## Promotion process
 
 1. User picks an item from the decision table.
