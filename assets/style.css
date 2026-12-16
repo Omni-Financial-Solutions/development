@@ -1001,9 +1001,14 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
    page. Every rule is scoped under .sample-1 so index.html is
    visually and behaviourally untouched. See SAMPLE1.md for
    the decision log and separation rules.
-   Contents: merged header row, clip-first home, hardware
-   bento, audience toggle zone.
+   Contents: pure white page ground, merged header row,
+   clip-first home, hardware bento, audience toggle zone.
    ============================================================ */
+/* pure white page ground (main keeps paper #FBFBF9); deliberate
+   section colours stay: audience zone and device cards #F4F4F4,
+   dark clip box and bands, photo sections */
+body.sample-1{background:#FFFFFF}
+.sample-1 .topbar{background:rgba(255,255,255,.88)}
 /* one header row: logo left, nav centre, actions right */
 .sample-1 .topbar{padding:10px 28px;gap:26px}
 .sample-1 .s1-nav{max-width:none;margin:0;padding:0;flex:1 1 auto;display:flex;justify-content:center}

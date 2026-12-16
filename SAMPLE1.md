@@ -42,6 +42,7 @@ promoted.
 | d | Hardware as uneven bento, two up and two down (Register wide photo, Terminal and Stand light inset, Reader wide black), people-free photos, "See more devices" goes to the Hardware screen, the two footnote lines deleted, section header "Hardware that earns its place on the counter." | PENDING |
 | e | Audience toggle zone below Hardware: "For business / For developers" compact segmented pill right of the zone header, zone background and pill track in the bento card grey #F4F4F4, no sticky, normal scroll; business panel holds How it works, RenPay, Alfie; developers panel holds API, SaaS & AI billing, Who builds on Omni; Customer stories stays below, shared | PENDING |
 | f | No page switcher at the top of Sample 1 (home page only entry; header and footer links still reach the other screens) | PENDING |
+| g | Pure white page background #FFFFFF (body and topbar; main keeps paper #FBFBF9). Deliberate section colours kept: audience zone and device cards #F4F4F4, dark clip box and bands, photo sections. Added 2026-12-15 per user | PENDING |
 
 ## Already promoted or done directly on main
 
