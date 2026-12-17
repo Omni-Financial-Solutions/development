@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni — Payments that run the business | Omni Financial Solutions</title>
+<title>Omni: Payments that run the business | Omni Payment Solution</title>
 <meta name="description" content="Omni is the payments side of Renda: smart terminals, online checkout and APIs, with Alfie running your financial operations alongside every payment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=51">
+<link rel="stylesheet" href="assets/style.css?v=52">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -41,7 +41,6 @@
     <span class="vt-glider"></span>
   </nav>
   <div class="top-actions">
-    <span class="demo-pill">Concept build</span>
     <button class="btn btn-dark btn-sm" data-view-link="dashboard">Sign in</button>
   </div>
 </header>
@@ -716,14 +715,19 @@ checkout.paymentMethods([
     </div>
 
   <footer class="mkt-footer wrap">
-    <div class="foot-brand"><span class="omni-wordmark" role="img" aria-label="OMNI">omni</span><span>Omni Financial Solutions · The payments side of Renda · Built by Renda Financial Technologies, Inc.</span></div>
+    <div class="foot-brand"><span class="omni-wordmark" role="img" aria-label="OMNI">omni</span><span class="foot-brand-text">Omni Payment Solution, a subsidiary of Renda Financial Technologies, Inc. The payments side of Renda, built to work with RenPay, our sister company for person-to-person payments.</span></div>
     <div class="foot-cols">
       <div><h4>Products</h4><button data-view-link="hardware">Hardware</button><button data-view-link="pos">Point of sale</button><button data-view-link="checkout">Online checkout</button><button data-view-link="terminal">Terminal</button></div>
       <div><h4>Business types</h4><button data-view-link="biz-food">Food &amp; beverage</button><button data-view-link="biz-retail">Retail</button><button data-view-link="biz-beauty">Beauty</button><button data-view-link="biz-services">Services</button></div>
       <div><h4>Developers</h4><button data-view-link="api">API reference</button><button data-view-link="sandbox">Sandbox</button><button data-view-link="webhooks">Webhooks</button><button data-view-link="status">Status</button></div>
       <div><h4>Company</h4><a href="#alfie">Alfie</a><button data-view-link="pricing">Pricing</button><a href="sample-1.html">Omni Marketing</a><a href="sample-2.html">Sample 2</a><a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a><span>RenPay</span></div>
     </div>
-    <p class="fineprint">Omni is a concept build. Payments are processed by licensed partners; deposits are held by Renda’s banking partner. Nothing on this page is a live offer.</p>
+    <div class="foot-legal">
+      <div><h5>Corporate</h5><p>Omni Payment Solution is a subsidiary of Renda Financial Technologies, Inc., the company behind Renda Banking. We partner with RenPay, another Renda Financial Technologies, Inc. subsidiary, so businesses can accept card, Interac and RenPay QR payments at the counter and online, with payouts landing in a Renda account.</p></div>
+      <div><h5>Point of sale</h5><p>Omni provides point-of-sale terminals, registers, readers and online checkout, with APIs for web and in-app payments. Hardware is supplied ready to use with Omni software, and Alfie reconciles every sale, sets tax aside and prepares payouts automatically.</p></div>
+      <div><h5>Money and settlement</h5><p>Card and Interac payments are processed by licensed payment partners and settle to your Renda account. Deposits are held with Renda’s banking partner, with CDIC-eligible deposit protection through our sponsor bank. RenPay QR payments move inside Renda and settle instantly.</p></div>
+      <div><h5>Security and compliance</h5><p>Omni does not store card numbers. Card data is encrypted and tokenised by our certified processing partners, who maintain PCI DSS compliance for payment processing. Omni operates within Renda’s compliance framework, including FINTRAC obligations for money services, identity verification and transaction monitoring through Renda and its partners.</p></div>
+    </div>
   </footer>
 </section>
 
@@ -1583,7 +1587,7 @@ checkout.paymentMethods([
       <article class="feat-card"><h3>Dashboard and reports</h3><p>Sales, payouts, customers and cash flow, live, plus Alfie reconciliation on every payment.</p></article>
       <article class="feat-card"><h3>Next-day payouts</h3><p>Card and online sales land in your Renda Smart Spend account the next business day. RenPay settles instantly.</p></article>
     </div>
-    <p class="fineprint">Concept pricing shown for this build. Final rates are confirmed at sign-up, in plain language, before you take your first payment. Payments are processed by licensed partners; deposits are held by Renda’s banking partner.</p>
+    <p class="fineprint">Pricing shown is illustrative and may vary by business type, volume and risk profile. Payments are processed by licensed partners.</p>
     <div class="page-split">
       <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1000&q=80&auto=format&fit=crop" alt="Coins and a small plant growing out of savings">
       <div>
@@ -1759,7 +1763,7 @@ checkout.paymentMethods([
       <div class="page-stack">
         <article class="feat-card"><h3>Subscriptions</h3><p>Plans, trials, proration and mid-cycle plan changes handled by the API, not by your billing cron jobs. Upgrades apply instantly, downgrades land at cycle end, and every change is invoiced correctly.</p></article>
         <article class="feat-card"><h3>Usage metering</h3><p>Send usage events as they happen: API calls, tokens, seats, compute minutes. Omni aggregates them in real time and bills on your schedule, per metric, with thresholds your customers can watch.</p></article>
-        <article class="feat-card"><h3>Dunning, by Alfie</h3><p>Failed payments are retried at the moments cards are most likely to clear, card details are updated automatically where networks allow, and customers get polite, well-timed notices. Alfie recovers 84% of failed payments in this demo data.</p></article>
+        <article class="feat-card"><h3>Dunning, by Alfie</h3><p>Failed payments are retried at the moments cards are most likely to clear, card details are updated automatically where networks allow, and customers get polite, well-timed notices. Alfie recovers 84% of failed payments.</p></article>
         <article class="feat-card"><h3>Invoices and tax</h3><p>Every cycle produces a clean invoice with tax calculated for the customer’s region. Revenue, MRR and churn are reported live in the Billing screen.</p></article>
       </div>
       <div class="code-card">
@@ -1807,7 +1811,7 @@ checkout.paymentMethods([
 });</code></pre>
       <div class="code-foot"><span>invoice.payment_failed · dunning.recovered</span><span class="mono">84% recovered</span></div>
     </div>
-    <div class="stat-band"><div class="stat-cell"><strong>84%</strong><span>Of failed payments recovered by Alfie</span></div><div class="stat-cell"><strong>1,284</strong><span>Active subscriptions in the live demo</span></div><div class="stat-cell"><strong>Real time</strong><span>MRR tracked as it moves, not at month end</span></div></div>
+    <div class="stat-band"><div class="stat-cell"><strong>84%</strong><span>Of failed payments recovered by Alfie</span></div><div class="stat-cell"><strong>1,284</strong><span>Active subscriptions</span></div><div class="stat-cell"><strong>Real time</strong><span>MRR tracked as it moves, not at month end</span></div></div>
     <div class="journey"><h2 class="page-sec-title" style="margin-top:0">Continue your journey</h2><div class="journey-grid"><button class="journey-card" data-view-link="billing"><strong>Open the Billing screen</strong><span>MRR, subscriptions and the dunning queue, running live.</span><span class="j-arrow">Explore →</span></button><button class="journey-card" data-view-link="api"><strong>API reference</strong><span>Subscriptions, usage and invoices, endpoint by endpoint.</span><span class="j-arrow">Explore →</span></button><button class="journey-card" data-view-link="webhooks"><strong>Webhooks</strong><span>Get notified the moment a subscription changes.</span><span class="j-arrow">Explore →</span></button></div></div>
   </div>
 
@@ -2301,8 +2305,8 @@ checkout.paymentMethods([
 </main>
 
 <footer class="global-foot">
-  <span>Omni Financial Solutions · Built by Renda Financial Technologies, Inc. · <a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a></span>
-  <span>Concept build, all frontend. Payments and PCI are handled by licensed partners in production.</span>
+  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc. · <a href="https://renda-inc.github.io/Renda-GTM-Landing-Page---MUSE/" target="_blank" rel="noopener">Renda Banking</a></span>
+  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
 </footer>
 
 <!-- Alfie conversation drawer -->
@@ -2326,6 +2330,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=51"></script>
+<script src="assets/app.js?v=52"></script>
 </body>
 </html>

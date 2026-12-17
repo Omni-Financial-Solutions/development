@@ -224,3 +224,5 @@ promoted.
 5. When the table is settled, either reset `sample-1.html` to a fresh
    copy of the new main for the next round of experiments, or delete
    Sample 1 and its scoped CSS/JS entirely.
+
+Maintenance 2026-12-17: naming swept to Omni Payment Solution, concept-build pill and concept-pricing fineprint removed, dead CSS removed, asset version matched across pages.

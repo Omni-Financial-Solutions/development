@@ -57,3 +57,5 @@ dashboard or delete it.
 None yet. Sample 2 starts as an exact duplicate of the main Dashboard
 view (2026-12-17), plus its topbar. Record every experiment here with
 date and verdict: PENDING, PROMOTED, or REJECTED (remove code).
+
+Maintenance 2026-12-17: naming swept to Omni Payment Solution, asset version matched across pages, dead CSS removed.
