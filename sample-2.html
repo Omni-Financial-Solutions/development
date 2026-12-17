@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=52">
+<link rel="stylesheet" href="assets/style.css?v=53">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -50,13 +50,43 @@
 
     <div class="dash-main">
       <div class="dash-head">
-        <div><span class="eyebrow dark">Thursday, Nov 26</span><h2>Good evening, Jordan</h2></div>
+        <div><span class="eyebrow dark">Thursday, Dec 17</span><h2>Good evening, Jordan</h2></div>
         <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button></div>
       </div>
 
   <div class="dash-body" id="dash-body">
     <div class="dash-content">
       <section class="dash-screen" data-screen="overview">
+      <section class="s2-exceptions" aria-label="Needs your attention">
+        <div class="s2-exc-head"><h3>Needs your attention</h3><span class="s2-exc-sub">Alfie prepared each action. One tap each.</span></div>
+        <div class="s2-exc-grid">
+          <article class="s2-exc-card">
+            <span class="status warn">2 declined</span>
+            <strong>$64.20 not collected</strong>
+            <p>Two card payments declined today. Alfie drafted payment links for both customers.</p>
+            <button class="chip-btn grad s2-exc-btn" data-s2-done="Payment links sent ✓">Send payment links</button>
+          </article>
+          <article class="s2-exc-card">
+            <span class="status warn">Refund review</span>
+            <strong>$18.50 · Devon P.</strong>
+            <p>Marked as a duplicate charge at 2:14 pm. Alfie matched it to order #1042.</p>
+            <button class="chip-btn grad s2-exc-btn" data-s2-done="Refund approved ✓" data-s2-sync="refund">Approve refund</button>
+          </article>
+          <article class="s2-exc-card">
+            <span class="status warn">Low stock</span>
+            <strong>Oat milk · 6 left</strong>
+            <p>About one day at this pace. Alfie prepared a supplier order for 24.</p>
+            <button class="chip-btn grad s2-exc-btn" data-s2-done="Order placed ✓">Order 24</button>
+          </article>
+          <article class="s2-exc-card">
+            <span class="status warn">Charge soon</span>
+            <strong>Omni Reader · 24%</strong>
+            <p>Market stall reader battery is low. Alfie can remind Mateo to charge it tonight.</p>
+            <button class="chip-btn grad s2-exc-btn" data-s2-done="Reminder sent ✓">Remind Mateo</button>
+          </article>
+        </div>
+      </section>
+
       <div class="kpi-row">
         <article class="kpi-card"><span>Today’s sales</span><strong>$3,842.16</strong><small class="up">↑ 18% vs last Thursday · 96 payments</small></article>
         <article class="kpi-card"><span>Next payout</span><strong>$3,611.58</strong><small>To Renda Smart Spend · Tomorrow</small></article>
@@ -88,12 +118,36 @@
 
       <div class="dash-grid">
         <article class="panel chart-panel">
-          <div class="panel-head"><div><h3>Sales</h3><small id="chart-caption">Today by hour · Peak 8 to 10 am</small></div>
+          <div class="panel-head"><div><h3>Sales</h3><small id="chart-caption">Today by hour vs last Thursday · Peak 8 to 10 am</small></div>
             <div class="seg"><button class="seg-btn active" data-chart="today">Today</button><button class="seg-btn" data-chart="week">Week</button><button class="seg-btn" data-chart="month">Month</button></div></div>
           <div class="bars" id="chart-bars"></div>
           <div class="chart-axis"><span>7a</span><span>9a</span><span>11a</span><span>1p</span><span>3p</span><span>5p</span><span>7p</span></div>
+          <div id="s2-chart-extra">
+            <div class="s2-legend"><span><i class="s2-sw today"></i>Today</span><span><i class="s2-sw last"></i>Last Thursday</span></div>
+            <div class="s2-labour">
+              <div><strong>$118.62</strong><small>Net sales per labour hour</small></div>
+              <div><strong>17.6%</strong><small>Labour share of net sales</small></div>
+              <div><strong>31 hrs</strong><small>On shift today · About $647</small></div>
+            </div>
+            <p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: the 8 to 10 am peak ran 24% ahead of last Thursday with two baristas on. The 2 pm dip is your quiet window, a good slot for prep or a RenPay double-points push.</p>
+          </div>
         </article>
 
+
+
+        <article class="panel s2-bridge">
+          <div class="panel-head"><h3>Gross to net</h3><small>Today, reconciled by Alfie</small></div>
+          <div class="s2-bridge-row"><span>Gross sales · 96 payments</span><strong>$3,842.16</strong></div>
+          <div class="s2-bridge-row less"><span>Refunds issued · 3</span><strong>−$96.50</strong></div>
+          <div class="s2-bridge-row less"><span>Discounts</span><strong>−$68.40</strong></div>
+          <div class="s2-bridge-row less"><span>Card and Interac fees</span><strong>−$65.68</strong></div>
+          <div class="s2-bridge-row total"><span>Net payout tomorrow</span><strong>$3,611.58</strong></div>
+          <div class="s2-renpay-note">
+            <strong>$33.09 in card fees avoided</strong>
+            <p>RenPay sales were $1,191.07 today, 31% of sales across 30 sales. At the in-person card rate of 2.4% + 15¢, those sales would have cost $33.09 in fees. On RenPay they cost none.</p>
+          </div>
+          <p class="panel-note">HST of $412.66 is reserved separately in Sense Save and is not deducted above. Alfie splits the payout as it lands tomorrow.</p>
+        </article>
 
         <article class="panel tx-panel">
           <div class="panel-head"><h3>Latest payments</h3><span class="mono-note">All channels, one list</span></div>
@@ -112,9 +166,9 @@
 
         <article class="panel payout-panel">
           <div class="panel-head"><h3>Payouts to Renda</h3><small>Automatic, next day</small></div>
-          <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Nov 26</small></div><span class="status pend">Scheduled</span></div>
-          <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Nov 25</small></div><span class="status ok">In Smart Spend</span></div>
-          <div class="payout-row"><div><strong>$2,977.40</strong><small>Nov 25 · Sales of Nov 24</small></div><span class="status ok">In Smart Spend</span></div>
+          <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Dec 17</small></div><span class="status pend">Scheduled</span></div>
+          <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">In Smart Spend</span></div>
+          <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">In Smart Spend</span></div>
           <p class="panel-note">Alfie splits every payout as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
         </article>
         <article class="panel orders-panel">
@@ -141,10 +195,10 @@
         </article>
 
         <article class="panel goal-panel">
-          <div class="panel-head"><h3>Weekly goal</h3><small>Nov 23 to 29</small></div>
+          <div class="panel-head"><h3>Weekly goal</h3><small>Dec 14 to 20</small></div>
           <div class="goal-nums"><strong>$16,240</strong><span>of $20,000 goal</span></div>
           <div class="prog big"><i style="width:81%"></i></div>
-          <p class="panel-note">81% there with two days left. Alfie expects the weekend to close the gap, based on your usual Saturday.</p>
+          <p class="panel-note">81% there with three days left. Alfie expects the weekend to close the gap, based on your usual Saturday.</p>
         </article>
 
         <article class="panel cust-panel">
@@ -163,10 +217,10 @@
         </article>
 
         <article class="panel cash-panel">
-          <div class="panel-head"><h3>Cash flow outlook</h3><small>Next 7 days</small></div>
+          <div class="panel-head"><h3>Cash flow outlook</h3><small>Next 14 days</small></div>
           <div class="cash-row"><span>Expected payouts</span><strong>$18,420</strong></div>
           <div class="cash-row"><span>Supplier bills due</span><strong>$3,180</strong></div>
-          <div class="cash-row"><span>Rent, Dec 1</span><strong>$4,200</strong></div>
+          <div class="cash-row"><span>Rent, Jan 1</span><strong>$4,200</strong></div>
           <p class="panel-note">Alfie’s forecast: you stay comfortably ahead all week, with about $11,000 free after bills and rent. No shortfall expected.</p>
         </article>
 
@@ -232,11 +286,11 @@
     <article class="panel span2">
       <table class="tx-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead>
       <tbody>
-        <tr><td>INV-221</td><td>Amara Osei</td><td>Nov 26</td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
-        <tr><td>INV-219</td><td>Bean There Catering</td><td>Nov 28</td><td><span class="status pend">Pending</span></td><td class="r">$512.00</td></tr>
-        <tr><td>INV-218</td><td>Studio North</td><td>Nov 25</td><td><span class="status ok">Paid</span></td><td class="r">$268.50</td></tr>
-        <tr><td>INV-217</td><td>Lena Park</td><td>Nov 20</td><td><span class="status warn">Overdue</span></td><td class="r">$96.00</td></tr>
-        <tr><td>INV-216</td><td>Danforth Books</td><td>Nov 29</td><td><span class="status pend">Pending</span></td><td class="r">$184.00</td></tr>
+        <tr><td>INV-221</td><td>Amara Osei</td><td>Dec 17</td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
+        <tr><td>INV-219</td><td>Bean There Catering</td><td>Dec 19</td><td><span class="status pend">Pending</span></td><td class="r">$512.00</td></tr>
+        <tr><td>INV-218</td><td>Studio North</td><td>Dec 16</td><td><span class="status ok">Paid</span></td><td class="r">$268.50</td></tr>
+        <tr><td>INV-217</td><td>Lena Park</td><td>Dec 11</td><td><span class="status warn">Overdue</span></td><td class="r">$96.00</td></tr>
+        <tr><td>INV-216</td><td>Danforth Books</td><td>Dec 20</td><td><span class="status pend">Pending</span></td><td class="r">$184.00</td></tr>
       </tbody></table>
       <p class="panel-note">Alfie sends polite reminders on pending invoices and reconciles each payment the moment it lands.</p>
     </article>
@@ -271,9 +325,9 @@
         <tr><td>Amara Osei</td><td>42</td><td>$486.20</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
         <tr><td>Priya Nair</td><td>38</td><td>$402.75</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
         <tr><td>Devon Park</td><td>21</td><td>$298.40</td><td>Yesterday</td><td><span class="pay-tag">Card</span></td></tr>
-        <tr><td>Lena Park</td><td>17</td><td>$231.00</td><td>Nov 24</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
-        <tr><td>Sofia Reyes</td><td>12</td><td>$164.90</td><td>Nov 22</td><td><span class="pay-tag">Card</span></td></tr>
-        <tr><td>Marcus Lee</td><td>8</td><td>$97.30</td><td>Nov 19</td><td><span class="pay-tag">Interac</span></td></tr>
+        <tr><td>Lena Park</td><td>17</td><td>$231.00</td><td>Dec 15</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
+        <tr><td>Sofia Reyes</td><td>12</td><td>$164.90</td><td>Dec 13</td><td><span class="pay-tag">Card</span></td></tr>
+        <tr><td>Marcus Lee</td><td>8</td><td>$97.30</td><td>Dec 10</td><td><span class="pay-tag">Interac</span></td></tr>
       </tbody></table>
     </article>
   </div>
@@ -309,16 +363,16 @@
   <div class="dash-grid">
     <article class="panel span2">
       <div class="panel-head"><h3>Next payout</h3><small>Automatic, next day</small></div>
-      <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Nov 26 · To Renda Smart Spend</small></div><span class="status pend">Scheduled</span></div>
+      <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Dec 17 · To Renda Smart Spend</small></div><span class="status pend">Scheduled</span></div>
       <p class="panel-note">Alfie reconciles all 96 of today's payments before this payout is released, then splits it as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
     </article>
     <article class="panel span2">
       <div class="panel-head"><h3>Payout history</h3><small>To Renda Smart Spend</small></div>
-      <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Nov 25</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$2,977.40</strong><small>Nov 25 · Sales of Nov 24</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$3,050.12</strong><small>Nov 24 · Sales of Nov 23</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$2,689.77</strong><small>Nov 23 · Sales of Nov 22</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$3,412.05</strong><small>Nov 22 · Sales of Nov 21</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$3,050.12</strong><small>Dec 15 · Sales of Dec 14</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$2,689.77</strong><small>Dec 14 · Sales of Dec 13</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$3,412.05</strong><small>Dec 13 · Sales of Dec 12</small></div><span class="status ok">In Smart Spend</span></div>
     </article>
   </div>
 </section>
@@ -353,8 +407,8 @@
       <div class="cash-row"><span>Member signups</span><strong>Up 24%</strong></div>
     </article>
     <article class="panel">
-      <div class="panel-head"><h3>Fall pastry week</h3><span class="status pend">Ended</span></div>
-      <p class="panel-note">Channel: Counter and online store. A week of seasonal pastries, ended Nov 20.</p>
+      <div class="panel-head"><h3>Holiday pastry week</h3><span class="status pend">Ended</span></div>
+      <p class="panel-note">Channel: Counter and online store. A week of seasonal pastries, ended Dec 11.</p>
       <div class="cash-row"><span>Muffin sales</span><strong>Up 31%</strong></div>
     </article>
   </div>
@@ -364,10 +418,10 @@
   <div class="dash-grid">
     <article class="panel span2">
       <div class="panel-head"><h3>Reports</h3><small>Prepared by Alfie from reconciled data</small></div>
-      <div class="dev-row"><div><strong>Sales summary</strong><small>Today · This week · November</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>HST report</strong><small>November · $412.66 set aside today, $3,904.18 this month</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>RenPay share</strong><small>November · 31% of sales, no card fees</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>Team hours</strong><small>Week of Nov 23 · 169 hours across 5 staff</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>Sales summary</strong><small>Today · This week · December</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>HST report</strong><small>December · $412.66 set aside today, $3,904.18 this month</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>RenPay share</strong><small>December · 31% of sales, no card fees</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>Team hours</strong><small>Week of Dec 14 · 169 hours across 5 staff</small></div><span class="status ok">Ready</span></div>
     </article>
     <article class="panel span2">
       <div class="panel-head"><h3>Sales this week</h3><small>$16,240 of the $20,000 weekly goal</small></div>
@@ -441,7 +495,7 @@
     <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
   </div>
   <div class="alfie-homehips" id="alfie-homehips">
-    <button class="alfie-homehip">Can we afford a second barista in December?</button>
+    <button class="alfie-homehip">Can we afford a second barista in January?</button>
     <button class="alfie-homehip">What is our cash position next Friday?</button>
     <button class="alfie-homehip">Why were card fees higher this week?</button>
   </div>
@@ -454,6 +508,6 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=52"></script>
+<script src="assets/app.js?v=53"></script>
 </body>
 </html>

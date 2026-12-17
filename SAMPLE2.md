@@ -54,8 +54,25 @@ dashboard or delete it.
 
 ## Differences vs main dashboard
 
-None yet. Sample 2 starts as an exact duplicate of the main Dashboard
-view (2026-12-17), plus its topbar. Record every experiment here with
+Sample 2 started as an exact duplicate of the main Dashboard view
+(2026-12-17), plus its topbar. Record every experiment here with
 date and verdict: PENDING, PROMOTED, or REJECTED (remove code).
+
+PENDING 2026-12-17, picks 1+2+3 from competitor dashboard review
+(Stripe/Square/Shopify), user approved build into Sample 2:
+1. Exceptions strip at top of Overview (declined payments, $18.50
+   refund review, oat milk low, Reader battery 24%), each with an
+   Alfie-prepared one-tap action that resolves to a done state.
+2. Gross to net bridge card: $3,842.16 gross, less refunds $96.50,
+   discounts $68.40, card/Interac fees $65.68, equals $3,611.58 net
+   payout. RenPay $1,191.07 (31%, 30 sales), $33.09 card fees avoided
+   at 2.4% + 15c. HST $412.66 reserved separately, not deducted.
+3. Sales by hour vs last Thursday (paired bars, legend, hover values)
+   plus labour: $118.62 net sales per labour hour, 17.6% labour share
+   of net sales, 31 hrs, Alfie one-line peak/dip explanation.
+Sample dates refreshed to current week (Thu Dec 17, 2026): payouts
+Dec 14 to 17 sales, weekly goal Dec 14 to 20, rent Jan 1, invoices,
+customers, campaigns and reports moved to December. Main dashboard
+dates untouched until promotion.
 
 Maintenance 2026-12-17: naming swept to Omni Payment Solution, asset version matched across pages, dead CSS removed.

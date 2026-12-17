@@ -137,12 +137,30 @@ const CHARTS = {
   week:  { caption:"This week by day · Friday is your biggest day", bars:[["Mon",58],["Tue",64],["Wed",61],["Thu",86],["Fri",100],["Sat",92],["Sun",47]] },
   month: { caption:"November by week · Up 18% on October", bars:[["Wk 1",62],["Wk 2",71],["Wk 3",84],["Wk 4",96]] },
 };
+/* Sample 2 pick 3: hourly vs last Thursday (guarded by s2 markup) */
+const S2_LAST_THU = [30,63,75,68,47,55,50,41,43,53,61,70,45];
 function renderChart(key){
   const d = CHARTS[key]; if(!d || !$("#chart-bars")) return;
   const max = Math.max(...d.bars.map(b => b[1]));
-  $("#chart-bars").innerHTML = d.bars.map(([label,v]) =>
-    `<div class="bar${v === max ? " hot" : ""}" style="height:${Math.max(6, v)}%"><i>${label} · ${v}</i></div>`).join("");
-  $("#chart-caption").textContent = d.caption;
+  const s2Extra = $("#s2-chart-extra");
+  if(s2Extra && key === "today"){
+    const todayTotal = d.bars.reduce((a,b) => a + b[1], 0);
+    const lastTotal = S2_LAST_THU.reduce((a,b) => a + b, 0);
+    $("#chart-bars").innerHTML = d.bars.map(([label,v],i) => {
+      const last = S2_LAST_THU[i];
+      const todayAmt = Math.round(v / todayTotal * 3842.16);
+      const lastAmt = Math.round(last / lastTotal * (3842.16 / 1.18));
+      return `<div class="s2-pair" title="${label} · $${todayAmt} today · $${lastAmt} last Thursday"><div class="bar s2-last" style="height:${Math.max(6, last)}%"><i>Last Thu $${lastAmt}</i></div><div class="bar s2-today${v === max ? " hot" : ""}" style="height:${Math.max(6, v)}%"><i>Today $${todayAmt}</i></div></div>`;
+    }).join("");
+    $("#chart-caption").textContent = "Today by hour vs last Thursday · Peak 8 to 10 am";
+    s2Extra.hidden = false;
+  } else {
+    $("#chart-bars").innerHTML = d.bars.map(([label,v]) =>
+      `<div class="bar${v === max ? " hot" : ""}" style="height:${Math.max(6, v)}%"><i>${label} · ${v}</i></div>`).join("");
+    $("#chart-caption").textContent = (s2Extra && key === "month")
+      ? "December by week · Up 18% on November" : d.caption;
+    if(s2Extra) s2Extra.hidden = true;
+  }
   const axis = $(".chart-axis");
   if(axis) axis.innerHTML = d.bars.filter((_,i) => i % Math.ceil(d.bars.length/7) === 0).map(b => `<span>${b[0]}</span>`).join("");
 }
@@ -940,3 +958,22 @@ if(settingsSave) settingsSave.addEventListener("click", () => {
     });
   }
 })();
+
+/* ---------- Sample 2 pick 1: exceptions strip (guarded) ---------- */
+$$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
+  const card = btn.closest(".s2-exc-card");
+  const done = document.createElement("span");
+  done.className = "s2-exc-done";
+  done.textContent = btn.dataset.s2Done || "Done ✓";
+  btn.replaceWith(done);
+  if(card){
+    card.classList.add("done");
+    const tag = card.querySelector(".status");
+    if(tag){ tag.className = "status ok"; tag.textContent = "Handled"; }
+  }
+  if(btn.dataset.s2Sync === "refund"){
+    $$("[data-alfie-approve]").forEach(b => {
+      if(b.textContent.trim() === "Approve refund" && !b.hidden) b.click();
+    });
+  }
+}));
