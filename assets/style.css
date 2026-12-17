@@ -1286,3 +1286,7 @@ body.sample-1 #view-marketing .foot-legal p{font-size:13px;line-height:1.65;colo
 @media(max-width:860px){
   body.sample-1 #view-marketing .foot-legal{grid-template-columns:1fr;gap:28px;padding-top:30px}
 }
+
+/* ---------- Sample 2: dashboard experiment page ---------- */
+body.sample-2 .s2-topbar{padding:10px 28px}
+body.sample-2 .top-actions a{text-decoration:none}

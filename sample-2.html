@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Dashboard (Sample 2)</title>
+<meta name="description" content="Sample 2 experiment copy of the Omni dashboard for Maple & Main Café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=51">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
+     letters set tight so they touch and flow into each other, in the brand gradient. */
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-2">
+<header class="topbar s2-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Dashboard · Sample 2</span>
+  </a>
+  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+</header>
+<main>
+<section class="view active" id="view-dashboard">
+  <div class="dash-shell">
+    <aside class="dash-side">
+      <div class="dash-brand"><span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span></div>
+      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Maple &amp; Main Café</strong><small>Toronto · Danforth</small></div><span>⌄</span></div>
+      <nav class="dash-nav">
+        <span class="nav-group">Sell</span>
+        <a class="active" href="#" data-dash-link="overview">Overview</a><a href="#" data-dash-link="payments">Payments</a><a href="#" data-dash-link="orders">Orders <span class="nav-badge">4</span></a><a href="#" data-dash-link="invoices">Invoices</a>
+        <span class="nav-group">Manage</span>
+        <a href="#" data-dash-link="items">Items &amp; inventory</a><a href="#" data-dash-link="customers">Customers</a><a href="#" data-dash-link="team">Team</a><a href="#" data-dash-link="devices">Devices</a><a href="#" data-dash-link="payouts">Payouts <span class="nav-badge">1</span></a>
+        <span class="nav-group">Grow</span>
+        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><a href="#" data-dash-link="reports">Reports</a><a href="#" data-dash-link="settings">Settings</a>
+      </nav>
+      <div class="side-alfie"><div><strong>Alfie is on</strong><small>Reconciling, reserving tax and preparing payouts as you sell.</small></div></div>
+      <div class="side-user"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner</small></div></div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-head">
+        <div><span class="eyebrow dark">Thursday, Nov 26</span><h2>Good evening, Jordan</h2></div>
+        <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button></div>
+      </div>
+
+  <div class="dash-body" id="dash-body">
+    <div class="dash-content">
+      <section class="dash-screen" data-screen="overview">
+      <div class="kpi-row">
+        <article class="kpi-card"><span>Today’s sales</span><strong>$3,842.16</strong><small class="up">↑ 18% vs last Thursday · 96 payments</small></article>
+        <article class="kpi-card"><span>Next payout</span><strong>$3,611.58</strong><small>To Renda Smart Spend · Tomorrow</small></article>
+        <article class="kpi-card"><span>HST set aside by Alfie</span><strong>$412.66</strong><small>Reserved in Sense Save · On track</small></article>
+        <article class="kpi-card renpay"><span>Paid with RenPay</span><strong>31%</strong><small>30 sales · No card fees on these</small></article>
+      </div>
+
+      <div class="alfie-insights">
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="insight-state">Done</span></div>
+          <strong>HST set aside</strong>
+          <p class="insight-amt">$412.66</p>
+          <p>Reserved in Sense Save from today’s sales, sale by sale. Nothing for you to do.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="insight-state">Updated</span></div>
+          <strong>Payout forecast</strong>
+          <p class="insight-amt">$3,611.58</p>
+          <p>Tomorrow’s payout to Renda Smart Spend, updated after the evening rush.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-card-head"><span class="insight-state">Ready for you</span></div>
+          <strong>Payroll is prepared</strong>
+          <p class="insight-amt">$2,860.00</p>
+          <p>Friday payroll for 4 staff is calculated and ready. Tomorrow’s payout covers it in full.</p>
+          <div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve payroll</button><button class="chip-btn insight-dismiss">Dismiss</button><span class="fc-done" hidden>Payroll approved ✓</span></div>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><h3>Sales</h3><small id="chart-caption">Today by hour · Peak 8 to 10 am</small></div>
+            <div class="seg"><button class="seg-btn active" data-chart="today">Today</button><button class="seg-btn" data-chart="week">Week</button><button class="seg-btn" data-chart="month">Month</button></div></div>
+          <div class="bars" id="chart-bars"></div>
+          <div class="chart-axis"><span>7a</span><span>9a</span><span>11a</span><span>1p</span><span>3p</span><span>5p</span><span>7p</span></div>
+        </article>
+
+
+        <article class="panel tx-panel">
+          <div class="panel-head"><h3>Latest payments</h3><span class="mono-note">All channels, one list</span></div>
+          <table class="tx-table"><thead><tr><th>Time</th><th>Customer</th><th>Method</th><th>Status</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>6:42 pm</td><td>Walk-in · Register 1</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$48.50</td></tr>
+            <tr><td>6:31 pm</td><td>Online order #1043</td><td><span class="pay-tag">Visa •• 4242</span></td><td><span class="status ok">Paid</span></td><td class="r">$86.20</td></tr>
+            <tr><td>6:18 pm</td><td>Amara O.</td><td><span class="pay-tag">Tap · Apple Pay</span></td><td><span class="status ok">Paid</span></td><td class="r">$12.75</td></tr>
+            <tr><td>5:57 pm</td><td>Invoice #221</td><td><span class="pay-tag">Interac</span></td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
+            <tr><td>5:41 pm</td><td>Walk-in · Reader</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$9.50</td></tr>
+            <tr><td>2:14 pm</td><td>Devon P.</td><td><span class="pay-tag">Mastercard •• 8810</span></td><td><span class="status warn">Refund review</span></td><td class="r">$18.50</td></tr>
+            <tr><td>1:48 pm</td><td>Priya N.</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$27.25</td></tr>
+            <tr><td>12:15 pm</td><td>Walk-in · Terminal</td><td><span class="pay-tag">Interac</span></td><td><span class="status ok">Paid</span></td><td class="r">$15.90</td></tr>
+          </tbody></table>
+        </article>
+
+        <article class="panel payout-panel">
+          <div class="panel-head"><h3>Payouts to Renda</h3><small>Automatic, next day</small></div>
+          <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Nov 26</small></div><span class="status pend">Scheduled</span></div>
+          <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Nov 25</small></div><span class="status ok">In Smart Spend</span></div>
+          <div class="payout-row"><div><strong>$2,977.40</strong><small>Nov 25 · Sales of Nov 24</small></div><span class="status ok">In Smart Spend</span></div>
+          <p class="panel-note">Alfie splits every payout as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
+        </article>
+        <article class="panel orders-panel">
+          <div class="panel-head"><h3>Orders queue</h3><span class="mono-note">Tap to move an order along</span></div>
+          <div class="order-row"><div><strong>#1044 · Amara O.</strong><small>Latte, croissant · Counter pickup</small></div><button class="order-btn" data-order-next>New</button></div>
+          <div class="order-row"><div><strong>#1043 · Online</strong><small>Beans × 2, mug set · Pickup</small></div><button class="order-btn mid" data-order-next>Preparing</button></div>
+          <div class="order-row"><div><strong>#1042 · Devon P.</strong><small>Turkey sandwich, tea · Dine in</small></div><button class="order-btn mid" data-order-next>Preparing</button></div>
+          <div class="order-row"><div><strong>#1041 · Priya N.</strong><strong class="order-done-label"></strong><small>Gift card · Counter</small></div><button class="order-btn done" data-order-next>Ready</button></div>
+        </article>
+
+        <article class="panel tops-panel">
+          <div class="panel-head"><h3>Top sellers today</h3><small>By units</small></div>
+          <div class="top-row"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=70&auto=format&fit=crop" alt="Coffee"><div class="top-main"><div><strong>Café latte</strong><span>48 sold</span></div><div class="prog"><i style="width:92%"></i></div></div><strong class="top-amt">$264</strong></div>
+          <div class="top-row"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=70&auto=format&fit=crop" alt="Croissants"><div class="top-main"><div><strong>Croissant</strong><span>36 sold</span></div><div class="prog"><i style="width:68%"></i></div></div><strong class="top-amt">$153</strong></div>
+          <div class="top-row"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200&q=70&auto=format&fit=crop" alt="Coffee beans"><div class="top-main"><div><strong>House beans 1 kg</strong><span>14 sold</span></div><div class="prog"><i style="width:44%"></i></div></div><strong class="top-amt">$448</strong></div>
+          <div class="top-row"><img src="https://images.unsplash.com/photo-1522992319-0365e5f11656?w=200&q=70&auto=format&fit=crop" alt="Sandwich"><div class="top-main"><div><strong>Turkey sandwich</strong><span>21 sold</span></div><div class="prog"><i style="width:52%"></i></div></div><strong class="top-amt">$268</strong></div>
+        </article>
+
+        <article class="panel stock-panel">
+          <div class="panel-head"><h3>Inventory alerts</h3><small>Alfie watches stock</small></div>
+          <div class="stock-row" ><div><strong>Oat milk</strong><small>6 left · About one day at this pace</small></div><button class="chip-btn" data-dismiss>Dismiss</button></div>
+          <div class="stock-row"><div><strong>House beans, retail bags</strong><small>9 left · Reorder suggested by Alfie</small></div><button class="chip-btn" data-dismiss>Dismiss</button></div>
+          <div class="stock-row ok-row"><div><strong>Croissants</strong><small>Restocked this morning · 42 on hand</small></div><span class="status ok">Healthy</span></div>
+        </article>
+
+        <article class="panel goal-panel">
+          <div class="panel-head"><h3>Weekly goal</h3><small>Nov 23 to 29</small></div>
+          <div class="goal-nums"><strong>$16,240</strong><span>of $20,000 goal</span></div>
+          <div class="prog big"><i style="width:81%"></i></div>
+          <p class="panel-note">81% there with two days left. Alfie expects the weekend to close the gap, based on your usual Saturday.</p>
+        </article>
+
+        <article class="panel cust-panel">
+          <div class="panel-head"><h3>Customers</h3><small>Today</small></div>
+          <div class="split-bar"><i class="ret" style="width:64%"></i><i class="new" style="width:36%"></i></div>
+          <div class="split-legend"><span><b>64%</b> returning</span><span><b>36%</b> new</span></div>
+          <p class="panel-note">212 loyalty members visited this week. RenPay users return 1.8× more often than card-only customers.</p>
+        </article>
+
+        <article class="panel team-panel">
+          <div class="panel-head"><h3>Team on shift</h3><small>Danforth location</small></div>
+          <div class="team-row"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner · Register 1</small></div><span class="team-hrs">9:00 to 5:00</span></div>
+          <div class="team-row"><span class="avatar v">AS</span><div><strong>Amara S.</strong><small>Barista · Counter</small></div><span class="team-hrs">8:00 to 4:00</span></div>
+          <div class="team-row"><span class="avatar f">MT</span><div><strong>Mateo T.</strong><small>Barista · Terminal</small></div><span class="team-hrs">12:00 to 7:00</span></div>
+          <div class="team-row"><span class="avatar">LP</span><div><strong>Lena P.</strong><small>Shift lead · Orders</small></div><span class="team-hrs">10:00 to 6:00</span></div>
+        </article>
+
+        <article class="panel cash-panel">
+          <div class="panel-head"><h3>Cash flow outlook</h3><small>Next 7 days</small></div>
+          <div class="cash-row"><span>Expected payouts</span><strong>$18,420</strong></div>
+          <div class="cash-row"><span>Supplier bills due</span><strong>$3,180</strong></div>
+          <div class="cash-row"><span>Rent, Dec 1</span><strong>$4,200</strong></div>
+          <p class="panel-note">Alfie’s forecast: you stay comfortably ahead all week, with about $11,000 free after bills and rent. No shortfall expected.</p>
+        </article>
+
+        <article class="panel device-panel">
+          <div class="panel-head"><h3>Devices</h3><small>All locations</small></div>
+          <div class="dev-row"><div><strong>Register 1</strong><small>Counter · Danforth</small></div><span class="status ok">Online</span></div>
+          <div class="dev-row"><div><strong>Omni Terminal</strong><small>Patio · Battery 82%</small></div><span class="status ok">Online</span></div>
+          <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24%</small></div><span class="status warn">Charge soon</span></div>
+        </article>
+
+      </div>
+      </section>
+<section class="dash-screen" data-screen="payments" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>All payments</h3><small>Today · 96 payments · $3,842.16</small></div>
+      <table class="tx-table"><thead><tr><th>Time</th><th>Customer</th><th>Method</th><th>Status</th><th class="r">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>6:42 pm</td><td>Walk-in · Register 1</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$48.50</td></tr>
+        <tr><td>6:31 pm</td><td>Online order #1043</td><td><span class="pay-tag">Visa •• 4242</span></td><td><span class="status ok">Paid</span></td><td class="r">$86.20</td></tr>
+        <tr><td>6:18 pm</td><td>Amara O.</td><td><span class="pay-tag">Tap · Apple Pay</span></td><td><span class="status ok">Paid</span></td><td class="r">$12.75</td></tr>
+        <tr><td>5:57 pm</td><td>Invoice #221</td><td><span class="pay-tag">Interac</span></td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
+        <tr><td>5:41 pm</td><td>Walk-in · Reader</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$9.50</td></tr>
+        <tr><td>2:14 pm</td><td>Devon P.</td><td><span class="pay-tag">Mastercard •• 8810</span></td><td><span class="status warn">Refund review</span></td><td class="r">$18.50</td></tr>
+        <tr><td>1:48 pm</td><td>Priya N.</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$27.25</td></tr>
+        <tr><td>12:15 pm</td><td>Walk-in · Terminal</td><td><span class="pay-tag">Interac</span></td><td><span class="status ok">Paid</span></td><td class="r">$15.90</td></tr>
+        <tr><td>11:32 am</td><td>Sofia R.</td><td><span class="pay-tag renpay">RenPay QR</span></td><td><span class="status ok">Paid</span></td><td class="r">$22.40</td></tr>
+        <tr><td>10:05 am</td><td>Walk-in · Register 1</td><td><span class="pay-tag">Visa •• 9014</span></td><td><span class="status ok">Paid</span></td><td class="r">$54.10</td></tr>
+      </tbody></table>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><h3>Payment mix</h3><small>Share of today's $3,842.16</small></div>
+      <div class="mix-row"><span>Card</span><div class="prog"><i style="width:57%"></i></div><strong>57% · $2,190.16</strong></div>
+      <div class="mix-row"><span>RenPay QR</span><div class="prog"><i style="width:31%"></i></div><strong>31% · $1,191.07</strong></div>
+      <div class="mix-row"><span>Interac</span><div class="prog"><i style="width:12%"></i></div><strong>12% · $460.93</strong></div>
+      <p class="panel-note">RenPay sales carry no card fees. Alfie reconciles every payment to its order before tonight's payout is calculated.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="orders" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Orders queue</h3><span class="mono-note">4 active · Tap to move an order along</span></div>
+      <div class="order-row"><div><strong>#1044 · Amara O.</strong><small>Latte, croissant · Counter pickup · $16.25</small></div><button class="order-btn" data-order-next>New</button></div>
+      <div class="order-row"><div><strong>#1043 · Online</strong><small>Beans × 2, mug set · Pickup · $86.20</small></div><button class="order-btn mid" data-order-next>Preparing</button></div>
+      <div class="order-row"><div><strong>#1042 · Devon P.</strong><small>Turkey sandwich, tea · Dine in · $18.50</small></div><button class="order-btn mid" data-order-next>Preparing</button></div>
+      <div class="order-row"><div><strong>#1041 · Priya N.</strong><small>Gift card · Counter · $27.25</small></div><button class="order-btn done" data-order-next>Ready</button></div>
+      <div class="order-row"><div><strong>#1040 · Sofia R.</strong><small>Cold brew, muffin · Takeaway · $22.40</small></div><span class="status ok">Completed</span></div>
+      <div class="order-row"><div><strong>#1039 · Walk-in</strong><small>Latte × 2 · Dine in · $15.90</small></div><span class="status ok">Completed</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="invoices" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Invoices</h3><small>Sent from Omni, paid by card, Interac or RenPay</small></div>
+      <div class="cash-row"><span>Outstanding</span><strong>$792.00</strong></div>
+      <div class="cash-row"><span>Overdue</span><strong>$96.00</strong></div>
+      <div class="cash-row"><span>Paid this week</span><strong>$1,908.50</strong></div>
+    </article>
+    <article class="panel span2">
+      <table class="tx-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>INV-221</td><td>Amara Osei</td><td>Nov 26</td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
+        <tr><td>INV-219</td><td>Bean There Catering</td><td>Nov 28</td><td><span class="status pend">Pending</span></td><td class="r">$512.00</td></tr>
+        <tr><td>INV-218</td><td>Studio North</td><td>Nov 25</td><td><span class="status ok">Paid</span></td><td class="r">$268.50</td></tr>
+        <tr><td>INV-217</td><td>Lena Park</td><td>Nov 20</td><td><span class="status warn">Overdue</span></td><td class="r">$96.00</td></tr>
+        <tr><td>INV-216</td><td>Danforth Books</td><td>Nov 29</td><td><span class="status pend">Pending</span></td><td class="r">$184.00</td></tr>
+      </tbody></table>
+      <p class="panel-note">Alfie sends polite reminders on pending invoices and reconciles each payment the moment it lands.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="items" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Items &amp; inventory</h3><small>Danforth location · Alfie watches stock levels</small></div>
+      <table class="tx-table"><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Café latte</td><td>$5.50</td><td>Made to order</td><td><span class="status ok">In stock</span></td></tr>
+        <tr><td>Croissant</td><td>$4.25</td><td>42</td><td><span class="status ok">In stock</span></td></tr>
+        <tr class="low"><td>House beans 1 kg</td><td>$32.00</td><td>9</td><td><span class="status warn">Low</span></td></tr>
+        <tr class="low"><td>Oat milk 1 L</td><td>$3.80</td><td>6</td><td><span class="status warn">Low</span></td></tr>
+        <tr><td>Turkey sandwich</td><td>$12.75</td><td>18</td><td><span class="status ok">In stock</span></td></tr>
+        <tr><td>Blueberry muffin</td><td>$4.50</td><td>24</td><td><span class="status ok">In stock</span></td></tr>
+        <tr><td>Cold brew bottle</td><td>$5.75</td><td>0</td><td><span class="status warn">Out of stock</span></td></tr>
+        <tr><td>Mug set</td><td>$28.00</td><td>12</td><td><span class="status ok">In stock</span></td></tr>
+      </tbody></table>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="customers" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Customers</h3><small>212 loyalty members · RenPay users return 1.8× more often</small></div>
+      <table class="tx-table"><thead><tr><th>Customer</th><th>Visits</th><th>Total spent</th><th>Last visit</th><th>Usually pays</th></tr></thead>
+      <tbody>
+        <tr><td>Amara Osei</td><td>42</td><td>$486.20</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
+        <tr><td>Priya Nair</td><td>38</td><td>$402.75</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
+        <tr><td>Devon Park</td><td>21</td><td>$298.40</td><td>Yesterday</td><td><span class="pay-tag">Card</span></td></tr>
+        <tr><td>Lena Park</td><td>17</td><td>$231.00</td><td>Nov 24</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
+        <tr><td>Sofia Reyes</td><td>12</td><td>$164.90</td><td>Nov 22</td><td><span class="pay-tag">Card</span></td></tr>
+        <tr><td>Marcus Lee</td><td>8</td><td>$97.30</td><td>Nov 19</td><td><span class="pay-tag">Interac</span></td></tr>
+      </tbody></table>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="team" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Team</h3><small>Danforth location · This week</small></div>
+      <div class="team-row"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner · Register 1</small></div><span class="team-hrs">9:00 to 5:00 · 38 hrs</span></div>
+      <div class="team-row"><span class="avatar v">AS</span><div><strong>Amara S.</strong><small>Barista · Counter</small></div><span class="team-hrs">8:00 to 4:00 · 34 hrs</span></div>
+      <div class="team-row"><span class="avatar f">MT</span><div><strong>Mateo T.</strong><small>Barista · Terminal</small></div><span class="team-hrs">12:00 to 7:00 · 29 hrs</span></div>
+      <div class="team-row"><span class="avatar">LP</span><div><strong>Lena P.</strong><small>Shift lead · Orders</small></div><span class="team-hrs">10:00 to 6:00 · 36 hrs</span></div>
+      <div class="team-row"><span class="avatar v">NR</span><div><strong>Nadia R.</strong><small>Baker · Prep</small></div><span class="team-hrs">6:00 to 2:00 · 32 hrs</span></div>
+      <p class="panel-note">Friday payroll of $2,860 for 4 staff is prepared by Alfie and ready to approve on the Overview.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="devices" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Devices</h3><small>All locations</small></div>
+      <div class="dev-row"><div><strong>Register 1</strong><small>Counter · Mains power · Last sale 6:42 pm</small></div><span class="status ok">Connected</span></div>
+      <div class="dev-row"><div><strong>Omni Terminal</strong><small>Patio · Battery 82% · Last sale 6:31 pm</small></div><span class="status ok">Connected</span></div>
+      <div class="dev-row"><div><strong>Omni Stand</strong><small>Pickup counter · Mains power · Last sale 6:18 pm</small></div><span class="status ok">Connected</span></div>
+      <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24% · Last sale 5:41 pm</small></div><span class="status warn">Charge soon</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="payouts" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Next payout</h3><small>Automatic, next day</small></div>
+      <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Nov 26 · To Renda Smart Spend</small></div><span class="status pend">Scheduled</span></div>
+      <p class="panel-note">Alfie reconciles all 96 of today's payments before this payout is released, then splits it as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><h3>Payout history</h3><small>To Renda Smart Spend</small></div>
+      <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Nov 25</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$2,977.40</strong><small>Nov 25 · Sales of Nov 24</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$3,050.12</strong><small>Nov 24 · Sales of Nov 23</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$2,689.77</strong><small>Nov 23 · Sales of Nov 22</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="payout-row"><div><strong>$3,412.05</strong><small>Nov 22 · Sales of Nov 21</small></div><span class="status ok">In Smart Spend</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="loyalty" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Loyalty</h3><small>Maple &amp; Main Rewards</small></div>
+      <div class="cash-row"><span>Members</span><strong>212</strong></div>
+      <div class="cash-row"><span>Points issued this week</span><strong>18,420</strong></div>
+      <div class="cash-row"><span>Rewards redeemed this week</span><strong>64</strong></div>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><h3>Recent activity</h3><small>Today</small></div>
+      <div class="dev-row"><div><strong>Amara Osei earned 96 points</strong><small>RenPay purchase at Register 1 · 6:42 pm</small></div><span class="status ok">Points</span></div>
+      <div class="dev-row"><div><strong>Priya Nair redeemed a free latte</strong><small>400 points · Counter · 1:48 pm</small></div><span class="status pend">Reward</span></div>
+      <div class="dev-row"><div><strong>Devon Park joined the program</strong><small>Signed up by RenPay QR · 12:15 pm</small></div><span class="status ok">New member</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="campaigns" hidden>
+  <div class="dash-grid">
+    <article class="panel">
+      <div class="panel-head"><h3>Weekend beans bundle</h3><span class="status ok">Active</span></div>
+      <p class="panel-note">Channel: RenPay QR and counter sign. Two bags of house beans with a free cold brew, weekends only.</p>
+      <div class="cash-row"><span>Bundles sold</span><strong>38</strong></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h3>Double points Tuesdays</h3><span class="status ok">Active</span></div>
+      <p class="panel-note">Channel: Loyalty program and receipts. Double points on every Tuesday purchase.</p>
+      <div class="cash-row"><span>Member signups</span><strong>Up 24%</strong></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h3>Fall pastry week</h3><span class="status pend">Ended</span></div>
+      <p class="panel-note">Channel: Counter and online store. A week of seasonal pastries, ended Nov 20.</p>
+      <div class="cash-row"><span>Muffin sales</span><strong>Up 31%</strong></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="reports" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Reports</h3><small>Prepared by Alfie from reconciled data</small></div>
+      <div class="dev-row"><div><strong>Sales summary</strong><small>Today · This week · November</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>HST report</strong><small>November · $412.66 set aside today, $3,904.18 this month</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>RenPay share</strong><small>November · 31% of sales, no card fees</small></div><span class="status ok">Ready</span></div>
+      <div class="dev-row"><div><strong>Team hours</strong><small>Week of Nov 23 · 169 hours across 5 staff</small></div><span class="status ok">Ready</span></div>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><h3>Sales this week</h3><small>$16,240 of the $20,000 weekly goal</small></div>
+      <div class="bars mini"><div class="bar" style="height:52%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:58%"></div><div class="bar hot" style="height:88%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:34%"></div><div class="bar" style="height:30%"></div></div>
+      <div class="chart-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="settings" hidden>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><h3>Business profile</h3><small>Maple &amp; Main Café</small></div>
+      <form class="set-form" id="settings-form">
+        <div class="field"><label for="set-name">Business name</label><input id="set-name" type="text" value="Maple &amp; Main Café"></div>
+        <div class="field"><label for="set-address">Address</label><input id="set-address" type="text" value="2148 Danforth Ave, Toronto, ON"></div>
+        <div class="field"><label for="set-phone">Phone</label><input id="set-phone" type="tel" value="(416) 555-0148"></div>
+        <div class="field"><label for="set-email">Email</label><input id="set-email" type="email" value="hello@mapleandmain.ca"></div>
+        <div class="field"><label for="set-hst">HST rate (%)</label><input id="set-hst" type="number" value="13" min="0" max="30" step="0.1"></div>
+      </form>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><h3>Receipts &amp; notifications</h3><small>Applied instantly</small></div>
+      <div class="switch-row"><span>Email receipts to customers</span><span class="switch"><input type="checkbox" id="set-tgl-email" checked><i></i></span></div>
+      <div class="switch-row"><span>Print paper receipts</span><span class="switch"><input type="checkbox" id="set-tgl-print"><i></i></span></div>
+      <div class="switch-row"><span>Payout notifications</span><span class="switch"><input type="checkbox" id="set-tgl-payout" checked><i></i></span></div>
+      <div class="switch-row"><span>Inventory alerts from Alfie</span><span class="switch"><input type="checkbox" id="set-tgl-stock" checked><i></i></span></div>
+      <div class="set-actions"><button class="btn btn-dark" id="settings-save" type="button">Save changes</button></div>
+    </article>
+  </div>
+</section>
+        </div>
+
+    <aside class="panel alfie-rail" id="alfie-rail" aria-label="Alfie">
+      <div class="rail-head">
+        <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="alfie-badge" title="Prepared actions waiting for you">2</span></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn">Expand</button><button class="rail-btn rail-collapse-btn" id="alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+      </div>
+      <button class="rail-strip" id="alfie-strip" aria-label="Expand Alfie panel">
+        <span class="strip-chev">‹</span>
+        <span class="strip-label">ALFIE</span>
+        <span class="nav-badge">2</span>
+      </button>
+      <div class="rail-scroll">
+        <div class="insight"><p><strong>Supplier invoice due tomorrow.</strong> Northwind Roasters, $1,240. Tomorrow’s payout covers it with $2,180 to spare.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Schedule payment</button><span class="fc-done" hidden>Scheduled for tomorrow ✓</span></div></div>
+        <div class="insight"><p><strong>RenPay is your fastest checkout.</strong> 31% of sales today, average 6 seconds at the counter. Keep the QR sign out.</p></div>
+        <div class="insight"><p><strong>One refund needs a look.</strong> $18.50 at 2:14 pm, marked as a duplicate charge by the customer.</p><div class="fc-actions"><button class="chip-btn" data-alfie-approve>Approve refund</button><span class="fc-done" hidden>Refund approved ✓</span></div></div>
+        <div class="alfie-feed">
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie reconciled payment <span class="mono">#9841</span> · RenPay QR, $48.50</p><time>2 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie set aside $5.58 HST from the last card sale</p><time>9 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie matched 96 payments to today’s orders, no gaps</p><time>24 min ago</time></div>
+        </div>
+      </div>
+      <div class="rail-ask">
+        <label for="alfie-ask-input">Ask Alfie</label>
+        <div class="ask-row"><input id="alfie-ask-input" type="text" placeholder="Ask about your money…" autocomplete="off"><button class="btn btn-grad btn-sm" id="alfie-ask-send">Send</button></div>
+        <button class="ask-expand alfie-open-btn">Open the full conversation</button>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Alfie conversation drawer -->
+<div class="alfie-scrim" id="alfie-scrim" hidden></div>
+<aside class="alfie-drawer" id="alfie-drawer" aria-label="Ask Alfie" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="alfie-title"><h3>Ask Alfie</h3></div>
+    <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
+  </div>
+  <div class="alfie-homehips" id="alfie-homehips">
+    <button class="alfie-homehip">Can we afford a second barista in December?</button>
+    <button class="alfie-homehip">What is our cash position next Friday?</button>
+    <button class="alfie-homehip">Why were card fees higher this week?</button>
+  </div>
+  <div class="alfie-thread" id="alfie-thread">
+    <div class="alfie-msg bot">Hi Jordan. Today at Maple &amp; Main is reconciled: $3,842.16 in sales across 96 payments, $412.66 of HST set aside, and $3,611.58 on its way to you tomorrow. Ask me anything about the week.</div>
+  </div>
+  <div class="drawer-ask">
+    <input id="alfie-drawer-input" type="text" placeholder="Ask Alfie about Maple &amp; Main…" autocomplete="off">
+    <button class="btn btn-grad" id="alfie-drawer-send">Send</button>
+  </div>
+</aside>
+
+<script src="assets/app.js?v=51"></script>
+</body>
+</html>

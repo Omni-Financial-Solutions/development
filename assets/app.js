@@ -26,13 +26,16 @@ function setView(name, pushHash = true){
 $$(".vt-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
 $$("[data-view-link]").forEach(el => el.addEventListener("click", e => {
   e.preventDefault();
-  setView(el.dataset.viewLink);
+  const name = el.dataset.viewLink;
+  if(!document.getElementById("view-" + name)){ location.href = "index.html#" + name; return; }
+  setView(name);
 }));
 /* In-marketing anchors: if the hash names a marketing section, stay in marketing and scroll. */
 function routeFromHash(){
   const h = location.hash.replace("#","");
   if(VIEWS.includes(h)){ setView(h, false); return; }
-  if(h && document.getElementById(h) && $("#view-marketing").contains(document.getElementById(h))){
+  const mkt = $("#view-marketing");
+  if(h && mkt && document.getElementById(h) && mkt.contains(document.getElementById(h))){
     setView("marketing", false);
     requestAnimationFrame(() => document.getElementById(h).scrollIntoView({behavior:"smooth"}));
   }
@@ -135,7 +138,7 @@ const CHARTS = {
   month: { caption:"November by week · Up 18% on October", bars:[["Wk 1",62],["Wk 2",71],["Wk 3",84],["Wk 4",96]] },
 };
 function renderChart(key){
-  const d = CHARTS[key]; if(!d) return;
+  const d = CHARTS[key]; if(!d || !$("#chart-bars")) return;
   const max = Math.max(...d.bars.map(b => b[1]));
   $("#chart-bars").innerHTML = d.bars.map(([label,v]) =>
     `<div class="bar${v === max ? " hot" : ""}" style="height:${Math.max(6, v)}%"><i>${label} · ${v}</i></div>`).join("");
@@ -149,7 +152,8 @@ $$("[data-chart]").forEach(btn => btn.addEventListener("click", () => {
 }));
 renderChart("today");
 
-/* ---------- (g) Terminal POS ---------- */
+/* ---------- (g) Terminal POS (guarded: absent on Sample 2) ---------- */
+if($("#pos-items")){
 const ITEMS = [
   { id:"espresso",  name:"Espresso",        price:3.75,  tile:"ES", color:"#FDEBD3" },
   { id:"latte",     name:"Café latte",      price:5.50,  tile:"CL", color:"#F1EAFB" },
@@ -240,8 +244,10 @@ $("#btn-renpay").addEventListener("click", () => startPayment("RenPay"));
 $("#btn-card").addEventListener("click", () => startPayment("Card"));
 $("#btn-new-sale").addEventListener("click", () => { cart.clear(); renderCart(); showPayState("idle"); });
 renderCart();
+}
 
-/* ---------- (h) Checkout ---------- */
+/* ---------- (h) Checkout (guarded: absent on Sample 2) ---------- */
+if($("#cc-num")){
 const ccNum = $("#cc-num"), ccExp = $("#cc-exp"), ccCvc = $("#cc-cvc");
 ccNum.addEventListener("input", () => {
   const d = ccNum.value.replace(/\D/g,"").slice(0,16);
@@ -264,6 +270,7 @@ $("#co-again").addEventListener("click", () => {
   $("#co-success").hidden = true;
   $("#co-main").hidden = false;
 });
+}
 
 /* ---------- (i) FAQ accordion ---------- */
 $$(".faq-q").forEach(q => q.addEventListener("click", () => {

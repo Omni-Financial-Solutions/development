@@ -1,0 +1,59 @@
+# Sample 2: experiment copy of the Omni Dashboard
+
+Created 2026-12-17 per user: duplicate the dashboard so it can be worked
+on and built separately. `sample-2.html` is a standalone dashboard-only
+page (Maple & Main Café demo, sidebar sub-screens Payments to Settings,
+Alfie rail and Ask Alfie drawer), no marketing and no top view switcher.
+Small topbar: omni wordmark, "Dashboard · Sample 2", Back to main.
+Footer Company column links "Sample 2" on both `index.html` and
+`sample-1.html` (Omni Marketing).
+
+## Purpose
+
+Sample 2 is a test copy of the Dashboard. New dashboard ideas are built
+and judged there first. The main build (`index.html` Dashboard view)
+stays untouched until a change is explicitly approved for promotion.
+This file is the decision record: what differs, what is still pending,
+and what has already been promoted.
+
+## How to switch
+
+- Main: https://omni-financial-solutions.github.io/development/
+  (footer, Company column: "Sample 2")
+- Omni Marketing: https://omni-financial-solutions.github.io/development/sample-1.html
+  (footer, Company column: "Sample 2")
+- Sample 2: https://omni-financial-solutions.github.io/development/sample-2.html
+  (topbar "Back to main" returns to main)
+
+## Code separation rules (so the two never tangle)
+
+1. Experiment markup lives only in `sample-2.html`. `index.html` changes
+   only when the user approves promoting an item, or for the shared asset
+   version bump / footer link.
+2. Experiment CSS lives in one clearly marked section at the end of
+   `assets/style.css`, every rule scoped under `body.sample-2`
+   (the class is on the `<body>` tag of `sample-2.html` only).
+3. Experiment JS in `assets/app.js` is guarded: it runs only when its
+   markup exists, so `index.html` behaviour is unchanged. Shared JS
+   blocks for absent views (Terminal POS, Checkout) are guarded, and
+   `data-view-link` targets missing on Sample 2 route to
+   `index.html#<view>`.
+4. Shared assets are versioned (`assets/style.css?v=NN`,
+   `assets/app.js?v=NN`); bump the version in ALL files (index,
+   sample-1, sample-2) on every deploy so HTML, CSS and JS never
+   cache-skew.
+5. Sample 2 classes are prefixed `s2-` so they are easy to find, audit
+   and remove.
+
+## Promotion
+
+When the user approves an item: port it alone into the `index.html`
+Dashboard view (un-scope CSS, un-guard JS as needed), verify live,
+mark it PROMOTED here, then reset Sample 2 to a fresh copy of the main
+dashboard or delete it.
+
+## Differences vs main dashboard
+
+None yet. Sample 2 starts as an exact duplicate of the main Dashboard
+view (2026-12-17), plus its topbar. Record every experiment here with
+date and verdict: PENDING, PROMOTED, or REJECTED (remove code).
