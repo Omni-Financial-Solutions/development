@@ -1,4 +1,12 @@
-# Sample 1: experiment copy of the Omni home page
+# Omni Marketing (formerly Sample 1): experiment copy of the Omni home page
+
+Renamed Omni Marketing 2026-12-16 per user (visible labels only: page
+title, main footer Company link). File remains `sample-1.html`; repo and
+org names unchanged. Footer finalised same day: bigger wordmark, brand
+line as Omni Payment Solution, a subsidiary of Renda Financial
+Technologies, Inc., concept-build language removed, corporate / point
+of sale / money and settlement / security and compliance writeups added
+below the footer link columns.
 
 ## Purpose
 
@@ -11,7 +19,7 @@ promoted.
 ## How to switch
 
 - Main: https://omni-financial-solutions.github.io/development/
-  (footer, Company column: "Sample 1" goes to the experiment)
+  (footer, Company column: "Omni Marketing" goes to the experiment)
 - Sample 1: https://omni-financial-solutions.github.io/development/sample-1.html
   (topbar "Main site" link, and footer Company column "Back to main",
   both return to main)

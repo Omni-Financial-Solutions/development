@@ -1275,3 +1275,14 @@ body.sample-1 .global-foot{background:#F4F4F4;max-width:none;margin:0;padding:22
   body.sample-1 #view-marketing .mkt-footer{padding:48px 18px 36px}
   body.sample-1 .global-foot{padding:20px 18px 26px}
 }
+
+/* Omni Marketing (formerly Sample 1) finalised footer, 2026-12-16:
+   bigger wordmark, corporate/legal writeup blocks below link columns. */
+body.sample-1 #view-marketing .foot-brand .omni-wordmark{font-size:40px}
+body.sample-1 #view-marketing .foot-brand-text{max-width:780px;line-height:1.55}
+body.sample-1 #view-marketing .foot-legal{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px;padding:36px 0 4px}
+body.sample-1 #view-marketing .foot-legal h5{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin:0 0 9px}
+body.sample-1 #view-marketing .foot-legal p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:860px){
+  body.sample-1 #view-marketing .foot-legal{grid-template-columns:1fr;gap:28px;padding-top:30px}
+}
