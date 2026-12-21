@@ -1171,17 +1171,25 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     customer:["Add customer","For loyalty, receipts and order history."],
     device:["Add device","Enter the pairing code shown on the device."]
   };
-  function showToast(msg){
+  function showToast(msg, undoFn){
     if(!toast) return;
-    toast.textContent = msg; toast.hidden = false;
+    const msgEl = $("#s2-toast-msg"), undoBtn = $("#s2-toast-undo");
+    if(msgEl) msgEl.textContent = msg; else toast.textContent = msg;
+    if(undoBtn){
+      undoBtn.hidden = !undoFn;
+      undoBtn.onclick = undoFn ? () => { undoFn(); toast.hidden = true; } : null;
+    }
+    toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, undoFn ? 9000 : 4200);
   }
   function open(kind){
     const form = forms.find(f => f.dataset.s2Form === kind);
     if(!form) return;
     forms.forEach(f => { f.hidden = f !== form; });
-    title.textContent = META[kind][0]; sub.textContent = META[kind][1];
+    if(kind === "product" && !editingRow){ form.reset(); clearProductImage(); $("#s2-p-submit").textContent = "Add product"; const tax=$("#s2-p-tax"); if(tax) tax.checked = true; }
+    title.textContent = (kind === "product" && editingRow) ? "Edit product" : META[kind][0];
+    sub.textContent = (kind === "product" && editingRow) ? "Update the details or image. Changes apply in Items right away." : META[kind][1];
     lastFocus = document.activeElement;
     scrim.hidden = false; modal.hidden = false;
     const first = form.querySelector("input,select");
@@ -1198,6 +1206,108 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) close(); });
   function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function money(n){ return "$" + Number(n).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  /* Product image, edit and delete (Sample 2 only) */
+  let editingRow = null, productImage = "", productImageError = "";
+  const imgInput = $("#s2-p-image"), imgUrl = $("#s2-p-image-url"), imgPreview = $("#s2-p-preview"),
+        imgInitial = $("#s2-p-initial"), imgRemove = $("#s2-p-remove-image"), imgError = $("#s2-p-image-error"),
+        dropZone = $("#s2-p-drop");
+  const IMG_TYPES = ["image/png","image/jpeg","image/webp","image/gif"], IMG_MAX = 5 * 1024 * 1024;
+  function setImageError(msg){
+    productImageError = msg || "";
+    if(imgError){ imgError.textContent = productImageError; imgError.hidden = !productImageError; }
+    if(imgUrl) imgUrl.setAttribute("aria-invalid", productImageError ? "true" : "false");
+  }
+  function renderProductImage(){
+    if(!imgPreview) return;
+    if(productImage){ imgPreview.src = productImage; imgPreview.hidden = false; imgInitial.hidden = true; imgRemove.hidden = false; }
+    else { imgPreview.removeAttribute("src"); imgPreview.hidden = true; imgInitial.hidden = false; imgRemove.hidden = true; }
+  }
+  function clearProductImage(){
+    productImage = ""; setImageError("");
+    if(imgInput) imgInput.value = "";
+    if(imgUrl) imgUrl.value = "";
+    renderProductImage();
+  }
+  function acceptImageFile(file){
+    if(!file) return;
+    if(!IMG_TYPES.includes(file.type)){ setImageError("That file is not a PNG, JPG, WEBP or GIF image."); return; }
+    if(file.size > IMG_MAX){ setImageError("That image is over 5 MB. Choose a smaller file."); return; }
+    const reader = new FileReader();
+    reader.onload = () => { productImage = String(reader.result); if(imgUrl) imgUrl.value = ""; setImageError(""); renderProductImage(); };
+    reader.onerror = () => setImageError("That image could not be read. Try another file.");
+    reader.readAsDataURL(file);
+  }
+  if(imgInput){
+    $("#s2-p-choose").addEventListener("click", () => imgInput.click());
+    imgInput.addEventListener("change", () => acceptImageFile(imgInput.files[0]));
+    imgRemove.addEventListener("click", () => { clearProductImage(); $("#s2-p-choose").focus(); });
+    ["dragenter","dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("dragging"); }));
+    ["dragleave","drop"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove("dragging"); }));
+    dropZone.addEventListener("drop", e => acceptImageFile(e.dataTransfer.files[0]));
+    imgUrl.addEventListener("change", () => {
+      const v = imgUrl.value.trim();
+      if(!v){ if(productImage && !productImage.startsWith("data:")) { productImage = ""; renderProductImage(); } setImageError(""); return; }
+      if(!/^https?:\/\/.+/i.test(v)){ setImageError("Paste a full image URL starting with http:// or https://."); return; }
+      productImage = v; if(imgInput) imgInput.value = ""; setImageError(""); renderProductImage();
+    });
+    imgPreview.addEventListener("error", () => { if(productImage && !productImage.startsWith("data:")) setImageError("That image URL could not be loaded. Check the link or choose a file."); });
+  }
+  function thumbHTML(name, image){
+    return image ? '<img class="s2-thumb" src="' + esc(image).replace(/"/g, "&quot;") + '" alt="">'
+                 : '<span class="s2-thumb-initial" aria-hidden="true">' + esc((name || "?").trim().charAt(0).toUpperCase()) + "</span>";
+  }
+  function paintProductRow(tr, d){
+    tr.dataset.name = d.name; tr.dataset.price = d.price; tr.dataset.category = d.category || "Other";
+    tr.dataset.sku = d.sku || ""; tr.dataset.stock = d.stock; tr.dataset.tax = d.tax ? "1" : "";
+    tr.dataset.image = d.image || "";
+    const stockNum = Number(d.stock);
+    tr.className = stockNum > 0 && stockNum <= 9 ? "low" : "";
+    tr.innerHTML = '<td><div class="s2-item-cell">' + thumbHTML(d.name, d.image) +
+      '<div><button type="button" class="s2-item-name" data-s2-edit aria-label="Edit ' + esc(d.name) + '">' + esc(d.name) + "</button>" +
+      (d.sku ? "<small>" + esc(d.sku) + "</small>" : "") + "</div></div></td><td>" + money(d.price) + "</td><td>" +
+      esc(String(d.stock)) + '</td><td><span class="status ' + (stockNum > 0 ? 'ok">In stock' : 'warn">Out of stock') + '</span></td>' +
+      '<td><div class="s2-row-actions"><button type="button" class="s2-row-btn" data-s2-edit>Edit</button>' +
+      '<button type="button" class="s2-row-btn danger" data-s2-delete aria-label="Delete ' + esc(d.name) + '">Delete</button></div></td>';
+  }
+  function openEditProduct(tr){
+    editingRow = tr;
+    open("product");
+    $("#s2-p-name").value = tr.dataset.name || "";
+    $("#s2-p-price").value = tr.dataset.price || "";
+    $("#s2-p-cat").value = tr.dataset.category || "Other";
+    $("#s2-p-sku").value = tr.dataset.sku || "";
+    $("#s2-p-stock").value = tr.dataset.stock || "0";
+    $("#s2-p-tax").checked = tr.dataset.tax === "1";
+    productImage = tr.dataset.image || "";
+    if(imgUrl) imgUrl.value = productImage && !productImage.startsWith("data:") ? productImage : "";
+    if(imgInput) imgInput.value = "";
+    setImageError(""); renderProductImage();
+    $("#s2-p-submit").textContent = "Save changes";
+    $("#s2-p-name").focus();
+  }
+  const itemsBody = $("#s2-items-body");
+  if(itemsBody){
+    $$("tr", itemsBody).forEach(tr => {
+      const cells = $$("td", tr);
+      if(cells.length < 4) return;
+      const name = cells[0].textContent.trim();
+      const price = cells[1].textContent.replace(/[^0-9.]/g, "");
+      const stockText = cells[2].textContent.trim();
+      paintProductRow(tr, { name, price, category:"Other", sku:"", stock: /^\d+$/.test(stockText) ? stockText : "0", tax:true, image:"" });
+      if(!/^\d+$/.test(stockText)){ tr.children[2].textContent = stockText; tr.children[3].innerHTML = '<span class="status ok">In stock</span>'; tr.className = ""; }
+    });
+    itemsBody.addEventListener("click", e => {
+      const tr = e.target.closest("tr"); if(!tr) return;
+      if(e.target.closest("[data-s2-edit]")){ openEditProduct(tr); return; }
+      if(e.target.closest("[data-s2-delete]")){
+        const name = tr.dataset.name || "this product";
+        if(!window.confirm("Delete " + name + "? It will be removed from Items and every register.")) return;
+        const next = tr.nextElementSibling;
+        tr.remove();
+        showToast(name + " deleted", () => { if(next) itemsBody.insertBefore(tr, next); else itemsBody.appendChild(tr); });
+      }
+    });
+  }
   function validate(form){
     const err = $(".s2-form-error", form);
     let bad = null, msg = "";
@@ -1208,6 +1318,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       else if(el.type === "email" && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ bad = bad || el; msg = "That email does not look complete."; }
       else if(el.type === "number" && v && (isNaN(Number(v)) || Number(v) < Number(el.min || 0))){ bad = bad || el; msg = "Enter a number of " + (el.min || 0) + " or more."; }
     });
+    if(form.dataset.s2Form === "product" && productImageError){ bad = imgUrl; msg = productImageError; }
     if(form.dataset.s2Form === "customer"){
       const em = $("#s2-cu-email"), ph = $("#s2-cu-phone");
       if(!em.value.trim() && !ph.value.trim()){ bad = em; msg = "Add an email or a phone so receipts and loyalty can reach them."; }
@@ -1230,11 +1341,17 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     const kind = form.dataset.s2Form;
     const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
     if(kind === "product"){
-      const stock = val("s2-p-stock") || "0";
-      const tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + esc(val("s2-p-name")) + (val("s2-p-sku") ? " <small>· " + esc(val("s2-p-sku")) + "</small>" : "") + "</td><td>" + money(val("s2-p-price")) + "</td><td>" + esc(stock) + "</td><td><span class=\"status " + (Number(stock) > 0 ? "ok\">In stock" : "warn\">Out of stock") + "</span></td>";
-      $("#s2-items-body").appendChild(tr);
-      showToast(val("s2-p-name") + " added to Items ✓");
+      const data = { name: val("s2-p-name"), price: val("s2-p-price"), category: val("s2-p-cat"),
+        sku: val("s2-p-sku"), stock: val("s2-p-stock") || "0",
+        tax: $("#s2-p-tax").checked, image: productImage };
+      if(editingRow){ paintProductRow(editingRow, data); showToast(data.name + " updated ✓"); editingRow = null; }
+      else {
+        const tr = document.createElement("tr");
+        paintProductRow(tr, data);
+        $("#s2-items-body").appendChild(tr);
+        showToast(data.name + " added to Items ✓");
+      }
+      clearProductImage();
     }
     if(kind === "team"){
       const name = val("s2-t-name");

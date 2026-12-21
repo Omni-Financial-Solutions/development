@@ -187,3 +187,15 @@ no "Approve payroll", no "Payroll is prepared"; tips note says
 sharing rule applies in recorded totals and, if opted in, the
 payroll summary. Toggle persists in localStorage (guarded).
 Assets ?v=59.
+
+PENDING 2026-12-21, product image + edit/delete, user asked:
+Add product modal gains optional product image: file choose or
+drag and drop (PNG/JPG/WEBP/GIF, 5 MB max, type/size validation
+messages), live preview, remove/replace, or paste an image URL
+(http/https validated, load failure flagged). Client-side preview
+only, copy says nothing is uploaded. Saved products show a
+thumbnail in Items; no image shows a clean initial tile, existing
+items included. Every product row (existing and newly added) has
+Edit (same modal prefilled incl. image replace/remove, Save
+changes updates the list) and Delete (confirm dialog, removes,
+toast with Undo restoring the row in place). Assets ?v=60.

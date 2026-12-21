@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=59">
+<link rel="stylesheet" href="assets/style.css?v=60">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -330,7 +330,7 @@
   <div class="dash-grid">
     <article class="panel span2">
       <div class="panel-head"><div><h3>Items &amp; inventory</h3><small>Danforth location · Alfie watches stock levels</small></div><button class="btn btn-dark btn-sm" data-s2-open="product">Add product</button></div>
-      <table class="tx-table"><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+      <table class="tx-table"><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th><th aria-label="Actions"></th></tr></thead>
       <tbody id="s2-items-body">
         <tr><td>Café latte</td><td>$5.50</td><td>Made to order</td><td><span class="status ok">In stock</span></td></tr>
         <tr><td>Croissant</td><td>$4.25</td><td>42</td><td><span class="status ok">In stock</span></td></tr>
@@ -790,6 +790,22 @@
   <div class="s2-modal-head"><div><h3 id="s2-modal-title">Add</h3><p id="s2-modal-sub"></p></div><button class="rail-btn" id="s2-modal-close" aria-label="Close dialog">Close ×</button></div>
 
   <form class="s2-setup-form" data-s2-form="product" novalidate hidden>
+    <div class="field s2-img-field">
+      <span class="s2-img-label" id="s2-p-image-label">Product image (optional)</span>
+      <div class="s2-drop" id="s2-p-drop">
+        <img class="s2-img-preview" id="s2-p-preview" alt="Product image preview" hidden>
+        <span class="s2-img-initial" id="s2-p-initial" aria-hidden="true">+</span>
+        <div class="s2-drop-text"><strong>Drag and drop an image here</strong><small>PNG, JPG, WEBP or GIF, up to 5 MB. Preview only in this demo, nothing is uploaded.</small></div>
+        <div class="s2-img-actions">
+          <button class="btn btn-ghost-dark btn-sm" type="button" id="s2-p-choose">Choose image</button>
+          <button class="btn btn-ghost-dark btn-sm" type="button" id="s2-p-remove-image" hidden>Remove</button>
+        </div>
+      </div>
+      <input id="s2-p-image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-labelledby="s2-p-image-label" hidden>
+      <label for="s2-p-image-url">Or paste an image URL</label>
+      <input id="s2-p-image-url" name="imageUrl" type="url" placeholder="https://example.com/product.jpg" autocomplete="off">
+      <p class="s2-form-error" id="s2-p-image-error" role="alert" hidden></p>
+    </div>
     <div class="s2-form-grid">
       <div class="field s2-span2"><label for="s2-p-name">Product name *</label><input id="s2-p-name" name="name" type="text" placeholder="e.g. Matcha latte" required></div>
       <div class="field"><label for="s2-p-price">Price ($) *</label><input id="s2-p-price" name="price" type="number" min="0.01" step="0.01" placeholder="6.25" required></div>
@@ -799,7 +815,7 @@
     </div>
     <div class="switch-row"><span>Charge HST on this product</span><span class="switch"><input type="checkbox" id="s2-p-tax" name="tax" checked aria-label="Charge HST on this product"><i></i></span></div>
     <p class="s2-form-error" role="alert" hidden></p>
-    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Add product</button></div>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit" id="s2-p-submit">Add product</button></div>
   </form>
 
   <form class="s2-setup-form" data-s2-form="team" novalidate hidden>
@@ -872,8 +888,8 @@
     <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Pair device</button></div>
   </form>
 </div>
-<div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden></div>
+<div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden><span id="s2-toast-msg"></span><button type="button" id="s2-toast-undo" hidden>Undo</button></div>
 
-<script src="assets/app.js?v=59"></script>
+<script src="assets/app.js?v=60"></script>
 </body>
 </html>
