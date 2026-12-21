@@ -1530,3 +1530,18 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   load();
   apply();
 })();
+
+/* ---------- Sample 5 billing sub-screens (guarded: Sample 5 markup only) ---------- */
+(function(){
+  const links = $$("[data-s5-link]");
+  if(!links.length) return;
+  const TITLES = {overview:"Billing overview", subscriptions:"Subscriptions", usage:"Usage", invoices:"Invoices", customers:"Customers", dunning:"Dunning", plans:"Plans", settings:"Billing settings"};
+  function show(name){
+    links.forEach(l => l.classList.toggle("active", l.dataset.s5Link === name));
+    $$("[data-s5-screen]").forEach(sc => { sc.hidden = sc.dataset.s5Screen !== name; });
+    const h2 = $("#view-billing .dash-head h2");
+    if(h2 && TITLES[name]) h2.textContent = TITLES[name];
+  }
+  links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); show(l.dataset.s5Link); }));
+  $$("[data-s5-goto]").forEach(b => b.addEventListener("click", () => show(b.dataset.s5Goto)));
+})();

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Billing (Sample 5)</title>
+<meta name="description" content="Omni Billing experiment page: subscriptions, usage and Alfie revenue recovery for Loopwork AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
+     letters set tight so they touch and flow into each other, in the brand gradient. */
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-5">
+<header class="topbar s5-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Billing · Sample 5</span>
+  </a>
+  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+</header>
+<main class="s5-main">
+<section class="view active" id="view-billing">
+  <div class="dash-shell">
+    <aside class="dash-side">
+      <div class="dash-brand"><span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span></div>
+      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Loopwork AI</strong><small>Developer tools · SaaS</small></div><span>⌄</span></div>
+      <nav class="dash-nav">
+        <span class="nav-group">Billing</span>
+        <a class="active" href="#" data-s5-link="overview">Overview</a><a href="#" data-s5-link="subscriptions">Subscriptions</a><a href="#" data-s5-link="usage">Usage</a><a href="#" data-s5-link="invoices">Invoices</a>
+        <span class="nav-group">Manage</span>
+        <a href="#" data-s5-link="customers">Customers</a><a href="#" data-s5-link="dunning">Dunning <span class="nav-badge">3</span></a><a href="#" data-s5-link="plans">Plans</a><a href="#" data-s5-link="settings">Settings</a>
+      </nav>
+      <div class="side-alfie"><div><strong>Alfie is recovering revenue</strong><small>Retrying failed payments and updating expired cards as you bill.</small></div></div>
+      <div class="side-user"><span class="avatar">SR</span><div><strong>Sana Rao</strong><small>Founder</small></div></div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-head">
+        <div><span class="eyebrow dark">Loopwork AI · November</span><h2>Billing overview</h2></div>
+        <div class="dash-head-actions"><a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Developer Console</a><button class="btn btn-dark btn-sm" data-s5-goto="plans">New plan</button></div>
+      </div>
+
+      <div class="dash-body" id="bill-body">
+      <div class="dash-content">
+      <div class="s5-screen" data-s5-screen="overview">
+      <div class="kpi-row">
+        <article class="kpi-card"><span>Monthly recurring revenue</span><strong>$48,290</strong><small class="up">↑ 12.4% vs October</small></article>
+        <article class="kpi-card"><span>Active subscriptions</span><strong>1,284</strong><small>96 on free trials</small></article>
+        <article class="kpi-card"><span>Usage revenue, November</span><strong>$18,940</strong><small>Metered through the API</small></article>
+        <article class="kpi-card"><span>Failed payments</span><strong>23</strong><small>$2,314 at risk · Alfie is on it</small></article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><h3>API calls metered</h3><small>Usage events · Last 14 days</small></div><span class="chat-live">Live metering</span></div>
+          <div class="bars">
+            <div class="bar" style="height:38%"><i>2.1M</i></div><div class="bar" style="height:44%"><i>2.4M</i></div><div class="bar" style="height:52%"><i>2.9M</i></div><div class="bar" style="height:47%"><i>2.6M</i></div><div class="bar" style="height:63%"><i>3.5M</i></div><div class="bar" style="height:58%"><i>3.2M</i></div><div class="bar" style="height:72%"><i>4.0M</i></div><div class="bar" style="height:66%"><i>3.7M</i></div><div class="bar" style="height:84%"><i>4.7M</i></div><div class="bar" style="height:78%"><i>4.3M</i></div><div class="bar" style="height:92%"><i>5.1M</i></div><div class="bar" style="height:86%"><i>4.8M</i></div><div class="bar hot" style="height:100%"><i>5.6M</i></div><div class="bar" style="height:95%"><i>5.3M</i></div>
+          </div>
+          <div class="chart-axis"><span>Nov 13</span><span>Nov 16</span><span>Nov 19</span><span>Nov 22</span><span>Nov 26</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h3>Usage by metric</h3><small>November, billed Dec 1</small></div>
+          <div class="top-row"><div class="top-main"><div><strong>API calls</strong><span>42.8M events</span></div><div class="prog"><i style="width:88%"></i></div></div><strong class="top-amt">$9,412</strong></div>
+          <div class="top-row"><div class="top-main"><div><strong>AI tokens</strong><span>1.9B tokens</span></div><div class="prog"><i style="width:70%"></i></div></div><strong class="top-amt">$7,605</strong></div>
+          <div class="top-row"><div class="top-main"><div><strong>Seats</strong><span>1,284 active</span></div><div class="prog"><i style="width:36%"></i></div></div><strong class="top-amt">$3,923</strong></div>
+          <p class="panel-note">Every event arrives through <span class="mono">omni.usage.record</span> and is rated against each customer’s plan automatically.</p>
+        </article>
+
+        <article class="panel span2">
+          <div class="panel-head"><h3>Subscriptions</h3><span class="mono-note">1,284 active · Showing largest</span></div>
+          <table class="tx-table"><thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Next billing</th><th class="r">MRR</th></tr></thead>
+          <tbody>
+            <tr><td>Copperline Systems</td><td>Enterprise</td><td><span class="status ok">Active</span></td><td>Dec 1</td><td class="r">$4,800</td></tr>
+            <tr><td>Northwind Labs</td><td>Scale</td><td><span class="status ok">Active</span></td><td>Dec 1</td><td class="r">$1,450</td></tr>
+            <tr><td>Atlas Robotics</td><td>Usage</td><td><span class="status warn">Past due</span></td><td>Retrying</td><td class="r">$612</td></tr>
+            <tr><td>Helios Health</td><td>Pro</td><td><span class="status ok">Active</span></td><td>Dec 3</td><td class="r">$290</td></tr>
+            <tr><td>Fernway Studio</td><td>Pro</td><td><span class="status pend">Trialing</span></td><td>Dec 9</td><td class="r">$0</td></tr>
+          </tbody></table>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h3>Dunning</h3><small>Alfie at work</small></div>
+          <div class="dun-row"><p><strong>Atlas Robotics · $612</strong><small>Card declined, Nov 24. Alfie found a newer card on file.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
+          <div class="dun-row"><p><strong>Beacon Legal · $290</strong><small>Card expired. Alfie emailed a one-tap update link.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve reminder</button><span class="fc-done" hidden>Reminder sent ✓</span></div></div>
+          <div class="dun-row"><p><strong>Kiln &amp; Co · $145</strong><small>Insufficient funds. Best retry window: payday, Nov 28.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve smart retry</button><span class="fc-done" hidden>Retry set for Nov 28 ✓</span></div></div>
+          <p class="panel-note">This month Alfie recovered <strong>$1,940 of $2,314</strong> in failed payments (84%) without Loopwork lifting a finger.</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h3>Recent invoices</h3><small>Auto-sent by Omni</small></div>
+          <div class="payout-row"><div><strong>INV-2214 · Copperline Systems</strong><small>Enterprise · November usage included</small></div><span class="status ok">Paid</span></div>
+          <div class="payout-row"><div><strong>INV-2213 · Northwind Labs</strong><small>Scale plan · Prorated seat change</small></div><span class="status ok">Paid</span></div>
+          <div class="payout-row"><div><strong>INV-2212 · Atlas Robotics</strong><small>Usage only · Payment failed</small></div><span class="status warn">In dunning</span></div>
+          <div class="payout-row"><div><strong>INV-2211 · Helios Health</strong><small>Pro plan · Annual discount applied</small></div><span class="status pend">Sent</span></div>
+        </article>
+      </div>
+      </div>
+      <div class="s5-screen" data-s5-screen="subscriptions" hidden>
+        <div class="panel"><div class="panel-head"><h3>Subscriptions</h3><span class="mono-note">1,284 active · 96 on trial</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>Copperline Systems</strong><small>Enterprise · renews Dec 1</small></p><strong>$4,800<span class="s5-per">/mo</span></strong></div>
+          <div class="payout-row"><p><strong>Northwind Labs</strong><small>Scale · renews Dec 1</small></p><strong>$1,450<span class="s5-per">/mo</span></strong></div>
+          <div class="payout-row"><p><strong>Atlas Robotics</strong><small>Scale · past due, Alfie retry ready</small></p><strong>$612<span class="s5-per">/mo</span></strong></div>
+          <div class="payout-row"><p><strong>Fernway Studio</strong><small>Trial · ends Dec 9, card on file</small></p><strong>$290<span class="s5-per">/mo</span></strong></div>
+        </div><p class="panel-note">Trials convert automatically with the card on file. Alfie sends the nudge three days before a trial ends.</p></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="usage" hidden>
+        <div class="panel"><div class="panel-head"><h3>Usage, November</h3><span class="mono-note">$18,940 metered</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>API calls</strong><small>42.8M events · peak 5.6M in one day</small></p><strong>$9,412</strong></div>
+          <div class="payout-row"><p><strong>AI tokens</strong><small>1.9B tokens</small></p><strong>$7,605</strong></div>
+          <div class="payout-row"><p><strong>Seats</strong><small>Active seats across plans</small></p><strong>$3,923</strong></div>
+        </div><p class="panel-note">Every event arrives through omni.usage.record and is rated against each plan before the December 1 invoice run.</p></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="invoices" hidden>
+        <div class="panel"><div class="panel-head"><h3>Invoices</h3><span class="mono-note">Next run Dec 1</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>INV-1042 · Copperline Systems</strong><small>Due Dec 1 · plan + usage</small></p><span class="status pend">Scheduled</span></div>
+          <div class="payout-row"><p><strong>INV-1038 · Atlas Robotics</strong><small>Failed Nov 24 · Alfie found a newer card</small></p><span class="status pend">Past due</span></div>
+          <div class="payout-row"><p><strong>INV-1031 · Northwind Labs</strong><small>Paid Nov 1 · card</small></p><span class="status ok">Paid</span></div>
+        </div><p class="panel-note">All 1,284 subscriptions renew on the run date, with November usage billed alongside.</p></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="customers" hidden>
+        <div class="panel"><div class="panel-head"><h3>Customers</h3><span class="mono-note">Largest accounts first</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>Copperline Systems</strong><small>Enterprise · $4,800 MRR</small></p><span class="status ok">Active</span></div>
+          <div class="payout-row"><p><strong>Northwind Labs</strong><small>Scale · $1,450 MRR</small></p><span class="status ok">Active</span></div>
+          <div class="payout-row"><p><strong>Atlas Robotics</strong><small>Scale · $612 past due</small></p><span class="status pend">Needs eyes</span></div>
+        </div></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="dunning" hidden>
+        <div class="panel"><div class="panel-head"><h3>Dunning</h3><span class="mono-note">$374 still recovering</span></div>
+        <p class="panel-note">Alfie has recovered $1,940 of $2,314 in failed payments this month, 84 percent, by finding newer cards on file and timing retries to payday. Approve a retry from the Overview panel or the Alfie rail and it goes out today.</p></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="plans" hidden>
+        <div class="panel"><div class="panel-head"><h3>Plans</h3><span class="mono-note">Usage rated per plan</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>Enterprise</strong><small>Custom limits · priority support</small></p><strong>$4,800<span class="s5-per">/mo</span></strong></div>
+          <div class="payout-row"><p><strong>Scale</strong><small>Metered API and tokens included</small></p><strong>$1,450<span class="s5-per">/mo</span></strong></div>
+          <div class="payout-row"><p><strong>Starter</strong><small>For first teams shipping</small></p><strong>$290<span class="s5-per">/mo</span></strong></div>
+        </div><p class="panel-note">New plan setup starts here in the experiment build. Existing subscribers keep their current pricing until you move them.</p></div>
+      </div>
+      <div class="s5-screen" data-s5-screen="settings" hidden>
+        <div class="panel"><div class="panel-head"><h3>Billing settings</h3><span class="mono-note">Loopwork AI</span></div>
+        <div class="s5-rows">
+          <div class="payout-row"><p><strong>Invoice run</strong><small>Monthly, on the 1st</small></p><strong>Dec 1</strong></div>
+          <div class="payout-row"><p><strong>Failed payment recovery</strong><small>Alfie retries and card updates</small></p><span class="status ok">On</span></div>
+          <div class="payout-row"><p><strong>Trial conversion</strong><small>Card on file, nudge 3 days before end</small></p><span class="status ok">On</span></div>
+        </div></div>
+      </div>
+      </div>
+    <aside class="panel alfie-rail" id="bill-alfie-rail" aria-label="Alfie for billing">
+      <div class="rail-head">
+        <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="bill-alfie-badge" title="Billing items waiting for you">2</span></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-homeontext="billing">Expand</button><button class="rail-btn rail-collapse-btn" id="bill-alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+      </div>
+      <button class="rail-strip" id="bill-alfie-strip" aria-label="Expand Alfie panel">
+        <span class="strip-chev">‹</span>
+        <span class="strip-label">ALFIE</span>
+        <span class="nav-badge">2</span>
+      </button>
+      <div class="rail-scroll">
+        <div class="insight"><p><strong>Atlas Robotics is ready to retry.</strong> $612 card payment failed on Nov 24, and Alfie found a newer card on file. One approval and the retry goes out today.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
+        <div class="insight"><p><strong>Recovered $1,940 of $2,314.</strong> Alfie has brought back 84% of this month's failed payments for Loopwork. $374 is still in dunning across 3 invoices.</p></div>
+        <div class="insight"><p><strong>Usage is outrunning the forecast.</strong> $18,940 metered for November, with API calls peaking at 5.6M in a day. MRR is $48,290, up 12.4% on October.</p></div>
+        <div class="alfie-feed">
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie sent Beacon Legal a one-tap card update link</p><time>18 min ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie rated 42.8M API events against November plans</p><time>1 hr ago</time></div>
+          <div class="feed-line"><span class="feed-dot"></span><p>Alfie set the Kiln &amp; Co retry for payday, Nov 28</p><time>2 hrs ago</time></div>
+        </div>
+      </div>
+      <div class="rail-ask">
+        <label for="bill-alfie-ask-input">Ask Alfie</label>
+        <div class="ask-row"><input id="bill-alfie-ask-input" type="text" placeholder="Ask about billing…" autocomplete="off"><button class="btn btn-grad btn-sm" id="bill-alfie-ask-send">Send</button></div>
+        <button class="ask-expand alfie-open-btn" data-alfie-homeontext="billing">Open the full conversation</button>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="s5-footer">
+  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+</footer>
+</main>
+<!-- Alfie conversation drawer -->
+<div class="alfie-scrim" id="alfie-scrim" hidden></div>
+<aside class="alfie-drawer" id="alfie-drawer" aria-label="Ask Alfie" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="alfie-title"><h3>Ask Alfie</h3></div>
+    <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
+  </div>
+  <div class="alfie-homehips" id="alfie-homehips">
+    <button class="alfie-homehip">Can we afford a second barista in December?</button>
+    <button class="alfie-homehip">What is our cash position next Friday?</button>
+    <button class="alfie-homehip">Why were card fees higher this week?</button>
+  </div>
+  <div class="alfie-thread" id="alfie-thread">
+    <div class="alfie-msg bot">Hi Jordan. Today at Maple &amp; Main is reconciled: $3,842.16 in sales across 96 payments, $412.66 of HST set aside, and $3,611.58 on its way to you tomorrow. Ask me anything about the week.</div>
+  </div>
+  <div class="drawer-ask">
+    <input id="alfie-drawer-input" type="text" placeholder="Ask Alfie about Maple &amp; Main…" autocomplete="off">
+    <button class="btn btn-grad" id="alfie-drawer-send">Send</button>
+  </div>
+</aside>
+
+<script src="assets/app.js?v=62"></script>
+</body>
+</html>

@@ -1596,3 +1596,15 @@ body.sample-2 .dash-grid>*{min-width:0}
 
 /* Omni Dashboard (business) footer strip (2026-12-21) */
 body.sample-2 .s2-dash-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* Samples 3-6 experiment pages (2026-12-21): scoped per page, delete to revert */
+body.sample-3 .s3-main,body.sample-4 .s4-main,body.sample-5 .s5-main,body.sample-6 .s6-main{padding-bottom:56px}
+body.sample-3 .s3-footer,body.sample-4 .s4-footer,body.sample-5 .s5-footer,body.sample-6 .s6-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;flex-wrap:wrap;max-width:1400px;margin:44px auto 0;padding:18px 28px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}
+body.sample-5 .s5-footer{max-width:none;margin-left:28px;margin-right:28px}
+body.sample-5 .s5-screen{min-width:0}
+body.sample-5 .s5-rows{display:grid;gap:4px;margin-top:8px}
+body.sample-5 .s5-per{color:var(--muted);font-size:12.5px;font-weight:600}
+body.sample-2 .s2-sample-links{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+body.sample-2 .s2-sample-links a{color:var(--muted);text-decoration:none}
+body.sample-2 .s2-sample-links a:hover{color:var(--ink)}
+body.sample-2 .s2-sample-links + .s2-dash-footer{margin-top:18px;border-top:none;padding-top:0}

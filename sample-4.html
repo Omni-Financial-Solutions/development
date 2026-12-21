@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Checkout (Sample 4)</title>
+<meta name="description" content="Omni Checkout experiment page: online checkout with card, Apple Pay and RenPay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
+     letters set tight so they touch and flow into each other, in the brand gradient. */
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-4">
+<header class="topbar s4-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Checkout · Sample 4</span>
+  </a>
+  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+</header>
+<main class="s4-main">
+<section class="view active" id="view-checkout">
+  <div class="wrap co-wrap">
+    <div class="sec-head left">
+      <span class="eyebrow dark">Omni Checkout</span>
+      <h2>What your customer sees before they pay</h2>
+      <p>The same checkout your online store, payment links and invoices all use. Clean, fast, and RenPay sits beside the card, not buried under it.</p>
+    </div>
+
+    <div class="co-grid" id="co-main">
+      <article class="co-card order-card">
+        <div class="co-merchant"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Maple &amp; Main Café</strong><small>Order #1043 · Pickup today</small></div></div>
+        <div class="order-lines">
+          <div><span>House beans, 1 kg × 2</span><strong>$64.00</strong></div>
+          <div><span>Stoneware mug set</span><strong>$38.00</strong></div>
+          <div><span>Gift card</span><strong>$25.00</strong></div>
+          <div class="muted"><span>Shipping</span><strong>Free pickup</strong></div>
+          <div class="muted"><span>HST (13%)</span><strong>$16.51</strong></div>
+          <div class="grand"><span>Total (CAD)</span><strong>$143.51</strong></div>
+        </div>
+        <div class="co-secure"><p><strong>Protected by Alfie.</strong> This payment is screened for fraud in real time, and your card details go to our licensed processor, never to the store.</p></div>
+      </article>
+
+      <article class="co-card pay-card">
+        <h3>Pay $143.51</h3>
+        <button class="wallet-btn" data-pay-sim="Apple Pay"> Pay with Apple Pay</button>
+        <button class="renpay-banner" data-pay-sim="RenPay">
+          <span class="qr-box sm" data-qr="64"></span>
+          <span><strong>Pay with RenPay</strong><small>Scan, or continue as @you in the RenPay app. No card, no typing.</small></span>
+          <span class="rb-arrow">→</span>
+        </button>
+        <div class="or-row"><span></span>or pay with card<span></span></div>
+        <form id="co-form" novalidate>
+          <label>Email<input type="email" value="amara@example.com" autocomplete="email"></label>
+          <label>Card number<input type="text" id="cc-num" inputmode="numeric" value="4242 4242 4242 4242" autocomplete="cc-number"></label>
+          <div class="field-row">
+            <label>Expiry<input type="text" id="cc-exp" value="12 / 28" autocomplete="cc-exp"></label>
+            <label>CVC<input type="text" id="cc-cvc" value="123" autocomplete="cc-csc"></label>
+          </div>
+          <label>Name on card<input type="text" value="Amara Okafor" autocomplete="cc-name"></label>
+          <button type="submit" class="btn btn-grad btn-lg full">Pay $143.51</button>
+          <p class="co-terms">By paying you agree to Maple &amp; Main’s terms. Omni processes this payment for the merchant; payouts are made to their Renda account.</p>
+        </form>
+      </article>
+    </div>
+
+    <div class="co-success" id="co-success" hidden>
+      <span class="done-ring">✓</span>
+      <h3>Payment complete</h3>
+      <p id="co-success-sub">Paid with card · $143.51 to Maple &amp; Main Café</p>
+      <div class="receipt narrow"><div><span>Order</span><strong>#1043</strong></div><div><span>Receipt</span><strong>Sent to amara@example.com</strong></div><div><span>Payout</span><strong>Tomorrow, to Renda Smart Spend</strong></div></div>
+      <div class="alfie-receipt center"><small>Alfie screened this payment, matched it to order #1043 and will set the HST aside when the payout lands.</small></div>
+      <button class="btn btn-dark" id="co-again">Back to checkout</button>
+    </div>
+  </div>
+</section>
+<footer class="s4-footer">
+  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+</footer>
+</main>
+
+<script src="assets/app.js?v=62"></script>
+</body>
+</html>

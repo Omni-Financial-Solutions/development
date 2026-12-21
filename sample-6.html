@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Console (Sample 6)</title>
+<meta name="description" content="Omni Developer Console experiment page: API keys, test requests and logs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
+     letters set tight so they touch and flow into each other, in the brand gradient. */
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-6">
+<header class="topbar s6-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Console · Sample 6</span>
+  </a>
+  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+</header>
+<main class="s6-main">
+<section class="view active" id="view-console">
+  <div class="wrap console-wrap">
+    <div class="sec-head left">
+      <span class="eyebrow dark">Omni Developers</span>
+      <h2>Developer Console</h2>
+      <p>Keys, test requests, live logs and webhooks for Loopwork AI, the same console every Omni developer gets.</p>
+    </div>
+
+    <div class="console-shell">
+      <aside class="console-side">
+        <span class="nav-group">Build</span>
+        <button class="console-item active">Quickstart</button>
+        <button class="console-item">Authentication</button>
+        <button class="console-item">Payments</button>
+        <button class="console-item">Subscriptions</button>
+        <button class="console-item">Usage</button>
+        <button class="console-item">Webhooks</button>
+        <button class="console-item">Errors</button>
+        <div class="console-env">
+          <span class="nav-group">Environment</span>
+          <div class="seg"><button class="seg-btn active" data-env="test">Test</button><button class="seg-btn" data-env="live">Live</button></div>
+          <small id="env-label">Test mode · Sandbox keys, no real money moves</small>
+        </div>
+      </aside>
+
+      <div class="console-main">
+        <article class="cpanel">
+          <div class="panel-head"><h3>API keys</h3><small>Keep live keys server-side only</small></div>
+          <div class="key-row"><span class="key-kind">Test</span><code id="test-key">omni_test_4f8c••••••••••••9d21</code><button class="chip-btn" id="copy-test-key">Copy</button></div>
+          <div class="key-row"><span class="key-kind live">Live</span><code id="live-key">omni_live_••••••••••••4e77</code><button class="chip-btn" id="reveal-live-key">Reveal</button></div>
+          <p class="panel-note">Rate limit: 100 requests/second in test, 1,000/second live. Keys roll instantly, with a 24-hour grace window for the old key.</p>
+        </article>
+
+        <article class="cpanel">
+          <div class="panel-head"><h3>Send a test request</h3><small>POST /v1/payments</small></div>
+          <div class="code-card">
+            <pre class="code-body"><code>const payment = await omni.payments.create({
+  amount: 4850, currency: "cad",
+  customer: "cus_loopwork",
+  idempotency_key: "console_test_01",
+});</code></pre>
+          </div>
+          <div class="run-row"><button class="btn btn-grad btn-sm" id="run-test">Run request</button><span class="mono-note">Runs against the sandbox. Watch the log below.</span></div>
+          <pre class="resp" id="test-response" hidden></pre>
+        </article>
+
+        <article class="cpanel">
+          <div class="panel-head"><h3>Recent API requests</h3><span class="mono-note">Streaming from the sandbox</span></div>
+          <table class="tx-table"><thead><tr><th>Time</th><th>Method</th><th>Endpoint</th><th>Status</th><th class="r">Latency</th></tr></thead>
+          <tbody id="api-log-body">
+            <tr><td>10:42:08</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/usage</td><td><span class="status ok">200</span></td><td class="r">96 ms</td></tr>
+            <tr><td>10:41:52</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/payments</td><td><span class="status ok">200</span></td><td class="r">182 ms</td></tr>
+            <tr><td>10:40:31</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/subscriptions</td><td><span class="status ok">201</span></td><td class="r">240 ms</td></tr>
+            <tr><td>10:39:17</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/payments</td><td><span class="status warn">402</span></td><td class="r">151 ms</td></tr>
+            <tr><td>10:38:03</td><td><span class="pay-tag">GET</span></td><td class="mono">/v1/invoices/inv_2214</td><td><span class="status ok">200</span></td><td class="r">74 ms</td></tr>
+          </tbody></table>
+        </article>
+
+        <article class="cpanel">
+          <div class="panel-head"><h3>Webhook endpoints</h3><small>Signed with your endpoint secret</small></div>
+          <div class="hook-row"><div><strong class="mono">https://api.loopwork.ai/webhooks/omni</strong><small>payment.completed · subscription.updated · usage.recorded</small></div><span class="status ok">Delivered</span></div>
+          <div class="hook-row"><div><strong class="mono">https://staging.loopwork.ai/hooks/omni</strong><small>payment.failed · invoice.finalized</small></div><span class="status warn">Retrying</span></div>
+          <p class="panel-note">Failed deliveries retry for 72 hours with backoff. Alfie flags endpoints that keep failing before your customers notice.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="s6-footer">
+  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+</footer>
+</main>
+
+<script src="assets/app.js?v=62"></script>
+</body>
+</html>

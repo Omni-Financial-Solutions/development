@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Terminal (Sample 3)</title>
+<meta name="description" content="Omni Terminal experiment page: point of sale and customer payment screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
+     letters set tight so they touch and flow into each other, in the brand gradient. */
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-3">
+<header class="topbar s3-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Terminal · Sample 3</span>
+  </a>
+  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+</header>
+<main class="s3-main">
+<section class="view active" id="view-terminal">
+  <div class="wrap term-wrap">
+    <div class="sec-head left">
+      <span class="eyebrow dark">Omni Register · Maple &amp; Main Café</span>
+      <h2>The terminal, live</h2>
+      <p>Tap items to build a sale on the left. On the right is exactly what your customer sees: card, tap, or RenPay QR with no card at all. Try paying both ways.</p>
+    </div>
+    <div class="term-grid">
+      <!-- Staff side -->
+      <div class="pos-card">
+        <div class="pos-head"><strong>New sale</strong><span class="mono-note">Register 1 · Jordan</span></div>
+        <div class="pos-items" id="pos-items"></div>
+        <div class="pos-cart">
+          <div id="cart-lines"><p class="cart-empty">Tap an item to start a sale.</p></div>
+          <div class="cart-totals">
+            <div><span>Subtotal</span><strong id="ct-sub">$0.00</strong></div>
+            <div><span>HST (13%)</span><strong id="ct-tax">$0.00</strong></div>
+            <div class="grand"><span>Total</span><strong id="ct-total">$0.00</strong></div>
+          </div>
+          <button class="btn btn-ghost-dark" id="cart-clear">Clear sale</button>
+        </div>
+      </div>
+
+      <!-- Customer side -->
+      <div class="cust-device">
+        <div class="cust-screen">
+          <div class="cust-brand"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><span>Maple &amp; Main Café</span></div>
+
+          <div id="pay-state-idle">
+            <span class="cust-amount" id="cust-amount">$0.00</span>
+            <p class="cust-sub">How would you like to pay?</p>
+            <button class="pay-option renpay-opt" id="btn-renpay">
+              <span class="qr-box" data-qr="120"></span>
+              <span class="pay-opt-copy"><strong>Pay with RenPay</strong><small>Scan with the RenPay app. No card needed, paid from your Renda balance in seconds.</small><span class="renpay-user">@mapleandmain · Omni</span></span>
+            </button>
+            <button class="pay-option" id="btn-card"><span class="pay-ico">▭</span><span class="pay-opt-copy"><strong>Card or tap</strong><small>Chip, tap, Apple Pay, Google Pay, Interac</small></span></button>
+            <p class="cust-note">RenPay payments skip card fees and settle instantly inside Renda.</p>
+          </div>
+
+          <div id="pay-state-processing" hidden>
+            <div class="spinner"></div>
+            <strong id="processing-title">Waiting for RenPay…</strong>
+            <p class="cust-sub" id="processing-sub">Confirm the payment in your RenPay app.</p>
+          </div>
+
+          <div id="pay-state-done" hidden>
+            <span class="done-ring">✓</span>
+            <strong>Payment approved</strong>
+            <p class="cust-sub" id="done-sub">RenPay · Paid in full</p>
+            <div class="receipt" id="receipt-lines"></div>
+            <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
+            <button class="btn btn-grad" id="btn-new-sale">New sale</button>
+          </div>
+        </div>
+        <div class="cust-base"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="s3-footer">
+  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+</footer>
+</main>
+
+<script src="assets/app.js?v=62"></script>
+</body>
+</html>
