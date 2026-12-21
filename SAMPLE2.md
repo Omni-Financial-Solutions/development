@@ -76,3 +76,30 @@ customers, campaigns and reports moved to December. Main dashboard
 dates untouched until promotion.
 
 Maintenance 2026-12-17: naming swept to Omni Payment Solution, asset version matched across pages, dead CSS removed.
+
+PENDING 2026-12-20, user direction, Sample 2 only:
+1. Categorisation corrected: Omni is for all businesses, not specific
+   to Renda account holders. No Renda account assumed anywhere.
+   Sense Save / Smart Spend references removed: HST sits in an Omni
+   tax reserve, payouts go to the linked bank account (generic),
+   payout history status reads "Paid out", "Payouts to Renda" is now
+   "Payouts". Settings gains a Linked account panel stating any bank
+   works and a Renda Business account is optional, never required.
+   Alfie canned answers use the same wording on Sample 2 only
+   (body-class guard; main answers unchanged). RenPay kept as the
+   customer payment method.
+2. Full-screen fluid scale: dash-main max-width cap removed, content
+   fills viewport width (no right empty space), sidebar/rail fluid,
+   three panel columns from 1750px, type/spacing scale up at 1600px
+   and 2200px (iMac), panels stack at 1500px and below (MacBook).
+   Same UI design, scale and layout only. Reversible: delete the
+   scoped CSS block at the end of style.css.
+3. Alfie chat pushes: on desktop the drawer opens on the right and
+   the dashboard (topbar included) shrinks by the drawer width
+   instead of being covered; rail hides while chat is open, no
+   scrim; close restores full width. Mobile keeps overlay + scrim.
+4. Single logo: sidebar omni wordmark removed, topbar logo kept,
+   business profile moved to the top of the sidebar with a
+   "Payout account linked" line.
+Assets bumped to ?v=54 on all pages; index/sample-1 diffs are the
+version bump only.

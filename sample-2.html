@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=53">
+<link rel="stylesheet" href="assets/style.css?v=54">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -34,8 +34,7 @@
 <section class="view active" id="view-dashboard">
   <div class="dash-shell">
     <aside class="dash-side">
-      <div class="dash-brand"><span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span></div>
-      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Maple &amp; Main Café</strong><small>Toronto · Danforth</small></div><span>⌄</span></div>
+      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Maple &amp; Main Café</strong><small>Toronto · Danforth</small><small class="s2-linked">Payout account linked</small></div><span>⌄</span></div>
       <nav class="dash-nav">
         <span class="nav-group">Sell</span>
         <a class="active" href="#" data-dash-link="overview">Overview</a><a href="#" data-dash-link="payments">Payments</a><a href="#" data-dash-link="orders">Orders <span class="nav-badge">4</span></a><a href="#" data-dash-link="invoices">Invoices</a>
@@ -89,8 +88,8 @@
 
       <div class="kpi-row">
         <article class="kpi-card"><span>Today’s sales</span><strong>$3,842.16</strong><small class="up">↑ 18% vs last Thursday · 96 payments</small></article>
-        <article class="kpi-card"><span>Next payout</span><strong>$3,611.58</strong><small>To Renda Smart Spend · Tomorrow</small></article>
-        <article class="kpi-card"><span>HST set aside by Alfie</span><strong>$412.66</strong><small>Reserved in Sense Save · On track</small></article>
+        <article class="kpi-card"><span>Next payout</span><strong>$3,611.58</strong><small>To your linked bank account · Tomorrow</small></article>
+        <article class="kpi-card"><span>HST set aside by Alfie</span><strong>$412.66</strong><small>In your Omni tax reserve · On track</small></article>
         <article class="kpi-card renpay"><span>Paid with RenPay</span><strong>31%</strong><small>30 sales · No card fees on these</small></article>
       </div>
 
@@ -99,13 +98,13 @@
           <div class="insight-card-head"><span class="insight-state">Done</span></div>
           <strong>HST set aside</strong>
           <p class="insight-amt">$412.66</p>
-          <p>Reserved in Sense Save from today’s sales, sale by sale. Nothing for you to do.</p>
+          <p>Reserved in your Omni tax reserve from today’s sales, sale by sale. Nothing for you to do.</p>
         </article>
         <article class="insight-card">
           <div class="insight-card-head"><span class="insight-state">Updated</span></div>
           <strong>Payout forecast</strong>
           <p class="insight-amt">$3,611.58</p>
-          <p>Tomorrow’s payout to Renda Smart Spend, updated after the evening rush.</p>
+          <p>Tomorrow’s payout to your linked bank account, updated after the evening rush.</p>
         </article>
         <article class="insight-card">
           <div class="insight-card-head"><span class="insight-state">Ready for you</span></div>
@@ -146,7 +145,7 @@
             <strong>$33.09 in card fees avoided</strong>
             <p>RenPay sales were $1,191.07 today, 31% of sales across 30 sales. At the in-person card rate of 2.4% + 15¢, those sales would have cost $33.09 in fees. On RenPay they cost none.</p>
           </div>
-          <p class="panel-note">HST of $412.66 is reserved separately in Sense Save and is not deducted above. Alfie splits the payout as it lands tomorrow.</p>
+          <p class="panel-note">HST of $412.66 is reserved separately in your Omni tax reserve and is not deducted above. Alfie splits the payout as it lands in your linked bank account tomorrow.</p>
         </article>
 
         <article class="panel tx-panel">
@@ -165,11 +164,11 @@
         </article>
 
         <article class="panel payout-panel">
-          <div class="panel-head"><h3>Payouts to Renda</h3><small>Automatic, next day</small></div>
+          <div class="panel-head"><h3>Payouts</h3><small>Automatic, next day</small></div>
           <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Dec 17</small></div><span class="status pend">Scheduled</span></div>
-          <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">In Smart Spend</span></div>
-          <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">In Smart Spend</span></div>
-          <p class="panel-note">Alfie splits every payout as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
+          <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">Paid out</span></div>
+          <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">Paid out</span></div>
+          <p class="panel-note">Alfie splits every payout as it lands in your linked bank account: HST to your Omni tax reserve, supplier reserve, the rest stays available for spending.</p>
         </article>
         <article class="panel orders-panel">
           <div class="panel-head"><h3>Orders queue</h3><span class="mono-note">Tap to move an order along</span></div>
@@ -363,16 +362,16 @@
   <div class="dash-grid">
     <article class="panel span2">
       <div class="panel-head"><h3>Next payout</h3><small>Automatic, next day</small></div>
-      <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Dec 17 · To Renda Smart Spend</small></div><span class="status pend">Scheduled</span></div>
-      <p class="panel-note">Alfie reconciles all 96 of today's payments before this payout is released, then splits it as it lands: HST to Sense Save, supplier reserve, the rest stays in Smart Spend.</p>
+      <div class="payout-row"><div><strong>$3,611.58</strong><small>Tomorrow · Sales of Dec 17 · To your linked bank account</small></div><span class="status pend">Scheduled</span></div>
+      <p class="panel-note">Alfie reconciles all 96 of today's payments before this payout is released, then splits it as it lands in your linked bank account: HST to your Omni tax reserve, supplier reserve, the rest stays available for spending.</p>
     </article>
     <article class="panel span2">
-      <div class="panel-head"><h3>Payout history</h3><small>To Renda Smart Spend</small></div>
-      <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$3,050.12</strong><small>Dec 15 · Sales of Dec 14</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$2,689.77</strong><small>Dec 14 · Sales of Dec 13</small></div><span class="status ok">In Smart Spend</span></div>
-      <div class="payout-row"><div><strong>$3,412.05</strong><small>Dec 13 · Sales of Dec 12</small></div><span class="status ok">In Smart Spend</span></div>
+      <div class="panel-head"><h3>Payout history</h3><small>To your linked bank account</small></div>
+      <div class="payout-row"><div><strong>$3,204.91</strong><small>Today · Sales of Dec 16</small></div><span class="status ok">Paid out</span></div>
+      <div class="payout-row"><div><strong>$2,977.40</strong><small>Dec 16 · Sales of Dec 15</small></div><span class="status ok">Paid out</span></div>
+      <div class="payout-row"><div><strong>$3,050.12</strong><small>Dec 15 · Sales of Dec 14</small></div><span class="status ok">Paid out</span></div>
+      <div class="payout-row"><div><strong>$2,689.77</strong><small>Dec 14 · Sales of Dec 13</small></div><span class="status ok">Paid out</span></div>
+      <div class="payout-row"><div><strong>$3,412.05</strong><small>Dec 13 · Sales of Dec 12</small></div><span class="status ok">Paid out</span></div>
     </article>
   </div>
 </section>
@@ -444,6 +443,11 @@
       </form>
     </article>
     <article class="panel span2">
+      <div class="panel-head"><h3>Linked account</h3><small>Where Omni payouts land</small></div>
+      <div class="dev-row"><div><strong>Bank account</strong><small>Maple &amp; Main Café · Payouts, tax reserve and supplier reserve</small></div><span class="status ok">Linked</span></div>
+      <p class="panel-note">Omni is for any business. Payouts land in your linked bank account, whichever bank you use, and Alfie keeps the tax reserve separate. If you also hold a Renda Business account you can link that instead, but no Renda account is required to use Omni.</p>
+    </article>
+    <article class="panel span2">
       <div class="panel-head"><h3>Receipts &amp; notifications</h3><small>Applied instantly</small></div>
       <div class="switch-row"><span>Email receipts to customers</span><span class="switch"><input type="checkbox" id="set-tgl-email" checked><i></i></span></div>
       <div class="switch-row"><span>Print paper receipts</span><span class="switch"><input type="checkbox" id="set-tgl-print"><i></i></span></div>
@@ -508,6 +512,6 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=53"></script>
+<script src="assets/app.js?v=54"></script>
 </body>
 </html>
