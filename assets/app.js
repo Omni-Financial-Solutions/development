@@ -981,17 +981,62 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   }
 }));
 
-/* ---------- Sample 2 round 3: Reports, Loss, drawer, disputes (guarded) ---------- */
+/* ---------- Sample 2 round 3+4: Reports dropdown + own pages, Loss,
+   cash drawer under Devices, disputes (guarded) ---------- */
 (function(){
-  const navBtns = $$(".s2-report-btn");
-  if(!navBtns.length) return;
-  navBtns.forEach(btn => btn.addEventListener("click", () => {
-    navBtns.forEach(b => b.classList.toggle("active", b === btn));
-    $$(".s2-report-panel").forEach(p => { p.hidden = p.dataset.s2Panel !== btn.dataset.s2Report; });
+  const toggle = $(".s2-reports-toggle");
+  if(!toggle) return;
+  const menu = $("#s2-reports-menu");
+  const reportLinks = $$("[data-s2-report-link]");
+  const REPORT_TITLES = {summary:"Sales summary", methods:"Payment methods", items:"Item sales", team:"Team sales", taxes:"Taxes", transactions:"Transaction status", loss:"Loss"};
+  function setMenu(open){
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.classList.toggle("open", open);
+  }
+  function openReport(name){
+    $$("#view-dashboard .dash-screen").forEach(sc => { sc.hidden = sc.dataset.screen !== "report-" + name; });
+    $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.remove("active"));
+    reportLinks.forEach(l => {
+      const on = l.dataset.s2ReportLink === name;
+      l.classList.toggle("active", on);
+      if(on) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current");
+    });
+    toggle.classList.add("active");
+    setMenu(true);
+    const h2 = $("#view-dashboard .dash-head h2");
+    if(h2) h2.textContent = "Reports";
+  }
+  toggle.addEventListener("click", () => setMenu(menu.hidden));
+  toggle.addEventListener("keydown", e => {
+    if(e.key === "ArrowDown"){ e.preventDefault(); setMenu(true); if(reportLinks[0]) reportLinks[0].focus(); }
+    if(e.key === "Escape" && !menu.hidden){ setMenu(false); }
+  });
+  reportLinks.forEach((link, i) => {
+    link.addEventListener("click", e => { e.preventDefault(); openReport(link.dataset.s2ReportLink); });
+    link.addEventListener("keydown", e => {
+      if(e.key === "ArrowDown"){ e.preventDefault(); (reportLinks[i + 1] || reportLinks[0]).focus(); }
+      if(e.key === "ArrowUp"){ e.preventDefault(); (reportLinks[i - 1] || toggle).focus(); }
+      if(e.key === "Escape"){ e.preventDefault(); setMenu(false); toggle.focus(); }
+    });
+  });
+  /* Leaving Reports for a normal screen clears report state + collapses */
+  $$("#view-dashboard [data-dash-link]").forEach(l => l.addEventListener("click", () => {
+    reportLinks.forEach(r => { r.classList.remove("active"); r.removeAttribute("aria-current"); });
+    toggle.classList.remove("active");
+    setMenu(false);
   }));
+  /* Report properties: date range / filters update the showing note */
+  $$(".s2-report-page").forEach(page => {
+    const note = $(".s2-prop-note", page);
+    $$(".s2-prop-select", page).forEach(sel => sel.addEventListener("change", () => {
+      const chosen = $$(".s2-prop-select", page).map(x => x.value).join(" · ");
+      if(note) note.textContent = "Showing " + chosen + " · Reconciled by Alfie";
+    }));
+  });
   /* CSV export generated from the panel table */
   $$("[data-s2-export]").forEach(btn => btn.addEventListener("click", () => {
-    const panel = btn.closest(".s2-report-panel");
+    const panel = btn.closest(".s2-report-panel,.s2-export-panel,.dash-screen");
     const rows = $$("tr", panel).map(tr => $$("th,td", tr).map(c => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(","));
     const blob = new Blob([rows.join("\n")], {type:"text/csv"});
     const a = document.createElement("a");

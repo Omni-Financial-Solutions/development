@@ -1419,12 +1419,26 @@ body.sample-2 .alfie-drawer{width:min(480px,34vw)}
 /* Sample 2 round 3 (2026-12-20, PENDING verdict): lean Reports, Loss,
    cash drawer light, Alfie-prepared disputes. Scoped body.sample-2. */
 body.sample-2 .s2-exc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-body.sample-2 .s2-reports{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(16px,1.4vw,26px);align-items:start}
-body.sample-2 .s2-report-nav{display:grid;gap:6px;position:sticky;top:20px}
-body.sample-2 .s2-report-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-weight:600;font-size:14.5px;color:var(--ink-soft);background:transparent;border:1px solid transparent;border-radius:12px;padding:11px 14px;cursor:pointer}
-body.sample-2 .s2-report-btn:hover{background:#F0F1F2;color:var(--ink)}
-body.sample-2 .s2-report-btn.active{background:var(--ink);color:#fff}
-body.sample-2 .s2-report-body{min-width:0}
+/* Reports: side-nav dropdown, each report its own page (round 4) */
+body.sample-2 .s2-nav-reports{display:grid}
+body.sample-2 .s2-reports-toggle{font-family:var(--font-d);font-weight:600;font-size:14.5px;color:var(--ink-soft);background:transparent;border:none;text-align:left;padding:10px 12px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;width:100%}
+body.sample-2 .s2-reports-toggle:hover{background:var(--paper)}
+body.sample-2 .s2-reports-toggle.active{background:var(--ink);color:#fff}
+body.sample-2 .s2-chevron{transition:transform .25s ease;font-size:15px;line-height:1}
+body.sample-2 .s2-reports-toggle.open .s2-chevron{transform:rotate(180deg)}
+body.sample-2 .s2-reports-menu{display:grid;gap:2px;margin:2px 0 4px 14px;padding-left:10px;border-left:2px solid var(--line)}
+body.sample-2 .s2-reports-menu[hidden]{display:none}
+body.sample-2 .dash-nav .s2-reports-menu a{font-size:14px;padding:8px 11px;justify-content:space-between}
+body.sample-2 .s2-breadcrumb{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:12px}
+body.sample-2 .s2-breadcrumb strong{color:var(--ink)}
+body.sample-2 .s2-report-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+body.sample-2 .s2-report-head h3{font-family:var(--font-d);font-size:26px;letter-spacing:-.02em}
+body.sample-2 .s2-report-head p{color:var(--muted);font-size:14.5px;margin-top:5px;max-width:640px;line-height:1.5}
+body.sample-2 .s2-report-props{display:flex;align-items:end;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+body.sample-2 .s2-prop{display:grid;gap:6px}
+body.sample-2 .s2-prop span{font-size:12.5px;font-weight:600;color:var(--muted)}
+body.sample-2 .s2-prop-select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#F6F6F5;border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer}
+body.sample-2 .s2-prop-note{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600;padding-bottom:10px}
 body.sample-2 .s2-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 body.sample-2 .s2-stat-grid>div{background:#F6F6F5;border:1px solid var(--line);border-radius:16px;padding:16px}
 body.sample-2 .s2-stat-grid strong{font-family:var(--font-d);font-size:22px;letter-spacing:-.02em;display:block}
@@ -1450,14 +1464,14 @@ body.sample-2 .s2-tl strong{font-size:14.5px;display:block}
 body.sample-2 .s2-tl small{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
 @media(max-width:1500px){body.sample-2 .s2-exc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1080px){
-  body.sample-2 .s2-reports{grid-template-columns:1fr}
-  body.sample-2 .s2-report-nav{position:static;grid-template-columns:repeat(4,minmax(0,1fr))}
-  body.sample-2 .s2-report-nav .panel-head,body.sample-2 .s2-report-nav .panel-note{grid-column:1/-1}
   body.sample-2 .s2-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  body.sample-2 .s2-nav-reports{grid-column:1/-1}
+  body.sample-2 .s2-prop-note{margin-left:0}
 }
 @media(max-width:640px){
   body.sample-2 .s2-exc-grid{grid-template-columns:1fr}
-  body.sample-2 .s2-report-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   body.sample-2 .s2-stat-grid{grid-template-columns:1fr}
   body.sample-2 .s2-drawer-count input{width:100%}
 }

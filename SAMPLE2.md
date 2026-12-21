@@ -125,3 +125,12 @@ PENDING 2026-12-20, Square Reports analysis, user approved build:
 Payment link / Take a payment buttons left as-is (user deferred).
 Assets bumped to ?v=55 on all pages; index/sample-1 diffs are the
 version bump only.
+
+PENDING 2026-12-20, Reports navigation rebuild, user direction:
+Reports is now a side-nav dropdown (chevron, aria-expanded,
+keyboard arrows/Escape) listing Summary, Payment methods, Items,
+Team, Taxes, Transactions, Loss. Each report is its own page with
+breadcrumb (Reports / X), own header, and own properties bar
+(date range + relevant filter + Export CSV). In-page selector rail
+removed. Cash drawer moved out of Reports to the Devices screen as
+an operations panel, interactions preserved. Assets ?v=56.

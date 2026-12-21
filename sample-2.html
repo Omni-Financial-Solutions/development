@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=55">
+<link rel="stylesheet" href="assets/style.css?v=56">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -41,7 +41,18 @@
         <span class="nav-group">Manage</span>
         <a href="#" data-dash-link="items">Items &amp; inventory</a><a href="#" data-dash-link="customers">Customers</a><a href="#" data-dash-link="team">Team</a><a href="#" data-dash-link="devices">Devices</a><a href="#" data-dash-link="payouts">Payouts <span class="nav-badge">1</span></a>
         <span class="nav-group">Grow</span>
-        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><a href="#" data-dash-link="reports">Reports</a><a href="#" data-dash-link="disputes">Disputes <span class="nav-badge">1</span></a><a href="#" data-dash-link="settings">Settings</a>
+        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><div class="s2-nav-reports">
+        <button class="s2-reports-toggle" type="button" aria-expanded="false" aria-controls="s2-reports-menu">Reports <span class="s2-chevron" aria-hidden="true">⌄</span></button>
+        <div class="s2-reports-menu" id="s2-reports-menu" hidden>
+          <a href="#" data-s2-report-link="summary">Summary</a>
+          <a href="#" data-s2-report-link="methods">Payment methods</a>
+          <a href="#" data-s2-report-link="items">Items</a>
+          <a href="#" data-s2-report-link="team">Team</a>
+          <a href="#" data-s2-report-link="taxes">Taxes</a>
+          <a href="#" data-s2-report-link="transactions">Transactions</a>
+          <a href="#" data-s2-report-link="loss">Loss <span class="nav-badge">!</span></a>
+        </div>
+      </div><a href="#" data-dash-link="disputes">Disputes <span class="nav-badge">1</span></a><a href="#" data-dash-link="settings">Settings</a>
       </nav>
       <div class="side-alfie"><div><strong>Alfie is on</strong><small>Reconciling, reserving tax and preparing payouts as you sell.</small></div></div>
       <div class="side-user"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner</small></div></div>
@@ -362,6 +373,23 @@
       <div class="dev-row"><div><strong>Omni Stand</strong><small>Pickup counter · Mains power · Last sale 6:18 pm</small></div><span class="status ok">Connected</span></div>
       <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24% · Last sale 5:41 pm</small></div><span class="status warn">Charge soon</span></div>
     </article>
+    <article class="panel span2 s2-export-panel" data-s2-panel="drawer">
+        <div class="panel-head"><div><h3>Cash drawer</h3><small>Operations · Register 1 · Opened by Jordan at 7:02 am</small></div><button class="chip-btn" data-s2-export="omni-cash-drawer.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Line</th><th>Detail</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td>Opening float</td><td>Counted at open</td><td class="r">$150.00</td></tr>
+          <tr><td>Cash sales</td><td>6 payments</td><td class="r">$286.40</td></tr>
+          <tr><td>Cash refund</td><td>Order #1036</td><td class="r">−$18.50</td></tr>
+          <tr><td>Supplier payout from drawer</td><td>Produce delivery</td><td class="r">−$60.00</td></tr>
+          <tr><td><strong>Expected in drawer</strong></td><td></td><td class="r"><strong id="s2-drawer-expected">$357.90</strong></td></tr>
+        </tbody></table>
+        <div class="s2-drawer-count">
+          <label for="s2-drawer-input">Counted in drawer ($)</label>
+          <input id="s2-drawer-input" type="number" min="0" step="0.01" placeholder="357.90" inputmode="decimal">
+          <div class="s2-drawer-diff"><span>Difference</span><strong id="s2-drawer-diff">Enter a count</strong></div>
+        </div>
+        <p class="s2-alfie-line" id="s2-drawer-flag"><span class="s2-alfie-dot"></span>Alfie: count the drawer at close and enter it here. I flag any shortage over $5 and keep the record with who opened and closed.</p>
+        <div class="fc-actions"><button class="chip-btn grad" id="s2-drawer-close">Close drawer</button><span class="fc-done" id="s2-drawer-done" hidden>Drawer closed ✓ Record saved for Register 1.</span></div>
+          </article>
   </div>
 </section>
 
@@ -420,24 +448,14 @@
   </div>
 </section>
 
-<section class="dash-screen" data-screen="reports" hidden>
-  <div class="s2-reports">
-    <aside class="panel s2-report-nav" aria-label="Reports">
-      <div class="panel-head"><h3>Reports</h3><small>Reconciled by Alfie</small></div>
-      <button class="s2-report-btn active" data-s2-report="summary">Summary</button>
-      <button class="s2-report-btn" data-s2-report="methods">Payment methods</button>
-      <button class="s2-report-btn" data-s2-report="items">Items</button>
-      <button class="s2-report-btn" data-s2-report="team">Team</button>
-      <button class="s2-report-btn" data-s2-report="taxes">Taxes</button>
-      <button class="s2-report-btn" data-s2-report="transactions">Transactions</button>
-      <button class="s2-report-btn" data-s2-report="loss">Loss <span class="nav-badge">!</span></button>
-      <button class="s2-report-btn" data-s2-report="drawer">Cash drawer</button>
-      <p class="panel-note">Lean by design. Alfie reconciles every payment to its order, so these reports are ready to export, not drafts to clean up.</p>
-    </aside>
-
-    <div class="s2-report-body">
-      <article class="panel s2-report-panel" data-s2-panel="summary">
-        <div class="panel-head"><div><h3>Sales summary</h3><small>Thursday, Dec 17 · vs last Thursday</small></div><button class="chip-btn" data-s2-export="omni-sales-summary.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-summary" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Summary</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Sales summary</h3><p>Gross to net for the day, reconciled by Alfie to every order.</p></div>
+    <button class="chip-btn" data-s2-export="omni-sales-summary.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Sales summary date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Location</span><select class="s2-prop-select" aria-label="Sales summary location"><option>All locations</option><option>Danforth</option><option>Market stall</option></select></label><label class="s2-prop"><span>Compare</span><select class="s2-prop-select" aria-label="Sales summary compare"><option>Vs last Thursday</option><option>Vs previous period</option><option>No comparison</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="summary">
         <div class="s2-stat-grid">
           <div><strong>$3,842.16</strong><small>Gross sales · Up 18%</small></div>
           <div><strong>96</strong><small>Payments · $40.02 average</small></div>
@@ -452,10 +470,17 @@
           <tr><td><strong>Net payout</strong></td><td>Tomorrow</td><td class="r"><strong>$3,611.58</strong></td></tr>
         </tbody></table>
         <p class="panel-note">Week to date $16,240 of the $20,000 goal, Dec 14 to 20. HST of $412.66 is reserved separately and is not deducted above.</p>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="methods" hidden>
-        <div class="panel-head"><div><h3>Payment methods</h3><small>Today · Fees shown per method</small></div><button class="chip-btn" data-s2-export="omni-payment-methods.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-methods" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Payment methods</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Payment methods</h3><p>Sales and fees by method, including what RenPay saved you.</p></div>
+    <button class="chip-btn" data-s2-export="omni-payment-methods.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Payment methods date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Method</span><select class="s2-prop-select" aria-label="Payment methods method"><option>All methods</option><option>Card</option><option>RenPay QR</option><option>Interac</option><option>Cash</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="methods">
         <table class="tx-table"><thead><tr><th>Method</th><th>Payments</th><th>Share</th><th>Fees</th><th class="r">Sales</th></tr></thead><tbody>
           <tr><td>Card</td><td>48</td><td>50%</td><td>$58.44</td><td class="r">$1,903.76</td></tr>
           <tr><td><span class="pay-tag renpay">RenPay QR</span></td><td>30</td><td>31%</td><td>$0.00</td><td class="r">$1,191.07</td></tr>
@@ -464,10 +489,17 @@
           <tr><td><strong>Total</strong></td><td><strong>96</strong></td><td><strong>100%</strong></td><td><strong>$65.68</strong></td><td class="r"><strong>$3,842.16</strong></td></tr>
         </tbody></table>
         <div class="s2-renpay-note"><strong>$33.09 in card fees avoided on RenPay</strong><p>RenPay sales of $1,191.07 across 30 sales would have cost $33.09 at the in-person card rate of 2.4% + 15¢. On RenPay they cost none. Alfie tracks this line every day, because it is money Square and Stripe cannot save you.</p></div>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="items" hidden>
-        <div class="panel-head"><div><h3>Item sales</h3><small>Today · Ranked by revenue</small></div><button class="chip-btn" data-s2-export="omni-item-sales.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-items" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Items</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Item sales</h3><p>What sold, ranked by revenue.</p></div>
+    <button class="chip-btn" data-s2-export="omni-item-sales.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Item sales date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Category</span><select class="s2-prop-select" aria-label="Item sales category"><option>All categories</option><option>Retail</option><option>Food</option><option>Drinks</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="items">
         <table class="tx-table"><thead><tr><th>Item</th><th>Category</th><th>Units</th><th class="r">Revenue</th></tr></thead><tbody>
           <tr><td>House beans 1 kg</td><td>Retail</td><td>14</td><td class="r">$448.00</td></tr>
           <tr><td>Turkey sandwich</td><td>Food</td><td>21</td><td class="r">$267.75</td></tr>
@@ -477,10 +509,17 @@
           <tr><td>Cold brew bottle</td><td>Drinks</td><td>0</td><td class="r">$0.00</td></tr>
         </tbody></table>
         <p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: retail beans are 12% of revenue from 14 units. Cold brew sold out before noon, worth a bigger batch tomorrow.</p>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="team" hidden>
-        <div class="panel-head"><div><h3>Team sales</h3><small>Today · 31 hours on shift</small></div><button class="chip-btn" data-s2-export="omni-team-sales.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-team" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Team</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Team sales</h3><p>Sales and hours by team member and station.</p></div>
+    <button class="chip-btn" data-s2-export="omni-team-sales.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Team sales date range"><option>Today, Dec 17</option><option>This week</option><option>Last week</option></select></label><label class="s2-prop"><span>Station</span><select class="s2-prop-select" aria-label="Team sales station"><option>All stations</option><option>Register 1</option><option>Counter</option><option>Terminal</option><option>Orders</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="team">
         <table class="tx-table"><thead><tr><th>Team member</th><th>Station</th><th>Hours</th><th class="r">Sales</th></tr></thead><tbody>
           <tr><td>Jordan Kim</td><td>Register 1</td><td>8</td><td class="r">$1,284.40</td></tr>
           <tr><td>Amara S.</td><td>Counter</td><td>8</td><td class="r">$1,106.25</td></tr>
@@ -489,10 +528,17 @@
           <tr><td><strong>Total</strong></td><td></td><td><strong>31</strong></td><td class="r"><strong>$3,842.16</strong></td></tr>
         </tbody></table>
         <p class="panel-note">Labour is about $647 today, 17.6% of net sales, $118.62 of net sales per labour hour.</p>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="taxes" hidden>
-        <div class="panel-head"><div><h3>Taxes</h3><small>HST 13% · December period</small></div><button class="chip-btn" data-s2-export="omni-hst-report.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-taxes" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Taxes</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Taxes</h3><p>HST collected, credits tracked and the reserve that covers it.</p></div>
+    <button class="chip-btn" data-s2-export="omni-hst-report.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Period</span><select class="s2-prop-select" aria-label="Taxes period"><option>December 2026</option><option>November 2026</option><option>Q4 2026</option></select></label><label class="s2-prop"><span>Tax</span><select class="s2-prop-select" aria-label="Taxes tax"><option>HST 13%</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="taxes">
         <table class="tx-table"><thead><tr><th>Line</th><th>Period</th><th class="r">Amount</th></tr></thead><tbody>
           <tr><td>HST collected</td><td>Today, Dec 17</td><td class="r">$412.66</td></tr>
           <tr><td>HST collected</td><td>December to date</td><td class="r">$3,904.18</td></tr>
@@ -501,10 +547,17 @@
           <tr><td>In your Omni tax reserve</td><td>Reserved sale by sale</td><td class="r">$3,904.18</td></tr>
         </tbody></table>
         <p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: the reserve covers the estimated bill in full, with the input credits as headroom. Nothing to set aside manually.</p>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="transactions" hidden>
-        <div class="panel-head"><div><h3>Transaction status</h3><small>Today · Every attempt accounted for</small></div><button class="chip-btn" data-s2-export="omni-transactions.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-transactions" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Transactions</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Transaction status</h3><p>Every payment attempt accounted for, paid, refunded, declined or disputed.</p></div>
+    <button class="chip-btn" data-s2-export="omni-transactions.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Transaction status date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Status</span><select class="s2-prop-select" aria-label="Transaction status status"><option>All statuses</option><option>Paid</option><option>Refunded</option><option>Declined</option><option>Disputed</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="transactions">
         <table class="tx-table"><thead><tr><th>Status</th><th>Count</th><th class="r">Amount</th></tr></thead><tbody>
           <tr><td><span class="status ok">Paid</span></td><td>93</td><td class="r">$3,745.66</td></tr>
           <tr><td><span class="status warn">Refund review</span></td><td>1</td><td class="r">$18.50</td></tr>
@@ -513,10 +566,17 @@
           <tr><td><span class="status warn">Disputed</span></td><td>1</td><td class="r">$86.20</td></tr>
         </tbody></table>
         <p class="panel-note">96 payments made up the $3,842.16 gross. Declined attempts never entered sales, and Alfie already sent payment links for both.</p>
-      </article>
+            </article>
+</section>
 
-      <article class="panel s2-report-panel" data-s2-panel="loss" hidden>
-        <div class="panel-head"><div><h3>Loss</h3><small>Discounts, comps and voids in one view</small></div><button class="chip-btn" data-s2-export="omni-loss.csv">Export CSV</button></div>
+<section class="dash-screen s2-report-page" data-screen="report-loss" hidden>
+  <nav class="s2-breadcrumb" aria-label="Breadcrumb"><span>Reports</span><span aria-hidden="true">/</span><strong aria-current="page">Loss</strong></nav>
+  <div class="s2-report-head">
+    <div><h3>Loss</h3><p>Discounts, comps and voids in one view, with Alfie watching for patterns.</p></div>
+    <button class="chip-btn" data-s2-export="omni-loss.csv">Export CSV</button>
+  </div>
+  <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Loss date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Type</span><select class="s2-prop-select" aria-label="Loss type"><option>All types</option><option>Discounts</option><option>Comps</option><option>Voids</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
+  <article class="panel s2-report-panel" data-s2-panel="loss">
         <div class="s2-stat-grid">
           <div><strong>$167.40</strong><small>Total loss today</small></div>
           <div><strong>Up 26%</strong><small>Vs $132.90 last Thursday</small></div>
@@ -533,27 +593,7 @@
           <p><strong>Alfie flagged a pattern.</strong> Four of today's five voids were on Register 1 between 5 and 7 pm, all under one sign-in, $48.75 of the $56.25. That can be honest corrections in the rush, or it can be leakage. Alfie prepared a fix: voids over $10 now need a shift-lead approval tap.</p>
           <div class="fc-actions"><button class="chip-btn grad" id="s2-loss-approve">Turn on void approval</button><span class="fc-done" id="s2-loss-done" hidden>Void approval on ✓ Alfie will log every approval.</span></div>
         </div>
-      </article>
-
-      <article class="panel s2-report-panel" data-s2-panel="drawer" hidden>
-        <div class="panel-head"><div><h3>Cash drawer</h3><small>Register 1 · Opened by Jordan at 7:02 am</small></div><button class="chip-btn" data-s2-export="omni-cash-drawer.csv">Export CSV</button></div>
-        <table class="tx-table"><thead><tr><th>Line</th><th>Detail</th><th class="r">Amount</th></tr></thead><tbody>
-          <tr><td>Opening float</td><td>Counted at open</td><td class="r">$150.00</td></tr>
-          <tr><td>Cash sales</td><td>6 payments</td><td class="r">$286.40</td></tr>
-          <tr><td>Cash refund</td><td>Order #1036</td><td class="r">−$18.50</td></tr>
-          <tr><td>Supplier payout from drawer</td><td>Produce delivery</td><td class="r">−$60.00</td></tr>
-          <tr><td><strong>Expected in drawer</strong></td><td></td><td class="r"><strong id="s2-drawer-expected">$357.90</strong></td></tr>
-        </tbody></table>
-        <div class="s2-drawer-count">
-          <label for="s2-drawer-input">Counted in drawer ($)</label>
-          <input id="s2-drawer-input" type="number" min="0" step="0.01" placeholder="357.90" inputmode="decimal">
-          <div class="s2-drawer-diff"><span>Difference</span><strong id="s2-drawer-diff">Enter a count</strong></div>
-        </div>
-        <p class="s2-alfie-line" id="s2-drawer-flag"><span class="s2-alfie-dot"></span>Alfie: count the drawer at close and enter it here. I flag any shortage over $5 and keep the record with who opened and closed.</p>
-        <div class="fc-actions"><button class="chip-btn grad" id="s2-drawer-close">Close drawer</button><span class="fc-done" id="s2-drawer-done" hidden>Drawer closed ✓ Record saved for Register 1.</span></div>
-      </article>
-    </div>
-  </div>
+            </article>
 </section>
 
 <section class="dash-screen" data-screen="disputes" hidden>
@@ -671,6 +711,6 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=55"></script>
+<script src="assets/app.js?v=56"></script>
 </body>
 </html>
