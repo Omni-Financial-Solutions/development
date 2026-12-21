@@ -134,3 +134,18 @@ breadcrumb (Reports / X), own header, and own properties bar
 (date range + relevant filter + Export CSV). In-page selector rail
 removed. Cash drawer moved out of Reports to the Devices screen as
 an operations panel, interactions preserved. Assets ?v=56.
+
+PENDING 2026-12-21, scroll fix + location dropdown, user direction:
+Scroll bug root cause: sticky sidebar fixed at calc(100vh - 61px)
+with top:61px while the Sample 2 topbar is taller, sidebar content
+taller than shorter viewports, flex children able to shrink, and no
+internal sidebar scroll, trapping Settings/Alfie/user below the fold.
+Fix: topbar pinned to 64px, sidebar top/height matched in dvh,
+flex:none children, sidebar overflow-y auto with overscroll contain,
+dash-main bottom padding 88px, Alfie rail offset matched. Location
+selector: "Payout account linked" removed, location line is one
+specific name (Danforth), proper SVG chevron rotating open, working
+menu (Danforth / Scarborough / King Street / All locations) updating
+the label and "Showing X" context, checkmark, outside/Escape close,
+aria-haspopup/expanded/checked. Demo numbers unchanged per location.
+Assets ?v=57.

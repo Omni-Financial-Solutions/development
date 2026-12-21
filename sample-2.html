@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=56">
+<link rel="stylesheet" href="assets/style.css?v=57">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -34,7 +34,20 @@
 <section class="view active" id="view-dashboard">
   <div class="dash-shell">
     <aside class="dash-side">
-      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Maple &amp; Main Café</strong><small>Toronto · Danforth</small><small class="s2-linked">Payout account linked</small></div><span>⌄</span></div>
+      <div class="s2-loc">
+        <button class="biz-switch s2-loc-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="s2-loc-menu" aria-label="Switch location, currently Danforth">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&q=70&auto=format&fit=crop" alt="">
+          <span class="s2-loc-text"><strong>Maple &amp; Main Café</strong><small id="s2-loc-label">Danforth</small></span>
+          <svg class="s2-loc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="s2-loc-menu" id="s2-loc-menu" role="menu" aria-label="Locations" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" class="s2-loc-item active" data-s2-location="Danforth"><span>Danforth</span><span class="s2-loc-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s2-loc-item" data-s2-location="Scarborough"><span>Scarborough</span><span class="s2-loc-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s2-loc-item" data-s2-location="King Street"><span>King Street</span><span class="s2-loc-check" aria-hidden="true">✓</span></button>
+          <div class="s2-loc-sep" aria-hidden="true"></div>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s2-loc-item" data-s2-location="All locations"><span>All locations</span><span class="s2-loc-check" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
       <nav class="dash-nav">
         <span class="nav-group">Sell</span>
         <a class="active" href="#" data-dash-link="overview">Overview</a><a href="#" data-dash-link="payments">Payments</a><a href="#" data-dash-link="orders">Orders <span class="nav-badge">4</span></a><a href="#" data-dash-link="invoices">Invoices</a>
@@ -60,7 +73,7 @@
 
     <div class="dash-main">
       <div class="dash-head">
-        <div><span class="eyebrow dark">Thursday, Dec 17</span><h2>Good evening, Jordan</h2></div>
+        <div><span class="eyebrow dark">Thursday, Dec 17</span><h2>Good evening, Jordan</h2><p class="s2-loc-context" id="s2-loc-context">Showing Danforth</p></div>
         <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button></div>
       </div>
 
@@ -711,6 +724,6 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=56"></script>
+<script src="assets/app.js?v=57"></script>
 </body>
 </html>

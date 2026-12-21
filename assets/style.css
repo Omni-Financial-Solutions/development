@@ -1337,7 +1337,6 @@ body.sample-2 .dash-grid{gap:clamp(16px,1.4vw,26px)}
 body.sample-2 .dash-side{padding-top:20px;gap:16px}
 body.sample-2 .biz-switch{align-items:center}
 body.sample-2 .biz-switch small{display:block;line-height:1.35}
-body.sample-2 .s2-linked{font-weight:600;color:var(--accent-dark)}
 /* Alfie chat: opens on the right and pushes/minimises the dashboard (desktop).
    The rail hides while the chat is open; the chat is the Alfie surface then. */
 body.sample-2 .s2-topbar,body.sample-2 main{transition:margin-right .35s cubic-bezier(.3,.7,.3,1)}
@@ -1474,4 +1473,51 @@ body.sample-2 .s2-tl small{font-size:13px;color:var(--muted);line-height:1.5;dis
   body.sample-2 .s2-exc-grid{grid-template-columns:1fr}
   body.sample-2 .s2-stat-grid{grid-template-columns:1fr}
   body.sample-2 .s2-drawer-count input{width:100%}
+}
+
+/* Sample 2 scroll fix + location dropdown (2026-12-21, PENDING verdict).
+   Scoped body.sample-2 only.
+   Scroll root cause: the sticky sidebar had a fixed viewport height
+   (calc(100vh - 61px), top:61px) but the Sample 2 topbar is taller,
+   the sidebar content is taller than shorter viewports, flex children
+   could shrink, and the sidebar had no internal scroll, so its bottom
+   (Settings, Alfie card, user) was trapped below the fold. Fix: pin
+   the topbar height, match sidebar offset/height to it, stop flex
+   shrink, let the sidebar scroll internally, add bottom padding. */
+body.sample-2 .s2-topbar{height:64px;padding-top:8px;padding-bottom:8px}
+body.sample-2 .dash-shell{min-height:calc(100dvh - 64px)}
+body.sample-2 .dash-side{top:64px;height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-bottom:28px}
+body.sample-2 .dash-side>*{flex:none}
+body.sample-2 .dash-main{padding-bottom:88px}
+body.sample-2 .alfie-rail{top:84px;max-height:calc(100dvh - 104px)}
+/* Location selector */
+body.sample-2 .s2-loc{position:relative}
+body.sample-2 .s2-loc-btn{width:100%;text-align:left;border:1px solid transparent;transition:border-color .15s,background .15s}
+body.sample-2 .s2-loc-btn:hover{border-color:var(--line)}
+body.sample-2 .s2-loc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.sample-2 .s2-loc-text{flex:1;min-width:0}
+body.sample-2 .s2-loc-btn img{width:40px;height:40px;flex:none}
+body.sample-2 .s2-loc-text strong{font-family:var(--font-d);font-size:13.5px;display:block;line-height:1.25}
+body.sample-2 .s2-loc-text small{font-size:12.5px;font-weight:600;color:var(--accent-dark);display:block;line-height:1.35}
+body.sample-2 .s2-loc-chev{flex:none;color:var(--muted);transition:transform .25s ease}
+body.sample-2 .s2-loc-btn[aria-expanded="true"] .s2-loc-chev{transform:rotate(180deg)}
+body.sample-2 .s2-loc-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:80;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+body.sample-2 .s2-loc-menu[hidden]{display:none}
+body.sample-2 .s2-loc-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font-family:var(--font-d);font-weight:600;font-size:14px;color:var(--ink-soft);padding:10px 12px;border-radius:11px}
+body.sample-2 .s2-loc-item:hover,body.sample-2 .s2-loc-item:focus-visible{background:var(--paper);outline:none}
+body.sample-2 .s2-loc-item.active{color:var(--ink);background:var(--accent-tint)}
+body.sample-2 .s2-loc-check{visibility:hidden;font-weight:800;color:var(--accent-dark)}
+body.sample-2 .s2-loc-item.active .s2-loc-check{visibility:visible}
+body.sample-2 .s2-loc-sep{height:1px;background:var(--line);margin:5px 8px}
+body.sample-2 .s2-loc-context{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:7px}
+@media(min-width:1600px){
+  body.sample-2 .s2-loc-text strong{font-size:15px}
+  body.sample-2 .s2-loc-text small{font-size:13px}
+}
+@media(max-width:860px){
+  body.sample-2 .s2-topbar{height:auto;min-height:64px}
+  body.sample-2 .dash-shell{min-height:0}
+  body.sample-2 .dash-side{position:static;height:auto;overflow:visible}
+  body.sample-2 .dash-main{padding-bottom:72px}
+  body.sample-2 .alfie-rail{max-height:none}
 }

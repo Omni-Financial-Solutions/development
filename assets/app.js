@@ -1109,3 +1109,45 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     }
   });
 })();
+
+/* ---------- Sample 2 round 5: location selector (guarded) ---------- */
+(function(){
+  const btn = $(".s2-loc-btn");
+  const menu = $("#s2-loc-menu");
+  if(!btn || !menu) return;
+  const items = $$("[data-s2-location]", menu);
+  const label = $("#s2-loc-label");
+  const context = $("#s2-loc-context");
+  function setOpen(open){
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", () => setOpen(menu.hidden));
+  btn.addEventListener("keydown", e => {
+    if(e.key === "ArrowDown"){ e.preventDefault(); setOpen(true); const cur = items.find(i => i.classList.contains("active")) || items[0]; if(cur) cur.focus(); }
+    if(e.key === "Escape" && !menu.hidden){ setOpen(false); }
+  });
+  items.forEach((item, i) => {
+    item.addEventListener("click", () => {
+      const name = item.dataset.s2Location;
+      items.forEach(x => {
+        const on = x === item;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      if(label) label.textContent = name;
+      if(context) context.textContent = name === "All locations" ? "Showing all locations" : "Showing " + name;
+      btn.setAttribute("aria-label", "Switch location, currently " + name);
+      setOpen(false);
+      btn.focus();
+    });
+    item.addEventListener("keydown", e => {
+      if(e.key === "ArrowDown"){ e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+      if(e.key === "ArrowUp"){ e.preventDefault(); (items[i - 1] || btn).focus(); }
+      if(e.key === "Escape"){ e.preventDefault(); setOpen(false); btn.focus(); }
+    });
+  });
+  document.addEventListener("click", e => {
+    if(!menu.hidden && !e.target.closest(".s2-loc")) setOpen(false);
+  });
+})();
