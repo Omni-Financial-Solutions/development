@@ -167,3 +167,23 @@ custom amount, pooling vs individual, recorded tips per team
 member (today/week/count/average, $214.60 today, $1,186.35 week),
 sharing label updates on save. Mobile table overflow contained.
 Assets ?v=58.
+
+PENDING 2026-12-21, Alfie payroll summary opt-in, user agreed:
+Omni has no payroll feature or product, so nothing implies Alfie
+runs or organises payroll and there is no owner-approves-payroll
+step. Settings gains a Payroll summary setup panel: toggle "Let
+Alfie prepare a payroll summary" default OFF, explanation that
+Alfie calculates hours and tips from Omni data into a summary for
+export to the owner's payroll provider or tool, and deductions,
+remittances and filing stay with the provider. Options when on:
+pay period weekly/biweekly, export format CSV, include recorded
+tips toggle. Off: Overview payroll card hidden, Team note neutral,
+Team Payroll summary panel shows setup prompt linking to Settings.
+On: Overview card "Payroll summary is ready" ($2,860 estimated
+gross, 4 staff, payout covers it) with Export summary (real CSV:
+staff, hours, tips, estimated gross, total) and Dismiss; Team
+panel shows the per-staff summary table plus Export. Wording swept:
+no "Approve payroll", no "Payroll is prepared"; tips note says
+sharing rule applies in recorded totals and, if opted in, the
+payroll summary. Toggle persists in localStorage (guarded).
+Assets ?v=59.

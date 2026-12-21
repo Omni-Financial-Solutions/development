@@ -1322,3 +1322,94 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     });
   }
 })();
+
+/* ---------- Sample 2: Alfie payroll summary opt-in (guarded) ----------
+   Opt-in only, export only. Omni does not run payroll; Alfie summarises
+   hours and tips from Omni data for the owner's payroll provider. */
+(function(){
+  const toggle = $("#s2-payroll-enabled");
+  if(!toggle) return;
+  const options = $("#s2-payroll-options");
+  const period = $("#s2-payroll-period");
+  const tipsToggle = $("#s2-payroll-tips");
+  const card = $("#s2-payroll-card");
+  const panelOff = $("#s2-payroll-off");
+  const panelOn = $("#s2-payroll-on");
+  const status = $("#s2-payroll-status");
+  const settingsStatus = $("#s2-payroll-settings-status");
+  const note = $("#s2-payroll-note");
+  const teamNote = $("#s2-team-note");
+  const KEY = "omni-s2-payroll-summary";
+  const STAFF = [
+    ["Amara S.", 34, 372.15, 720.00],
+    ["Mateo T.", 29, 301.80, 610.00],
+    ["Lena P.", 36, 284.60, 760.00],
+    ["Nadia R.", 32, 0.00, 770.00]
+  ];
+  let dismissed = false;
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({on: toggle.checked, period: period.value, tips: tipsToggle.checked})); }catch(e){}
+  }
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      const saved = JSON.parse(raw);
+      toggle.checked = !!saved.on;
+      if(saved.period) period.value = saved.period;
+      tipsToggle.checked = saved.tips !== false;
+    }catch(e){}
+  }
+  function apply(){
+    const on = toggle.checked;
+    toggle.setAttribute("aria-checked", on ? "true" : "false");
+    tipsToggle.setAttribute("aria-checked", tipsToggle.checked ? "true" : "false");
+    options.hidden = !on;
+    if(card) card.hidden = !on || dismissed;
+    if(panelOff) panelOff.hidden = on;
+    if(panelOn) panelOn.hidden = !on;
+    if(status){ status.textContent = on ? "On" : "Off"; status.className = "status " + (on ? "ok" : "warn"); }
+    const periodLabel = period.value === "biweekly" ? "Biweekly" : "Weekly";
+    if(note) note.textContent = periodLabel + " summary, tips " + (tipsToggle.checked ? "included" : "excluded") + ". Estimates from Omni hours and recorded tips, for your payroll provider to process.";
+    if(settingsStatus) settingsStatus.textContent = on
+      ? "On. Alfie prepares a " + periodLabel.toLowerCase() + " payroll summary" + (tipsToggle.checked ? " with recorded tips" : " without tips") + " for export. Omni does not run payroll."
+      : "Off. Alfie is not preparing a payroll summary.";
+    if(teamNote) teamNote.textContent = on
+      ? "Alfie prepares a " + periodLabel.toLowerCase() + " payroll summary of hours and tips below, ready to export to your payroll provider."
+      : "Hours and tips are recorded in Omni as your team works.";
+    save();
+  }
+  function exportCsv(btn){
+    const includeTips = tipsToggle.checked;
+    const rows = [["Team member","Hours","Tips this week","Estimated gross","Total"]];
+    let hours = 0, tips = 0, gross = 0;
+    STAFF.forEach(([name, h, t, g]) => {
+      hours += h; tips += includeTips ? t : 0; gross += g;
+      rows.push([name, h, (includeTips ? t : 0).toFixed(2), g.toFixed(2), (g + (includeTips ? t : 0)).toFixed(2)]);
+    });
+    rows.push(["Total, 4 staff", hours, tips.toFixed(2), gross.toFixed(2), (gross + tips).toFixed(2)]);
+    rows.push([]);
+    rows.push(["Pay period", period.value]);
+    rows.push(["Note", "Summary prepared by Alfie from Omni hours and recorded tips for export to your payroll provider. Omni does not run payroll."]);
+    const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], {type:"text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "omni-payroll-summary.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    if(btn){
+      const original = btn.textContent;
+      btn.textContent = "Exported ✓";
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    }
+  }
+  toggle.addEventListener("change", () => { dismissed = false; apply(); });
+  period.addEventListener("change", apply);
+  tipsToggle.addEventListener("change", apply);
+  $$("[data-s2-payroll-export]").forEach(btn => btn.addEventListener("click", () => exportCsv(btn)));
+  const dismiss = $("#s2-payroll-dismiss");
+  if(dismiss) dismiss.addEventListener("click", () => { dismissed = true; if(card) card.hidden = true; });
+  load();
+  apply();
+})();

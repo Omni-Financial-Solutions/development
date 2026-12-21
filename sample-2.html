@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=58">
+<link rel="stylesheet" href="assets/style.css?v=59">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -135,12 +135,12 @@
           <p class="insight-amt">$3,611.58</p>
           <p>Tomorrow’s payout to your linked bank account, updated after the evening rush.</p>
         </article>
-        <article class="insight-card">
-          <div class="insight-card-head"><span class="insight-state">Ready for you</span></div>
-          <strong>Payroll is prepared</strong>
+        <article class="insight-card" id="s2-payroll-card" hidden>
+          <div class="insight-card-head"><span class="insight-state">Ready to export</span></div>
+          <strong>Payroll summary is ready</strong>
           <p class="insight-amt">$2,860.00</p>
-          <p>Friday payroll for 4 staff is calculated and ready. Tomorrow’s payout covers it in full.</p>
-          <div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve payroll</button><button class="chip-btn insight-dismiss">Dismiss</button><span class="fc-done" hidden>Payroll approved ✓</span></div>
+          <p>Alfie calculated hours and tips for 4 staff this week. Tomorrow’s payout covers the estimated total. Export it to your payroll provider, Omni does not run payroll.</p>
+          <div class="fc-actions"><button class="chip-btn grad" data-s2-payroll-export>Export summary</button><button class="chip-btn" id="s2-payroll-dismiss">Dismiss</button></div>
         </article>
       </div>
 
@@ -371,7 +371,7 @@
       <div class="team-row"><span class="avatar f">MT</span><div><strong>Mateo T.</strong><small>Barista · Terminal</small></div><span class="team-hrs">12:00 to 7:00 · 29 hrs</span></div>
       <div class="team-row"><span class="avatar">LP</span><div><strong>Lena P.</strong><small>Shift lead · Orders</small></div><span class="team-hrs">10:00 to 6:00 · 36 hrs</span></div>
       <div class="team-row"><span class="avatar v">NR</span><div><strong>Nadia R.</strong><small>Baker · Prep</small></div><span class="team-hrs">6:00 to 2:00 · 32 hrs</span></div>
-      </div><p class="panel-note" id="s2-team-note">Friday payroll of $2,860 for 4 staff is prepared by Alfie and ready to approve on the Overview.</p>
+      </div><p class="panel-note" id="s2-team-note">Hours and tips are recorded in Omni as your team works.</p>
     </article>
     <article class="panel span2" id="s2-tipping">
       <div class="panel-head"><div><h3>Tipping</h3><small>Shown on terminal, checkout and RenPay QR</small></div><span class="status ok" id="s2-tip-status">On</span></div>
@@ -398,7 +398,26 @@
         <tr><td>Jordan Kim</td><td>$42.05</td><td>12</td><td>$3.50</td><td class="r">$227.80</td></tr>
         <tr><td><strong>Total recorded</strong></td><td><strong>$214.60</strong></td><td><strong>66</strong></td><td><strong>$3.25</strong></td><td class="r"><strong>$1,186.35</strong></td></tr>
       </tbody></table>
-      <p class="panel-note">Alfie records every tip to the team member on the register, then applies your sharing rule at payroll. Tips are never mixed into sales or HST.</p>
+      <p class="panel-note">Alfie records every tip to the team member on the register and applies your sharing rule in the recorded totals and, if you opt in, the payroll summary. Tips are never mixed into sales or HST.</p>
+    </article>
+    <article class="panel span2" id="s2-payroll-panel">
+      <div class="panel-head"><div><h3>Payroll summary</h3><small id="s2-payroll-panel-sub">Optional · Prepared by Alfie for export</small></div><span class="status warn" id="s2-payroll-status">Off</span></div>
+      <div id="s2-payroll-off">
+        <p class="panel-note">Omni does not run payroll. If you want, Alfie can calculate a summary of hours and tips from Omni data so you can export it to your payroll provider or tool. Deductions, remittances and filing stay with your provider.</p>
+        <div class="fc-actions"><button class="chip-btn grad" data-s2-goto="settings">Set up in Settings</button></div>
+      </div>
+      <div id="s2-payroll-on" hidden>
+        <table class="tx-table"><thead><tr><th>Team member</th><th>Hours</th><th>Tips this week</th><th>Estimated gross</th><th class="r">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Amara S.</td><td>34</td><td>$372.15</td><td>$720.00</td><td class="r">$1,092.15</td></tr>
+          <tr><td>Mateo T.</td><td>29</td><td>$301.80</td><td>$610.00</td><td class="r">$911.80</td></tr>
+          <tr><td>Lena P.</td><td>36</td><td>$284.60</td><td>$760.00</td><td class="r">$1,044.60</td></tr>
+          <tr><td>Nadia R.</td><td>32</td><td>$0.00</td><td>$770.00</td><td class="r">$770.00</td></tr>
+          <tr><td><strong>Total · 4 staff</strong></td><td><strong>131</strong></td><td><strong>$958.55</strong></td><td><strong>$2,860.00</strong></td><td class="r"><strong>$3,818.55</strong></td></tr>
+        </tbody></table>
+        <p class="panel-note" id="s2-payroll-note">Weekly summary, tips included. Estimates from Omni hours and recorded tips, for your payroll provider to process.</p>
+        <div class="fc-actions"><button class="chip-btn grad" data-s2-payroll-export>Export summary</button></div>
+      </div>
     </article>
   </div>
 </section>
@@ -686,6 +705,19 @@
       <div class="dev-row"><div><strong>Bank account</strong><small>Maple &amp; Main Café · Payouts, tax reserve and supplier reserve</small></div><span class="status ok">Linked</span></div>
       <p class="panel-note">Omni is for any business. Payouts land in your linked bank account, whichever bank you use, and Alfie keeps the tax reserve separate. If you also hold a Renda Business account you can link that instead, but no Renda account is required to use Omni.</p>
     </article>
+    <article class="panel span2" id="s2-payroll-settings">
+      <div class="panel-head"><h3>Payroll summary</h3><small>Optional setup · Export only</small></div>
+      <div class="switch-row"><span>Let Alfie prepare a payroll summary</span><span class="switch"><input type="checkbox" id="s2-payroll-enabled" role="switch" aria-checked="false" aria-label="Let Alfie prepare a payroll summary"><i></i></span></div>
+      <p class="panel-note">Alfie calculates hours and tips from Omni data into a summary you export to your payroll provider or tool. Omni does not run payroll: deductions, remittances and filing stay with your provider. Nothing is prepared unless you turn this on.</p>
+      <div id="s2-payroll-options" hidden>
+        <div class="s2-form-grid">
+          <div class="field"><label for="s2-payroll-period">Pay period</label><select id="s2-payroll-period"><option value="weekly" selected>Weekly</option><option value="biweekly">Biweekly</option></select></div>
+          <div class="field"><label for="s2-payroll-format">Export format</label><select id="s2-payroll-format"><option value="csv" selected>CSV</option></select></div>
+        </div>
+        <div class="switch-row"><span>Include recorded tips in the summary</span><span class="switch"><input type="checkbox" id="s2-payroll-tips" role="switch" aria-checked="true" aria-label="Include recorded tips in the summary" checked><i></i></span></div>
+      </div>
+      <p class="panel-note" id="s2-payroll-settings-status" role="status">Off. Alfie is not preparing a payroll summary.</p>
+    </article>
     <article class="panel span2">
       <div class="panel-head"><h3>Receipts &amp; notifications</h3><small>Applied instantly</small></div>
       <div class="switch-row"><span>Email receipts to customers</span><span class="switch"><input type="checkbox" id="set-tgl-email" checked><i></i></span></div>
@@ -842,6 +874,6 @@
 </div>
 <div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.js?v=58"></script>
+<script src="assets/app.js?v=59"></script>
 </body>
 </html>
