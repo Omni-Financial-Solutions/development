@@ -1593,3 +1593,6 @@ body.sample-2 .dash-grid>*{min-width:0}
   body.sample-2 .s2-drop-text{width:100%}
   body.sample-2 .s2-img-actions{flex-direction:row}
 }
+
+/* Omni Dashboard (business) footer strip (2026-12-21) */
+body.sample-2 .s2-dash-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}

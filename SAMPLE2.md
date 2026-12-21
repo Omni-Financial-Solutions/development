@@ -1,4 +1,4 @@
-# Sample 2: experiment copy of the Omni Dashboard
+# Omni Dashboard (business): experiment copy of the Omni Dashboard (file SAMPLE2.md, page sample-2.html)
 
 Created 2026-12-17 per user: duplicate the dashboard so it can be worked
 on and built separately. `sample-2.html` is a standalone dashboard-only
@@ -199,3 +199,5 @@ items included. Every product row (existing and newly added) has
 Edit (same modal prefilled incl. image replace/remove, Save
 changes updates the list) and Delete (confirm dialog, removes,
 toast with Undo restoring the row in place). Assets ?v=60.
+
+- 2026-12-21: renamed user-facing to "Omni Dashboard (business)" (title, topbar, footer links on main + Omni Marketing); file stays sample-2.html. Legal footer strip added at bottom of dashboard main content.
