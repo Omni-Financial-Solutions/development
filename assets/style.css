@@ -1415,3 +1415,49 @@ body.sample-2 .alfie-drawer{width:min(480px,34vw)}
   body.sample-2 .alfie-drawer{width:min(560px,94vw)}
   body.sample-2 .dash-body,body.sample-2 .dash-body.alfie-homeollapsed{grid-template-columns:1fr}
 }
+
+/* Sample 2 round 3 (2026-12-20, PENDING verdict): lean Reports, Loss,
+   cash drawer light, Alfie-prepared disputes. Scoped body.sample-2. */
+body.sample-2 .s2-exc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.sample-2 .s2-reports{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(16px,1.4vw,26px);align-items:start}
+body.sample-2 .s2-report-nav{display:grid;gap:6px;position:sticky;top:20px}
+body.sample-2 .s2-report-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-weight:600;font-size:14.5px;color:var(--ink-soft);background:transparent;border:1px solid transparent;border-radius:12px;padding:11px 14px;cursor:pointer}
+body.sample-2 .s2-report-btn:hover{background:#F0F1F2;color:var(--ink)}
+body.sample-2 .s2-report-btn.active{background:var(--ink);color:#fff}
+body.sample-2 .s2-report-body{min-width:0}
+body.sample-2 .s2-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+body.sample-2 .s2-stat-grid>div{background:#F6F6F5;border:1px solid var(--line);border-radius:16px;padding:16px}
+body.sample-2 .s2-stat-grid strong{font-family:var(--font-d);font-size:22px;letter-spacing:-.02em;display:block}
+body.sample-2 .s2-stat-grid small{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+body.sample-2 .s2-flag{background:#FBF6EC;border:1px solid #EADFC6;border-radius:16px;padding:18px;margin-top:18px}
+body.sample-2 .s2-flag p{font-size:14px;line-height:1.6;color:var(--ink-soft)}
+body.sample-2 .s2-flag .fc-actions{margin-top:12px}
+body.sample-2 .s2-drawer-count{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+body.sample-2 .s2-drawer-count label{font-size:13px;font-weight:600;color:var(--ink-soft);display:grid;gap:7px}
+body.sample-2 .s2-drawer-count input{font:inherit;font-family:var(--font-m);font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;width:190px;background:#fff;color:var(--ink)}
+body.sample-2 .s2-drawer-diff{display:grid;gap:3px}
+body.sample-2 .s2-drawer-diff span{font-size:12.5px;color:var(--muted);font-weight:600}
+body.sample-2 .s2-drawer-diff strong{font-family:var(--font-d);font-size:20px}
+body.sample-2 .s2-drawer-diff.short strong{color:#B3261E}
+body.sample-2 .s2-subhead{font-family:var(--font-d);font-size:15.5px;margin:20px 0 6px}
+body.sample-2 .s2-dispute-actions{margin-top:18px}
+body.sample-2 .s2-timeline{display:grid;gap:0}
+body.sample-2 .s2-tl{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+body.sample-2 .s2-tl:first-child{border-top:none}
+body.sample-2 .s2-tl i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px;background:#D9DDE1}
+body.sample-2 .s2-tl.done i{background:linear-gradient(120deg,#00F6FF,#03484B)}
+body.sample-2 .s2-tl strong{font-size:14.5px;display:block}
+body.sample-2 .s2-tl small{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+@media(max-width:1500px){body.sample-2 .s2-exc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){
+  body.sample-2 .s2-reports{grid-template-columns:1fr}
+  body.sample-2 .s2-report-nav{position:static;grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.sample-2 .s2-report-nav .panel-head,body.sample-2 .s2-report-nav .panel-note{grid-column:1/-1}
+  body.sample-2 .s2-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  body.sample-2 .s2-exc-grid{grid-template-columns:1fr}
+  body.sample-2 .s2-report-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.sample-2 .s2-stat-grid{grid-template-columns:1fr}
+  body.sample-2 .s2-drawer-count input{width:100%}
+}

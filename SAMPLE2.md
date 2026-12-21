@@ -103,3 +103,25 @@ PENDING 2026-12-20, user direction, Sample 2 only:
    "Payout account linked" line.
 Assets bumped to ?v=54 on all pages; index/sample-1 diffs are the
 version bump only.
+
+PENDING 2026-12-20, Square Reports analysis, user approved build:
+1. Lean Reports sub-screen with selector: Summary, Payment methods
+   (card/Interac/RenPay/cash + fees, $33.09 RenPay fees avoided),
+   Items, Team, Taxes, Transactions. Each exports a real CSV
+   generated client-side from its table. Payment mix now includes
+   cash 7% / $286.40 (card 50% / $1,903.76) so the drawer reconciles;
+   totals still $3,842.16 / 96 payments / $65.68 fees.
+2. Loss view: discounts $68.40 + comps $42.75 + voids $56.25 =
+   $167.40, up 26% vs last Thursday, Alfie anomaly flag (4 of 5
+   voids on Register 1, 5 to 7 pm) with one-tap void approval.
+3. Cash drawer light: float $150 + cash sales $286.40, less refund
+   $18.50 and supplier payout $60 = $357.90 expected. Counted input
+   updates difference live, Alfie flags shortages over $5, close
+   drawer saves the record.
+4. Disputes full: sidebar item with badge, exception strip card,
+   $86.20 chargeback on order #1043 (not received, evidence due
+   Dec 24), five Alfie-gathered evidence items, one-tap Submit
+   evidence to submitted state, timeline to bank decision.
+Payment link / Take a payment buttons left as-is (user deferred).
+Assets bumped to ?v=55 on all pages; index/sample-1 diffs are the
+version bump only.

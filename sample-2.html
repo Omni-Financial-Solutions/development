@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=54">
+<link rel="stylesheet" href="assets/style.css?v=55">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -41,7 +41,7 @@
         <span class="nav-group">Manage</span>
         <a href="#" data-dash-link="items">Items &amp; inventory</a><a href="#" data-dash-link="customers">Customers</a><a href="#" data-dash-link="team">Team</a><a href="#" data-dash-link="devices">Devices</a><a href="#" data-dash-link="payouts">Payouts <span class="nav-badge">1</span></a>
         <span class="nav-group">Grow</span>
-        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><a href="#" data-dash-link="reports">Reports</a><a href="#" data-dash-link="settings">Settings</a>
+        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><a href="#" data-dash-link="reports">Reports</a><a href="#" data-dash-link="disputes">Disputes <span class="nav-badge">1</span></a><a href="#" data-dash-link="settings">Settings</a>
       </nav>
       <div class="side-alfie"><div><strong>Alfie is on</strong><small>Reconciling, reserving tax and preparing payouts as you sell.</small></div></div>
       <div class="side-user"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner</small></div></div>
@@ -82,6 +82,12 @@
             <strong>Omni Reader · 24%</strong>
             <p>Market stall reader battery is low. Alfie can remind Mateo to charge it tonight.</p>
             <button class="chip-btn grad s2-exc-btn" data-s2-done="Reminder sent ✓">Remind Mateo</button>
+          </article>
+          <article class="s2-exc-card s2-exc-dispute">
+            <span class="status warn">Dispute · Due Dec 24</span>
+            <strong>$86.20 chargeback</strong>
+            <p>Online order #1043, customer says not received. Alfie gathered the pickup evidence.</p>
+            <button class="chip-btn grad" data-s2-goto="disputes">Review dispute</button>
           </article>
         </div>
       </section>
@@ -252,9 +258,10 @@
     </article>
     <article class="panel span2">
       <div class="panel-head"><h3>Payment mix</h3><small>Share of today's $3,842.16</small></div>
-      <div class="mix-row"><span>Card</span><div class="prog"><i style="width:57%"></i></div><strong>57% · $2,190.16</strong></div>
+      <div class="mix-row"><span>Card</span><div class="prog"><i style="width:50%"></i></div><strong>50% · $1,903.76</strong></div>
       <div class="mix-row"><span>RenPay QR</span><div class="prog"><i style="width:31%"></i></div><strong>31% · $1,191.07</strong></div>
       <div class="mix-row"><span>Interac</span><div class="prog"><i style="width:12%"></i></div><strong>12% · $460.93</strong></div>
+      <div class="mix-row"><span>Cash</span><div class="prog"><i style="width:7%"></i></div><strong>7% · $286.40</strong></div>
       <p class="panel-note">RenPay sales carry no card fees. Alfie reconciles every payment to its order before tonight's payout is calculated.</p>
     </article>
   </div>
@@ -414,18 +421,170 @@
 </section>
 
 <section class="dash-screen" data-screen="reports" hidden>
+  <div class="s2-reports">
+    <aside class="panel s2-report-nav" aria-label="Reports">
+      <div class="panel-head"><h3>Reports</h3><small>Reconciled by Alfie</small></div>
+      <button class="s2-report-btn active" data-s2-report="summary">Summary</button>
+      <button class="s2-report-btn" data-s2-report="methods">Payment methods</button>
+      <button class="s2-report-btn" data-s2-report="items">Items</button>
+      <button class="s2-report-btn" data-s2-report="team">Team</button>
+      <button class="s2-report-btn" data-s2-report="taxes">Taxes</button>
+      <button class="s2-report-btn" data-s2-report="transactions">Transactions</button>
+      <button class="s2-report-btn" data-s2-report="loss">Loss <span class="nav-badge">!</span></button>
+      <button class="s2-report-btn" data-s2-report="drawer">Cash drawer</button>
+      <p class="panel-note">Lean by design. Alfie reconciles every payment to its order, so these reports are ready to export, not drafts to clean up.</p>
+    </aside>
+
+    <div class="s2-report-body">
+      <article class="panel s2-report-panel" data-s2-panel="summary">
+        <div class="panel-head"><div><h3>Sales summary</h3><small>Thursday, Dec 17 · vs last Thursday</small></div><button class="chip-btn" data-s2-export="omni-sales-summary.csv">Export CSV</button></div>
+        <div class="s2-stat-grid">
+          <div><strong>$3,842.16</strong><small>Gross sales · Up 18%</small></div>
+          <div><strong>96</strong><small>Payments · $40.02 average</small></div>
+          <div><strong>$3,611.58</strong><small>Net payout tomorrow</small></div>
+          <div><strong>17.6%</strong><small>Labour share of net sales</small></div>
+        </div>
+        <table class="tx-table"><thead><tr><th>Line</th><th>Count</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td>Gross sales</td><td>96 payments</td><td class="r">$3,842.16</td></tr>
+          <tr><td>Refunds issued</td><td>3</td><td class="r">−$96.50</td></tr>
+          <tr><td>Discounts</td><td>11</td><td class="r">−$68.40</td></tr>
+          <tr><td>Card and Interac fees</td><td>60 payments</td><td class="r">−$65.68</td></tr>
+          <tr><td><strong>Net payout</strong></td><td>Tomorrow</td><td class="r"><strong>$3,611.58</strong></td></tr>
+        </tbody></table>
+        <p class="panel-note">Week to date $16,240 of the $20,000 goal, Dec 14 to 20. HST of $412.66 is reserved separately and is not deducted above.</p>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="methods" hidden>
+        <div class="panel-head"><div><h3>Payment methods</h3><small>Today · Fees shown per method</small></div><button class="chip-btn" data-s2-export="omni-payment-methods.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Method</th><th>Payments</th><th>Share</th><th>Fees</th><th class="r">Sales</th></tr></thead><tbody>
+          <tr><td>Card</td><td>48</td><td>50%</td><td>$58.44</td><td class="r">$1,903.76</td></tr>
+          <tr><td><span class="pay-tag renpay">RenPay QR</span></td><td>30</td><td>31%</td><td>$0.00</td><td class="r">$1,191.07</td></tr>
+          <tr><td>Interac</td><td>12</td><td>12%</td><td>$7.24</td><td class="r">$460.93</td></tr>
+          <tr><td>Cash</td><td>6</td><td>7%</td><td>$0.00</td><td class="r">$286.40</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>96</strong></td><td><strong>100%</strong></td><td><strong>$65.68</strong></td><td class="r"><strong>$3,842.16</strong></td></tr>
+        </tbody></table>
+        <div class="s2-renpay-note"><strong>$33.09 in card fees avoided on RenPay</strong><p>RenPay sales of $1,191.07 across 30 sales would have cost $33.09 at the in-person card rate of 2.4% + 15¢. On RenPay they cost none. Alfie tracks this line every day, because it is money Square and Stripe cannot save you.</p></div>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="items" hidden>
+        <div class="panel-head"><div><h3>Item sales</h3><small>Today · Ranked by revenue</small></div><button class="chip-btn" data-s2-export="omni-item-sales.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Item</th><th>Category</th><th>Units</th><th class="r">Revenue</th></tr></thead><tbody>
+          <tr><td>House beans 1 kg</td><td>Retail</td><td>14</td><td class="r">$448.00</td></tr>
+          <tr><td>Turkey sandwich</td><td>Food</td><td>21</td><td class="r">$267.75</td></tr>
+          <tr><td>Café latte</td><td>Drinks</td><td>48</td><td class="r">$264.00</td></tr>
+          <tr><td>Croissant</td><td>Food</td><td>36</td><td class="r">$153.00</td></tr>
+          <tr><td>Blueberry muffin</td><td>Food</td><td>19</td><td class="r">$85.50</td></tr>
+          <tr><td>Cold brew bottle</td><td>Drinks</td><td>0</td><td class="r">$0.00</td></tr>
+        </tbody></table>
+        <p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: retail beans are 12% of revenue from 14 units. Cold brew sold out before noon, worth a bigger batch tomorrow.</p>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="team" hidden>
+        <div class="panel-head"><div><h3>Team sales</h3><small>Today · 31 hours on shift</small></div><button class="chip-btn" data-s2-export="omni-team-sales.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Team member</th><th>Station</th><th>Hours</th><th class="r">Sales</th></tr></thead><tbody>
+          <tr><td>Jordan Kim</td><td>Register 1</td><td>8</td><td class="r">$1,284.40</td></tr>
+          <tr><td>Amara S.</td><td>Counter</td><td>8</td><td class="r">$1,106.25</td></tr>
+          <tr><td>Mateo T.</td><td>Terminal</td><td>7</td><td class="r">$842.31</td></tr>
+          <tr><td>Lena P.</td><td>Orders</td><td>8</td><td class="r">$609.20</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td><strong>31</strong></td><td class="r"><strong>$3,842.16</strong></td></tr>
+        </tbody></table>
+        <p class="panel-note">Labour is about $647 today, 17.6% of net sales, $118.62 of net sales per labour hour.</p>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="taxes" hidden>
+        <div class="panel-head"><div><h3>Taxes</h3><small>HST 13% · December period</small></div><button class="chip-btn" data-s2-export="omni-hst-report.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Line</th><th>Period</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td>HST collected</td><td>Today, Dec 17</td><td class="r">$412.66</td></tr>
+          <tr><td>HST collected</td><td>December to date</td><td class="r">$3,904.18</td></tr>
+          <tr><td>Input tax credits tracked</td><td>December to date</td><td class="r">−$612.40</td></tr>
+          <tr><td><strong>Net HST owing, estimated</strong></td><td>Due Jan 31</td><td class="r"><strong>$3,291.78</strong></td></tr>
+          <tr><td>In your Omni tax reserve</td><td>Reserved sale by sale</td><td class="r">$3,904.18</td></tr>
+        </tbody></table>
+        <p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: the reserve covers the estimated bill in full, with the input credits as headroom. Nothing to set aside manually.</p>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="transactions" hidden>
+        <div class="panel-head"><div><h3>Transaction status</h3><small>Today · Every attempt accounted for</small></div><button class="chip-btn" data-s2-export="omni-transactions.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Status</th><th>Count</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td><span class="status ok">Paid</span></td><td>93</td><td class="r">$3,745.66</td></tr>
+          <tr><td><span class="status warn">Refund review</span></td><td>1</td><td class="r">$18.50</td></tr>
+          <tr><td>Refunded</td><td>3</td><td class="r">−$96.50</td></tr>
+          <tr><td>Declined, payment links sent</td><td>2</td><td class="r">$64.20</td></tr>
+          <tr><td><span class="status warn">Disputed</span></td><td>1</td><td class="r">$86.20</td></tr>
+        </tbody></table>
+        <p class="panel-note">96 payments made up the $3,842.16 gross. Declined attempts never entered sales, and Alfie already sent payment links for both.</p>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="loss" hidden>
+        <div class="panel-head"><div><h3>Loss</h3><small>Discounts, comps and voids in one view</small></div><button class="chip-btn" data-s2-export="omni-loss.csv">Export CSV</button></div>
+        <div class="s2-stat-grid">
+          <div><strong>$167.40</strong><small>Total loss today</small></div>
+          <div><strong>Up 26%</strong><small>Vs $132.90 last Thursday</small></div>
+          <div><strong>4.4%</strong><small>Of gross sales</small></div>
+          <div><strong>5 voids</strong><small>4 on Register 1</small></div>
+        </div>
+        <table class="tx-table"><thead><tr><th>Type</th><th>Count</th><th>Last Thursday</th><th class="r">Today</th></tr></thead><tbody>
+          <tr><td>Discounts</td><td>11</td><td>$54.10</td><td class="r">$68.40</td></tr>
+          <tr><td>Comps, free items</td><td>6</td><td>$38.50</td><td class="r">$42.75</td></tr>
+          <tr><td>Voids, cancelled after entry</td><td>5</td><td>$40.30</td><td class="r">$56.25</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>22</strong></td><td><strong>$132.90</strong></td><td class="r"><strong>$167.40</strong></td></tr>
+        </tbody></table>
+        <div class="s2-flag">
+          <p><strong>Alfie flagged a pattern.</strong> Four of today's five voids were on Register 1 between 5 and 7 pm, all under one sign-in, $48.75 of the $56.25. That can be honest corrections in the rush, or it can be leakage. Alfie prepared a fix: voids over $10 now need a shift-lead approval tap.</p>
+          <div class="fc-actions"><button class="chip-btn grad" id="s2-loss-approve">Turn on void approval</button><span class="fc-done" id="s2-loss-done" hidden>Void approval on ✓ Alfie will log every approval.</span></div>
+        </div>
+      </article>
+
+      <article class="panel s2-report-panel" data-s2-panel="drawer" hidden>
+        <div class="panel-head"><div><h3>Cash drawer</h3><small>Register 1 · Opened by Jordan at 7:02 am</small></div><button class="chip-btn" data-s2-export="omni-cash-drawer.csv">Export CSV</button></div>
+        <table class="tx-table"><thead><tr><th>Line</th><th>Detail</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td>Opening float</td><td>Counted at open</td><td class="r">$150.00</td></tr>
+          <tr><td>Cash sales</td><td>6 payments</td><td class="r">$286.40</td></tr>
+          <tr><td>Cash refund</td><td>Order #1036</td><td class="r">−$18.50</td></tr>
+          <tr><td>Supplier payout from drawer</td><td>Produce delivery</td><td class="r">−$60.00</td></tr>
+          <tr><td><strong>Expected in drawer</strong></td><td></td><td class="r"><strong id="s2-drawer-expected">$357.90</strong></td></tr>
+        </tbody></table>
+        <div class="s2-drawer-count">
+          <label for="s2-drawer-input">Counted in drawer ($)</label>
+          <input id="s2-drawer-input" type="number" min="0" step="0.01" placeholder="357.90" inputmode="decimal">
+          <div class="s2-drawer-diff"><span>Difference</span><strong id="s2-drawer-diff">Enter a count</strong></div>
+        </div>
+        <p class="s2-alfie-line" id="s2-drawer-flag"><span class="s2-alfie-dot"></span>Alfie: count the drawer at close and enter it here. I flag any shortage over $5 and keep the record with who opened and closed.</p>
+        <div class="fc-actions"><button class="chip-btn grad" id="s2-drawer-close">Close drawer</button><span class="fc-done" id="s2-drawer-done" hidden>Drawer closed ✓ Record saved for Register 1.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="disputes" hidden>
   <div class="dash-grid">
-    <article class="panel span2">
-      <div class="panel-head"><h3>Reports</h3><small>Prepared by Alfie from reconciled data</small></div>
-      <div class="dev-row"><div><strong>Sales summary</strong><small>Today · This week · December</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>HST report</strong><small>December · $412.66 set aside today, $3,904.18 this month</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>RenPay share</strong><small>December · 31% of sales, no card fees</small></div><span class="status ok">Ready</span></div>
-      <div class="dev-row"><div><strong>Team hours</strong><small>Week of Dec 14 · 169 hours across 5 staff</small></div><span class="status ok">Ready</span></div>
+    <article class="panel span2 s2-dispute">
+      <div class="panel-head"><div><h3>Dispute · $86.20</h3><small>Online order #1043 · Visa •• 4242 · Dec 17, 6:31 pm</small></div><span class="status warn" id="s2-dispute-status">Evidence due Dec 24 · 7 days</span></div>
+      <div class="s2-stat-grid">
+        <div><strong>$86.20</strong><small>Pulled back by the bank</small></div>
+        <div><strong>Not received</strong><small>Customer reason code</small></div>
+        <div><strong>Dec 24</strong><small>Evidence deadline</small></div>
+        <div><strong>$15.00</strong><small>Dispute fee if lost</small></div>
+      </div>
+      <p class="panel-note">A chargeback means the bank has already returned the money to the customer. You win it back by submitting evidence before the deadline. Alfie gathered everything below from the payment record, so this is one tap, not an afternoon of screenshots.</p>
+      <h4 class="s2-subhead">Evidence Alfie gathered</h4>
+      <div class="s2-evidence">
+        <div class="dev-row"><div><strong>Receipt and order record</strong><small>Order #1043 · Beans × 2, mug set · $86.20 paid 6:31 pm</small></div><span class="status ok">Ready</span></div>
+        <div class="dev-row"><div><strong>Pickup log</strong><small>Marked ready 6:52 pm, collected at counter 7:04 pm, signed on Register 1</small></div><span class="status ok">Ready</span></div>
+        <div class="dev-row"><div><strong>Payment record</strong><small>Visa •• 4242, authorised, address check passed, no prior refunds</small></div><span class="status ok">Ready</span></div>
+        <div class="dev-row"><div><strong>Customer history</strong><small>3 orders this month, all collected, no earlier disputes</small></div><span class="status ok">Ready</span></div>
+        <div class="dev-row"><div><strong>Refund and pickup policy</strong><small>Shown at checkout, accepted before payment</small></div><span class="status ok">Ready</span></div>
+      </div>
+      <div class="fc-actions s2-dispute-actions"><button class="chip-btn grad" id="s2-dispute-submit">Submit evidence</button><span class="fc-done" id="s2-dispute-done" hidden>Evidence submitted ✓ Alfie will tell you the moment the bank decides.</span></div>
     </article>
     <article class="panel span2">
-      <div class="panel-head"><h3>Sales this week</h3><small>$16,240 of the $20,000 weekly goal</small></div>
-      <div class="bars mini"><div class="bar" style="height:52%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:58%"></div><div class="bar hot" style="height:88%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:34%"></div><div class="bar" style="height:30%"></div></div>
-      <div class="chart-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="panel-head"><h3>Timeline</h3><small>What happens next</small></div>
+      <div class="s2-timeline">
+        <div class="s2-tl done"><i></i><div><strong>Dec 17 · Dispute opened</strong><small>$86.20 pulled back from tomorrow's payout. Alfie flagged it in Needs your attention.</small></div></div>
+        <div class="s2-tl" id="s2-tl-submit"><i></i><div><strong>Evidence submitted</strong><small id="s2-tl-submit-note">Ready now. Deadline Dec 24, seven days from the dispute.</small></div></div>
+        <div class="s2-tl"><i></i><div><strong>Bank decision</strong><small>Usually 30 to 60 days. Win and the $86.20 returns to your payout. Lose and the $15 fee stands.</small></div></div>
+      </div>
+      <p class="panel-note">Disputes are rare here, one in the last 90 days. Alfie watches the rate, because a high dispute rate can raise processing pricing.</p>
     </article>
   </div>
 </section>
@@ -512,6 +671,6 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=54"></script>
+<script src="assets/app.js?v=55"></script>
 </body>
 </html>

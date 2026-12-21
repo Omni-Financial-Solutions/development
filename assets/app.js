@@ -594,7 +594,7 @@ if(drawerAskInput) drawerAskInput.addEventListener("keydown", e => { if(e.key ==
 $$(".alfie-homehip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
-const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", settings:"Settings"};
+const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", disputes:"Disputes", settings:"Settings"};
 $$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
   e.preventDefault();
   const name = link.dataset.dashLink;
@@ -980,3 +980,87 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     });
   }
 }));
+
+/* ---------- Sample 2 round 3: Reports, Loss, drawer, disputes (guarded) ---------- */
+(function(){
+  const navBtns = $$(".s2-report-btn");
+  if(!navBtns.length) return;
+  navBtns.forEach(btn => btn.addEventListener("click", () => {
+    navBtns.forEach(b => b.classList.toggle("active", b === btn));
+    $$(".s2-report-panel").forEach(p => { p.hidden = p.dataset.s2Panel !== btn.dataset.s2Report; });
+  }));
+  /* CSV export generated from the panel table */
+  $$("[data-s2-export]").forEach(btn => btn.addEventListener("click", () => {
+    const panel = btn.closest(".s2-report-panel");
+    const rows = $$("tr", panel).map(tr => $$("th,td", tr).map(c => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(","));
+    const blob = new Blob([rows.join("\n")], {type:"text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = btn.dataset.s2Export;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const original = btn.textContent;
+    btn.textContent = "Exported ✓";
+    setTimeout(() => { btn.textContent = original; }, 1600);
+  }));
+  /* Exception strip dispute card jumps to the Disputes screen */
+  $$("[data-s2-goto]").forEach(btn => btn.addEventListener("click", () => {
+    const link = document.querySelector('[data-dash-link="' + btn.dataset.s2Goto + '"]');
+    if(link) link.click();
+  }));
+  /* Loss: turn on void approval */
+  const lossBtn = $("#s2-loss-approve");
+  if(lossBtn) lossBtn.addEventListener("click", () => {
+    lossBtn.hidden = true;
+    const done = $("#s2-loss-done"); if(done) done.hidden = false;
+  });
+  /* Cash drawer: live difference + shortage flag */
+  const drawerInput = $("#s2-drawer-input");
+  const drawerDiff = $("#s2-drawer-diff");
+  const drawerFlag = $("#s2-drawer-flag");
+  const EXPECTED = 357.90;
+  function money(n){ return (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2); }
+  if(drawerInput) drawerInput.addEventListener("input", () => {
+    const val = parseFloat(drawerInput.value);
+    const wrap = drawerDiff.closest(".s2-drawer-diff");
+    if(isNaN(val)){
+      drawerDiff.textContent = "Enter a count";
+      wrap.classList.remove("short");
+      return;
+    }
+    const diff = Math.round((val - EXPECTED) * 100) / 100;
+    drawerDiff.textContent = diff === 0 ? "$0.00 · Balanced" : money(diff) + (diff < 0 ? " short" : " over");
+    wrap.classList.toggle("short", diff < -5);
+    if(drawerFlag){
+      drawerFlag.innerHTML = '<span class="s2-alfie-dot"></span>' + (diff < -5
+        ? "Alfie: that is " + money(diff) + " against the expected $357.90, over the $5 flag. I saved the shortage with Register 1 and today's sign-ins. Check the supplier payout receipt before closing."
+        : diff === 0
+        ? "Alfie: balanced to the cent. Close the drawer and I will file the record."
+        : "Alfie: within the $5 tolerance. Close the drawer and I will file the record with the difference noted.");
+    }
+  });
+  const drawerClose = $("#s2-drawer-close");
+  if(drawerClose) drawerClose.addEventListener("click", () => {
+    drawerClose.hidden = true;
+    const done = $("#s2-drawer-done"); if(done) done.hidden = false;
+  });
+  /* Dispute: submit Alfie-gathered evidence */
+  const disputeBtn = $("#s2-dispute-submit");
+  if(disputeBtn) disputeBtn.addEventListener("click", () => {
+    disputeBtn.hidden = true;
+    const done = $("#s2-dispute-done"); if(done) done.hidden = false;
+    const status = $("#s2-dispute-status");
+    if(status){ status.className = "status pend"; status.textContent = "Evidence submitted · Awaiting bank"; }
+    const tl = $("#s2-tl-submit"); if(tl) tl.classList.add("done");
+    const note = $("#s2-tl-submit-note");
+    if(note) note.textContent = "Submitted today, seven days ahead of the Dec 24 deadline. Receipt, pickup log, payment record, customer history and policy.";
+    const card = $(".s2-exc-dispute");
+    if(card){
+      card.classList.add("done");
+      const tag = card.querySelector(".status");
+      if(tag){ tag.className = "status ok"; tag.textContent = "Handled"; }
+      const go = card.querySelector("[data-s2-goto]");
+      if(go) go.textContent = "View dispute";
+    }
+  });
+})();
