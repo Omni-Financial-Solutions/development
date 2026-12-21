@@ -1151,3 +1151,174 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     if(!menu.hidden && !e.target.closest(".s2-loc")) setOpen(false);
   });
 })();
+
+/* ---------- Sample 2 round 6: working setup flows (guarded) ---------- */
+(function(){
+  const modal = $("#s2-modal");
+  if(!modal) return;
+  const scrim = $("#s2-modal-scrim");
+  const title = $("#s2-modal-title");
+  const sub = $("#s2-modal-sub");
+  const toast = $("#s2-toast");
+  const forms = $$("[data-s2-form]", modal);
+  let lastFocus = null, toastTimer = null;
+  const META = {
+    product:["Add product","It appears in Items and on every register right away."],
+    team:["Add team member","They get an invite and set their own sign-in."],
+    loyalty:["Loyalty program","Points, reward and enrolment for Maple & Main Rewards."],
+    campaign:["Create campaign","Alfie tracks redemptions and revenue for you."],
+    invoice:["Create invoice","Sent to the customer, payable by card, Interac or RenPay."],
+    customer:["Add customer","For loyalty, receipts and order history."],
+    device:["Add device","Enter the pairing code shown on the device."]
+  };
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg; toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+  }
+  function open(kind){
+    const form = forms.find(f => f.dataset.s2Form === kind);
+    if(!form) return;
+    forms.forEach(f => { f.hidden = f !== form; });
+    title.textContent = META[kind][0]; sub.textContent = META[kind][1];
+    lastFocus = document.activeElement;
+    scrim.hidden = false; modal.hidden = false;
+    const first = form.querySelector("input,select");
+    if(first) first.focus();
+  }
+  function close(){
+    modal.hidden = true; scrim.hidden = true;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$("[data-s2-open]").forEach(btn => btn.addEventListener("click", () => open(btn.dataset.s2Open)));
+  $("#s2-modal-close").addEventListener("click", close);
+  scrim.addEventListener("click", close);
+  $$("[data-s2-cancel]", modal).forEach(btn => btn.addEventListener("click", close));
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) close(); });
+  function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function money(n){ return "$" + Number(n).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function validate(form){
+    const err = $(".s2-form-error", form);
+    let bad = null, msg = "";
+    $$("input,select", form).forEach(el => {
+      el.removeAttribute("aria-invalid");
+      const v = (el.value || "").trim();
+      if(el.required && !v){ bad = bad || el; msg = msg || "Please fill in the marked fields."; }
+      else if(el.type === "email" && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ bad = bad || el; msg = "That email does not look complete."; }
+      else if(el.type === "number" && v && (isNaN(Number(v)) || Number(v) < Number(el.min || 0))){ bad = bad || el; msg = "Enter a number of " + (el.min || 0) + " or more."; }
+    });
+    if(form.dataset.s2Form === "customer"){
+      const em = $("#s2-cu-email"), ph = $("#s2-cu-phone");
+      if(!em.value.trim() && !ph.value.trim()){ bad = em; msg = "Add an email or a phone so receipts and loyalty can reach them."; }
+    }
+    if(form.dataset.s2Form === "campaign"){
+      const s = $("#s2-c-start").value, en = $("#s2-c-end").value;
+      if(s && en && en < s){ bad = $("#s2-c-end"); msg = "The end date is before the start date."; }
+    }
+    if(form.dataset.s2Form === "device"){
+      const code = $("#s2-d-code").value.trim();
+      if(code && !/^\d{6}$/.test(code)){ bad = $("#s2-d-code"); msg = "The pairing code is the 6 digits shown on the device."; }
+    }
+    if(bad){ bad.setAttribute("aria-invalid","true"); err.textContent = msg; err.hidden = false; bad.focus(); return false; }
+    err.hidden = true; return true;
+  }
+  let invoiceSeq = 222;
+  forms.forEach(form => form.addEventListener("submit", e => {
+    e.preventDefault();
+    if(!validate(form)) return;
+    const kind = form.dataset.s2Form;
+    const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    if(kind === "product"){
+      const stock = val("s2-p-stock") || "0";
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + esc(val("s2-p-name")) + (val("s2-p-sku") ? " <small>· " + esc(val("s2-p-sku")) + "</small>" : "") + "</td><td>" + money(val("s2-p-price")) + "</td><td>" + esc(stock) + "</td><td><span class=\"status " + (Number(stock) > 0 ? "ok\">In stock" : "warn\">Out of stock") + "</span></td>";
+      $("#s2-items-body").appendChild(tr);
+      showToast(val("s2-p-name") + " added to Items ✓");
+    }
+    if(kind === "team"){
+      const name = val("s2-t-name");
+      const initials = name.split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase();
+      const row = document.createElement("div"); row.className = "team-row";
+      row.innerHTML = "<span class=\"avatar\">" + esc(initials) + "</span><div><strong>" + esc(name) + "</strong><small>" + esc(val("s2-t-role")) + " · " + esc(val("s2-t-perm")) + "</small></div><span class=\"status pend\">Invite sent</span>";
+      $("#s2-team-list").appendChild(row);
+      const tips = $("#s2-tips-body");
+      if(tips){
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + esc(name) + "</td><td>$0.00</td><td>0</td><td>—</td><td class=\"r\">$0.00</td>";
+        tips.insertBefore(tr, tips.lastElementChild);
+      }
+      showToast("Invite sent to " + val("s2-t-email") + " ✓");
+    }
+    if(kind === "loyalty"){
+      $("#s2-loyalty-name").textContent = val("s2-l-name");
+      $("#s2-loyalty-rate").textContent = val("s2-l-rate") + (Number(val("s2-l-rate")) === 1 ? " point per $1" : " points per $1");
+      $("#s2-loyalty-reward").textContent = val("s2-l-reward") + " at " + val("s2-l-points") + " points";
+      $("#s2-loyalty-enrol").textContent = val("s2-l-enrol");
+      const active = $("#s2-l-active").checked;
+      $("#s2-loyalty-status").textContent = active ? "Active" : "Paused";
+      showToast(active ? "Loyalty program saved and active ✓" : "Loyalty program saved and paused ✓");
+    }
+    if(kind === "campaign"){
+      const card = document.createElement("article"); card.className = "panel";
+      const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"});
+      card.innerHTML = "<div class=\"panel-head\"><h3>" + esc(val("s2-c-name")) + "</h3><span class=\"status pend\">Scheduled</span></div><p class=\"panel-note\">" + esc(val("s2-c-offer")) + ". Channel: " + esc(val("s2-c-channel")) + " · Audience: " + esc(val("s2-c-audience")) + " · " + fmt(val("s2-c-start")) + " to " + fmt(val("s2-c-end")) + ".</p><div class=\"cash-row\"><span>Redemptions</span><strong>0 so far</strong></div>";
+      $("#s2-campaign-grid").prepend(card);
+      showToast("Campaign created ✓ Alfie will track redemptions.");
+    }
+    if(kind === "invoice"){
+      const due = new Date(val("s2-i-due") + "T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"});
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>INV-" + (invoiceSeq++) + "</td><td>" + esc(val("s2-i-customer")) + "</td><td>" + due + "</td><td><span class=\"status pend\">Pending</span></td><td class=\"r\">" + money(val("s2-i-amount")) + "</td>";
+      $("#s2-invoice-body").prepend(tr);
+      showToast("Invoice sent to " + val("s2-i-customer") + " ✓");
+    }
+    if(kind === "customer"){
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + esc(val("s2-cu-name")) + "</td><td>0</td><td>$0.00</td><td>Not yet</td><td><span class=\"pay-tag\">New</span></td>";
+      $("#s2-customers-body").appendChild(tr);
+      if($("#s2-cu-loyalty").checked){
+        const m = $("#s2-loyalty-members");
+        if(m) m.textContent = String(Number(m.textContent) + 1);
+      }
+      showToast(val("s2-cu-name") + " added ✓");
+    }
+    if(kind === "device"){
+      const row = document.createElement("div"); row.className = "dev-row";
+      row.innerHTML = "<div><strong>" + esc(val("s2-d-name")) + "</strong><small>" + esc(val("s2-d-type")) + " · Just paired</small></div><span class=\"status ok\">Connected</span>";
+      $("#s2-device-list").appendChild(row);
+      showToast(val("s2-d-name") + " paired and connected ✓");
+    }
+    if(kind !== "loyalty") form.reset();
+    const cs = $("#s2-c-start"), ce = $("#s2-c-end"), idue = $("#s2-i-due");
+    if(cs && !cs.value) cs.value = "2026-12-21";
+    if(ce && !ce.value) ce.value = "2026-12-28";
+    if(idue && !idue.value) idue.value = "2026-12-24";
+    const tax = $("#s2-p-tax"); if(tax) tax.checked = true;
+    const loy = $("#s2-cu-loyalty"); if(loy) loy.checked = true;
+    close();
+  }));
+  /* Tipping settings + recorded tips sharing label */
+  const tipForm = $("#s2-tip-form");
+  if(tipForm){
+    tipForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const err = $("#s2-tip-error");
+      const presets = [$("#s2-tip-1"), $("#s2-tip-2"), $("#s2-tip-3")];
+      let bad = null;
+      presets.forEach(el => { el.removeAttribute("aria-invalid"); const v = Number(el.value); if(el.value.trim() === "" || isNaN(v) || v < 0 || v > 100){ bad = bad || el; } });
+      if(bad){ bad.setAttribute("aria-invalid","true"); err.textContent = "Tip presets are percents between 0 and 100."; err.hidden = false; bad.focus(); return; }
+      err.hidden = true;
+      const enabled = $("#s2-tip-enabled").checked;
+      const custom = $("#s2-tip-custom").checked;
+      const status = $("#s2-tip-status");
+      status.textContent = enabled ? "On" : "Off";
+      status.className = "status " + (enabled ? "ok" : "warn");
+      $("#s2-tip-preview").textContent = enabled ? presets.map(el => el.value + "%").join(" · ") + (custom ? " · Custom" : "") : "no tip prompt";
+      $("#s2-tip-saved").hidden = false;
+      const pooled = $("#s2-tip-mode").value === "pool";
+      $("#s2-tips-mode-note").textContent = pooled ? "Pooled across the shift, split by hours worked" : "Kept by each team member who earned them";
+      showToast(enabled ? "Tipping settings saved ✓" : "Tipping turned off ✓");
+    });
+  }
+})();

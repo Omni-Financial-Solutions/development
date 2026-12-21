@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=57">
+<link rel="stylesheet" href="assets/style.css?v=58">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -28,7 +28,7 @@
     <span class="brand-name">OMNI</span>
     <span class="brand-sub">Dashboard · Sample 2</span>
   </a>
-  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+  <div class="top-actions s2-top-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
 </header>
 <main>
 <section class="view active" id="view-dashboard">
@@ -74,7 +74,6 @@
     <div class="dash-main">
       <div class="dash-head">
         <div><span class="eyebrow dark">Thursday, Dec 17</span><h2>Good evening, Jordan</h2><p class="s2-loc-context" id="s2-loc-context">Showing Danforth</p></div>
-        <div class="dash-head-actions"><button class="btn btn-ghost-dark btn-sm" data-view-link="checkout">Payment link</button><button class="btn btn-dark btn-sm" data-view-link="terminal">Take a payment</button></div>
       </div>
 
   <div class="dash-body" id="dash-body">
@@ -308,14 +307,14 @@
 <section class="dash-screen" data-screen="invoices" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Invoices</h3><small>Sent from Omni, paid by card, Interac or RenPay</small></div>
+      <div class="panel-head"><div><h3>Invoices</h3><small>Sent from Omni, paid by card, Interac or RenPay</small></div><button class="btn btn-dark btn-sm" data-s2-open="invoice">Create invoice</button></div>
       <div class="cash-row"><span>Outstanding</span><strong>$792.00</strong></div>
       <div class="cash-row"><span>Overdue</span><strong>$96.00</strong></div>
       <div class="cash-row"><span>Paid this week</span><strong>$1,908.50</strong></div>
     </article>
     <article class="panel span2">
       <table class="tx-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead>
-      <tbody>
+      <tbody id="s2-invoice-body">
         <tr><td>INV-221</td><td>Amara Osei</td><td>Dec 17</td><td><span class="status ok">Paid</span></td><td class="r">$340.00</td></tr>
         <tr><td>INV-219</td><td>Bean There Catering</td><td>Dec 19</td><td><span class="status pend">Pending</span></td><td class="r">$512.00</td></tr>
         <tr><td>INV-218</td><td>Studio North</td><td>Dec 16</td><td><span class="status ok">Paid</span></td><td class="r">$268.50</td></tr>
@@ -330,9 +329,9 @@
 <section class="dash-screen" data-screen="items" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Items &amp; inventory</h3><small>Danforth location · Alfie watches stock levels</small></div>
+      <div class="panel-head"><div><h3>Items &amp; inventory</h3><small>Danforth location · Alfie watches stock levels</small></div><button class="btn btn-dark btn-sm" data-s2-open="product">Add product</button></div>
       <table class="tx-table"><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
-      <tbody>
+      <tbody id="s2-items-body">
         <tr><td>Café latte</td><td>$5.50</td><td>Made to order</td><td><span class="status ok">In stock</span></td></tr>
         <tr><td>Croissant</td><td>$4.25</td><td>42</td><td><span class="status ok">In stock</span></td></tr>
         <tr class="low"><td>House beans 1 kg</td><td>$32.00</td><td>9</td><td><span class="status warn">Low</span></td></tr>
@@ -349,9 +348,9 @@
 <section class="dash-screen" data-screen="customers" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Customers</h3><small>212 loyalty members · RenPay users return 1.8× more often</small></div>
+      <div class="panel-head"><div><h3>Customers</h3><small>212 loyalty members · RenPay users return 1.8× more often</small></div><button class="btn btn-dark btn-sm" data-s2-open="customer">Add customer</button></div>
       <table class="tx-table"><thead><tr><th>Customer</th><th>Visits</th><th>Total spent</th><th>Last visit</th><th>Usually pays</th></tr></thead>
-      <tbody>
+      <tbody id="s2-customers-body">
         <tr><td>Amara Osei</td><td>42</td><td>$486.20</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
         <tr><td>Priya Nair</td><td>38</td><td>$402.75</td><td>Today</td><td><span class="pay-tag renpay">RenPay</span></td></tr>
         <tr><td>Devon Park</td><td>21</td><td>$298.40</td><td>Yesterday</td><td><span class="pay-tag">Card</span></td></tr>
@@ -366,13 +365,40 @@
 <section class="dash-screen" data-screen="team" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Team</h3><small>Danforth location · This week</small></div>
+      <div class="panel-head"><div><h3>Team</h3><small>Danforth location · This week</small></div><button class="btn btn-dark btn-sm" data-s2-open="team">Add team member</button></div><div id="s2-team-list">
       <div class="team-row"><span class="avatar">JK</span><div><strong>Jordan Kim</strong><small>Owner · Register 1</small></div><span class="team-hrs">9:00 to 5:00 · 38 hrs</span></div>
       <div class="team-row"><span class="avatar v">AS</span><div><strong>Amara S.</strong><small>Barista · Counter</small></div><span class="team-hrs">8:00 to 4:00 · 34 hrs</span></div>
       <div class="team-row"><span class="avatar f">MT</span><div><strong>Mateo T.</strong><small>Barista · Terminal</small></div><span class="team-hrs">12:00 to 7:00 · 29 hrs</span></div>
       <div class="team-row"><span class="avatar">LP</span><div><strong>Lena P.</strong><small>Shift lead · Orders</small></div><span class="team-hrs">10:00 to 6:00 · 36 hrs</span></div>
       <div class="team-row"><span class="avatar v">NR</span><div><strong>Nadia R.</strong><small>Baker · Prep</small></div><span class="team-hrs">6:00 to 2:00 · 32 hrs</span></div>
-      <p class="panel-note">Friday payroll of $2,860 for 4 staff is prepared by Alfie and ready to approve on the Overview.</p>
+      </div><p class="panel-note" id="s2-team-note">Friday payroll of $2,860 for 4 staff is prepared by Alfie and ready to approve on the Overview.</p>
+    </article>
+    <article class="panel span2" id="s2-tipping">
+      <div class="panel-head"><div><h3>Tipping</h3><small>Shown on terminal, checkout and RenPay QR</small></div><span class="status ok" id="s2-tip-status">On</span></div>
+      <form id="s2-tip-form" novalidate>
+        <div class="switch-row"><span>Accept tips</span><span class="switch"><input type="checkbox" id="s2-tip-enabled" checked aria-label="Accept tips"><i></i></span></div>
+        <div class="s2-form-grid">
+          <div class="field"><label for="s2-tip-1">Preset 1 (%)</label><input id="s2-tip-1" type="number" min="0" max="100" step="1" value="15" required></div>
+          <div class="field"><label for="s2-tip-2">Preset 2 (%)</label><input id="s2-tip-2" type="number" min="0" max="100" step="1" value="18" required></div>
+          <div class="field"><label for="s2-tip-3">Preset 3 (%)</label><input id="s2-tip-3" type="number" min="0" max="100" step="1" value="20" required></div>
+          <div class="field"><label for="s2-tip-mode">How tips are shared</label><select id="s2-tip-mode"><option value="pool" selected>Pooled across the shift</option><option value="individual">Kept by each team member</option></select></div>
+        </div>
+        <div class="switch-row"><span>Allow a custom tip amount</span><span class="switch"><input type="checkbox" id="s2-tip-custom" checked aria-label="Allow a custom tip amount"><i></i></span></div>
+        <p class="s2-form-error" id="s2-tip-error" role="alert" hidden></p>
+        <div class="set-actions"><button class="btn btn-dark" type="submit">Save tipping settings</button><span class="fc-done" id="s2-tip-saved" hidden>Saved ✓ Customers now see <span id="s2-tip-preview">15% · 18% · 20% · Custom</span></span></div>
+      </form>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><div><h3>Recorded tips</h3><small id="s2-tips-mode-note">Pooled across the shift, split by hours worked</small></div><small>Today $214.60 · This week $1,186.35</small></div>
+      <table class="tx-table"><thead><tr><th>Team member</th><th>Tips today</th><th>Count</th><th>Average tip</th><th class="r">This week</th></tr></thead>
+      <tbody id="s2-tips-body">
+        <tr><td>Amara S.</td><td>$68.40</td><td>22</td><td>$3.11</td><td class="r">$372.15</td></tr>
+        <tr><td>Mateo T.</td><td>$54.25</td><td>17</td><td>$3.19</td><td class="r">$301.80</td></tr>
+        <tr><td>Lena P.</td><td>$49.90</td><td>15</td><td>$3.33</td><td class="r">$284.60</td></tr>
+        <tr><td>Jordan Kim</td><td>$42.05</td><td>12</td><td>$3.50</td><td class="r">$227.80</td></tr>
+        <tr><td><strong>Total recorded</strong></td><td><strong>$214.60</strong></td><td><strong>66</strong></td><td><strong>$3.25</strong></td><td class="r"><strong>$1,186.35</strong></td></tr>
+      </tbody></table>
+      <p class="panel-note">Alfie records every tip to the team member on the register, then applies your sharing rule at payroll. Tips are never mixed into sales or HST.</p>
     </article>
   </div>
 </section>
@@ -380,11 +406,11 @@
 <section class="dash-screen" data-screen="devices" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Devices</h3><small>All locations</small></div>
+      <div class="panel-head"><div><h3>Devices</h3><small>All locations</small></div><button class="btn btn-dark btn-sm" data-s2-open="device">Add device</button></div><div id="s2-device-list">
       <div class="dev-row"><div><strong>Register 1</strong><small>Counter · Mains power · Last sale 6:42 pm</small></div><span class="status ok">Connected</span></div>
       <div class="dev-row"><div><strong>Omni Terminal</strong><small>Patio · Battery 82% · Last sale 6:31 pm</small></div><span class="status ok">Connected</span></div>
       <div class="dev-row"><div><strong>Omni Stand</strong><small>Pickup counter · Mains power · Last sale 6:18 pm</small></div><span class="status ok">Connected</span></div>
-      <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24% · Last sale 5:41 pm</small></div><span class="status warn">Charge soon</span></div>
+      <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24% · Last sale 5:41 pm</small></div><span class="status warn">Charge soon</span></div></div>
     </article>
     <article class="panel span2 s2-export-panel" data-s2-panel="drawer">
         <div class="panel-head"><div><h3>Cash drawer</h3><small>Operations · Register 1 · Opened by Jordan at 7:02 am</small></div><button class="chip-btn" data-s2-export="omni-cash-drawer.csv">Export CSV</button></div>
@@ -427,8 +453,8 @@
 <section class="dash-screen" data-screen="loyalty" hidden>
   <div class="dash-grid">
     <article class="panel span2">
-      <div class="panel-head"><h3>Loyalty</h3><small>Maple &amp; Main Rewards</small></div>
-      <div class="cash-row"><span>Members</span><strong>212</strong></div>
+      <div class="panel-head"><div><h3>Loyalty</h3><small id="s2-loyalty-name">Maple &amp; Main Rewards</small></div><button class="btn btn-dark btn-sm" data-s2-open="loyalty">Edit program</button></div>
+      <div class="cash-row"><span>Program status</span><strong id="s2-loyalty-status">Active</strong></div><div class="cash-row"><span>Members</span><strong id="s2-loyalty-members">212</strong></div><div class="cash-row"><span>Earn rate</span><strong id="s2-loyalty-rate">1 point per $1</strong></div><div class="cash-row"><span>Reward</span><strong id="s2-loyalty-reward">Free latte at 400 points</strong></div><div class="cash-row"><span>Enrolment</span><strong id="s2-loyalty-enrol">RenPay QR and counter sign-up</strong></div>
       <div class="cash-row"><span>Points issued this week</span><strong>18,420</strong></div>
       <div class="cash-row"><span>Rewards redeemed this week</span><strong>64</strong></div>
     </article>
@@ -442,7 +468,8 @@
 </section>
 
 <section class="dash-screen" data-screen="campaigns" hidden>
-  <div class="dash-grid">
+  <div class="s2-screen-actions"><div><h3>Campaigns</h3><small>Bring customers back, Alfie tracks results</small></div><button class="btn btn-dark btn-sm" data-s2-open="campaign">Create campaign</button></div>
+  <div class="dash-grid" id="s2-campaign-grid">
     <article class="panel">
       <div class="panel-head"><h3>Weekend beans bundle</h3><span class="status ok">Active</span></div>
       <p class="panel-note">Channel: RenPay QR and counter sign. Two bags of house beans with a free cold brew, weekends only.</p>
@@ -724,6 +751,97 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=57"></script>
+
+<!-- Sample 2 setup flows -->
+<div class="s2-modal-scrim" id="s2-modal-scrim" hidden></div>
+<div class="s2-modal" id="s2-modal" role="dialog" aria-modal="true" aria-labelledby="s2-modal-title" hidden>
+  <div class="s2-modal-head"><div><h3 id="s2-modal-title">Add</h3><p id="s2-modal-sub"></p></div><button class="rail-btn" id="s2-modal-close" aria-label="Close dialog">Close ×</button></div>
+
+  <form class="s2-setup-form" data-s2-form="product" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-p-name">Product name *</label><input id="s2-p-name" name="name" type="text" placeholder="e.g. Matcha latte" required></div>
+      <div class="field"><label for="s2-p-price">Price ($) *</label><input id="s2-p-price" name="price" type="number" min="0.01" step="0.01" placeholder="6.25" required></div>
+      <div class="field"><label for="s2-p-cat">Category *</label><select id="s2-p-cat" name="category"><option>Drinks</option><option>Food</option><option>Retail</option><option>Other</option></select></div>
+      <div class="field"><label for="s2-p-sku">SKU (optional)</label><input id="s2-p-sku" name="sku" type="text" placeholder="MM-101"></div>
+      <div class="field"><label for="s2-p-stock">Opening stock</label><input id="s2-p-stock" name="stock" type="number" min="0" step="1" value="0"></div>
+    </div>
+    <div class="switch-row"><span>Charge HST on this product</span><span class="switch"><input type="checkbox" id="s2-p-tax" name="tax" checked aria-label="Charge HST on this product"><i></i></span></div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Add product</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="team" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-t-name">Full name *</label><input id="s2-t-name" name="name" type="text" placeholder="e.g. Sofia Reyes" required></div>
+      <div class="field"><label for="s2-t-role">Role *</label><select id="s2-t-role" name="role"><option>Barista</option><option>Shift lead</option><option>Baker</option><option>Manager</option><option>Owner</option></select></div>
+      <div class="field"><label for="s2-t-perm">Permissions *</label><select id="s2-t-perm" name="permissions"><option>Take payments</option><option>Take payments and refunds</option><option>Full dashboard access</option></select></div>
+      <div class="field"><label for="s2-t-email">Email for invite *</label><input id="s2-t-email" name="email" type="email" placeholder="name@example.com" required></div>
+      <div class="field"><label for="s2-t-phone">Phone (optional)</label><input id="s2-t-phone" name="phone" type="tel" placeholder="(416) 555-0100"></div>
+    </div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Send invite</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="loyalty" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-l-name">Program name *</label><input id="s2-l-name" name="name" type="text" value="Maple &amp; Main Rewards" required></div>
+      <div class="field"><label for="s2-l-rate">Points per $1 *</label><input id="s2-l-rate" name="rate" type="number" min="0.1" step="0.5" value="1" required></div>
+      <div class="field"><label for="s2-l-points">Reward at (points) *</label><input id="s2-l-points" name="points" type="number" min="1" step="1" value="400" required></div>
+      <div class="field s2-span2"><label for="s2-l-reward">Reward *</label><input id="s2-l-reward" name="reward" type="text" value="Free latte" required></div>
+      <div class="field s2-span2"><label for="s2-l-enrol">Enrolment *</label><select id="s2-l-enrol" name="enrolment"><option>RenPay QR and counter sign-up</option><option>RenPay QR only</option><option>Counter sign-up only</option><option>Automatic with any payment</option></select></div>
+    </div>
+    <div class="switch-row"><span>Program active</span><span class="switch"><input type="checkbox" id="s2-l-active" name="active" checked aria-label="Program active"><i></i></span></div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Save program</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="campaign" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-c-name">Campaign name *</label><input id="s2-c-name" name="name" type="text" placeholder="e.g. Quiet afternoons" required></div>
+      <div class="field s2-span2"><label for="s2-c-offer">Offer *</label><input id="s2-c-offer" name="offer" type="text" placeholder="e.g. 20% off drinks, 2 to 4 pm" required></div>
+      <div class="field"><label for="s2-c-audience">Audience *</label><select id="s2-c-audience" name="audience"><option>All loyalty members</option><option>RenPay customers</option><option>Customers away 30+ days</option><option>New customers</option></select></div>
+      <div class="field"><label for="s2-c-channel">Channel *</label><select id="s2-c-channel" name="channel"><option>Email</option><option>SMS</option><option>RenPay QR and receipts</option><option>Counter sign</option></select></div>
+      <div class="field"><label for="s2-c-start">Start date *</label><input id="s2-c-start" name="start" type="date" value="2026-12-21" required></div>
+      <div class="field"><label for="s2-c-end">End date *</label><input id="s2-c-end" name="end" type="date" value="2026-12-28" required></div>
+    </div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Create campaign</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="invoice" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-i-customer">Customer *</label><input id="s2-i-customer" name="customer" type="text" placeholder="e.g. Danforth Books" required></div>
+      <div class="field"><label for="s2-i-amount">Amount ($) *</label><input id="s2-i-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="250.00" required></div>
+      <div class="field"><label for="s2-i-due">Due date *</label><input id="s2-i-due" name="due" type="date" value="2026-12-24" required></div>
+      <div class="field s2-span2"><label for="s2-i-desc">Description</label><input id="s2-i-desc" name="description" type="text" placeholder="e.g. Catering order, Dec 20"></div>
+    </div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Create and send</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="customer" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-cu-name">Customer name *</label><input id="s2-cu-name" name="name" type="text" placeholder="e.g. Marcus Lee" required></div>
+      <div class="field"><label for="s2-cu-email">Email</label><input id="s2-cu-email" name="email" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="s2-cu-phone">Phone</label><input id="s2-cu-phone" name="phone" type="tel" placeholder="(416) 555-0100"></div>
+    </div>
+    <div class="switch-row"><span>Enrol in loyalty</span><span class="switch"><input type="checkbox" id="s2-cu-loyalty" name="loyalty" checked aria-label="Enrol in loyalty"><i></i></span></div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Add customer</button></div>
+  </form>
+
+  <form class="s2-setup-form" data-s2-form="device" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field"><label for="s2-d-type">Device *</label><select id="s2-d-type" name="type"><option>Omni Terminal</option><option>Omni Reader</option><option>Omni Register</option><option>Omni Stand</option></select></div>
+      <div class="field"><label for="s2-d-name">Name *</label><input id="s2-d-name" name="name" type="text" placeholder="e.g. Patio terminal" required></div>
+      <div class="field s2-span2"><label for="s2-d-code">Pairing code *</label><input id="s2-d-code" name="code" type="text" inputmode="numeric" placeholder="6-digit code on the device" required></div>
+    </div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Pair device</button></div>
+  </form>
+</div>
+<div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.js?v=58"></script>
 </body>
 </html>

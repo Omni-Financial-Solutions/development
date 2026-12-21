@@ -149,3 +149,21 @@ menu (Danforth / Scarborough / King Street / All locations) updating
 the label and "Showing X" context, checkmark, outside/Escape close,
 aria-haspopup/expanded/checked. Demo numbers unchanged per location.
 Assets ?v=57.
+
+PENDING 2026-12-21, working setup flows + header buttons, user approved:
+Payment link / Take a payment moved from dashboard head to topbar
+top right (behaviour kept, routes to main checkout/terminal).
+Setup audit found the flows absent, not dead: no Add/Create controls
+existed on Items, Team, Loyalty, Campaigns, Invoices, Customers or
+Devices. Built as accessible modal flows (validation, error states,
+Escape/scrim/cancel close, toast, list updates in-page): Add product
+(name/price/category/SKU/stock/HST toggle), Add team member
+(role/permissions/invite, also joins recorded tips), Edit loyalty
+program (rate/reward/enrolment/active, member count), Create
+campaign (offer/audience/channel/dates), Create invoice, Add
+customer (loyalty enrolment increments members), Add device
+(pairing code). Tipping panel on Team: enable, editable presets,
+custom amount, pooling vs individual, recorded tips per team
+member (today/week/count/average, $214.60 today, $1,186.35 week),
+sharing label updates on save. Mobile table overflow contained.
+Assets ?v=58.
