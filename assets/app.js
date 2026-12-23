@@ -1627,3 +1627,568 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   const start = (location.hash || "").replace("#", "");
   if(start) show(start, false);
 })();
+
+/* ---------- Sample 6 developer console build-out (2026-12-22) ---------- */
+(function(){
+  const root = document.querySelector("[data-s6-nav]");
+  if(!root || !document.body.classList.contains("sample-6")) return;
+  const $6 = (s, el) => (el || document).querySelector(s);
+  const $$6 = (s, el) => Array.from((el || document).querySelectorAll(s));
+  let env = "test";
+  let simCount = 0;
+  let lastFocus = null;
+
+  const toastEl = $6("#s6-toast");
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+  }
+  async function copyText(text, btn){
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){
+      const area = document.createElement("textarea");
+      area.value = text; document.body.appendChild(area); area.select();
+      document.execCommand("copy"); area.remove();
+    }
+    if(btn){ const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = o; }, 1500); }
+    toast("Copied to clipboard");
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function nowTime(){ return new Date().toTimeString().slice(0,8); }
+  function randId(prefix){ return prefix + Math.random().toString(36).slice(2,8); }
+
+  /* Navigation */
+  function show(name){
+    $$6("[data-s6-screen]").forEach(s => {
+      const on = s.dataset.s6Screen === name;
+      s.hidden = !on;
+      s.classList.toggle("active", on);
+    });
+    $$6("[data-s6-nav]").forEach(b => b.classList.toggle("active", b.dataset.s6Nav === name));
+    const side = $6("#s6-side");
+    if(window.innerWidth <= 960){ side.classList.remove("open"); $6("#s6-nav-toggle").setAttribute("aria-expanded","false"); }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $$6("[data-s6-nav]").forEach(b => b.addEventListener("click", () => show(b.dataset.s6Nav)));
+  document.addEventListener("click", e => {
+    const go = e.target.closest("[data-s6-goto]");
+    if(go) show(go.dataset.s6Goto);
+  });
+  $6("#s6-nav-toggle").addEventListener("click", e => {
+    const side = $6("#s6-side");
+    const open = side.classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+  });
+
+  /* Logs data + rendering */
+  const logs = [
+    {id:"log_1", time:"10:42:08", method:"POST", path:"/v1/usage", status:200, latency:96, req:{customer:"cus_loopwork", meter:"api_calls", quantity:1200}, resp:{id:"usage_51aa", recorded:true}},
+    {id:"log_2", time:"10:41:52", method:"POST", path:"/v1/payments", status:200, latency:182, req:{amount:4850,currency:"cad",customer:"cus_loopwork"}, resp:{id:"pay_8f42c1",status:"succeeded",amount:4850,currency:"cad"}},
+    {id:"log_3", time:"10:40:31", method:"POST", path:"/v1/subscriptions", status:201, latency:240, req:{customer:"cus_loopwork",price:"price_pro_monthly"}, resp:{id:"sub_4c91aa",status:"active"}},
+    {id:"log_402", time:"10:39:17", method:"POST", path:"/v1/payments", status:402, latency:151, req:{amount:9900,currency:"cad",customer:"cus_loopwork"}, resp:{error:{code:"card_declined",message:"The card was declined."}}},
+    {id:"log_429", time:"09:58:02", method:"POST", path:"/v1/usage", status:429, latency:41, req:{customer:"cus_loopwork",quantity:5000}, resp:{error:{code:"rate_limited",message:"Test limit is 100 requests/second."}}},
+    {id:"log_6", time:"10:38:03", method:"GET", path:"/v1/invoices/inv_2214", status:200, latency:74, req:{}, resp:{id:"inv_2214",status:"paid",amount_due:0}},
+    {id:"log_7", time:"10:36:40", method:"GET", path:"/v1/balance", status:200, latency:63, req:{}, resp:{available:361158,pending:41266,currency:"cad"}}
+  ];
+  function statusClass(s){ return s < 300 ? "ok" : (s < 500 ? "warn" : "bad"); }
+  function renderLogs(){
+    const method = $6("#s6-log-method").value;
+    const status = $6("#s6-log-status").value;
+    const q = $6("#s6-log-search").value.trim().toLowerCase();
+    const rows = logs.filter(l =>
+      (!method || l.method === method) &&
+      (!status || statusClass(l.status) === status) &&
+      (!q || l.path.toLowerCase().includes(q)));
+    $6("#s6-log-body").innerHTML = rows.map(l =>
+      `<tr><td>${l.time}</td><td><span class="s6-status">${l.method}</span></td><td class="mono">${esc(l.path)}</td><td><span class="s6-status ${statusClass(l.status)}">${l.status}</span></td><td class="r">${l.latency} ms</td><td class="r"><button type="button" class="s6-small-btn" data-s6-log-detail="${l.id}">Detail</button></td></tr>`
+    ).join("") || `<tr><td colspan="6">No requests match these filters.</td></tr>`;
+    $6("#s6-log-count").textContent = rows.length + (rows.length === 1 ? " request" : " requests") + " · " + (env === "live" ? "Live mode" : "Test mode");
+  }
+  ["s6-log-method","s6-log-status","s6-log-search"].forEach(id => {
+    $6("#" + id).addEventListener("input", renderLogs);
+    $6("#" + id).addEventListener("change", renderLogs);
+  });
+  $6("#s6-log-clear").addEventListener("click", () => {
+    $6("#s6-log-method").value = ""; $6("#s6-log-status").value = ""; $6("#s6-log-search").value = "";
+    renderLogs(); toast("Log filters cleared");
+  });
+  function addLog(method, path, status, latency, req, resp){
+    const entry = {id:randId("log_"), time:nowTime(), method, path, status, latency, req:req||{}, resp:resp||{}};
+    logs.unshift(entry);
+    renderLogs();
+    return entry;
+  }
+
+  /* Drawer */
+  const drawer = $6("#s6-drawer");
+  function openDrawer(title, html){
+    lastFocus = document.activeElement;
+    $6("#s6-drawer-title").textContent = title;
+    $6("#s6-drawer-body").innerHTML = html;
+    drawer.hidden = false;
+    $6("#s6-drawer-close").focus();
+  }
+  function closeDrawer(){ drawer.hidden = true; if(lastFocus) lastFocus.focus(); }
+  $6("#s6-drawer-close").addEventListener("click", closeDrawer);
+
+  function logDetail(id){
+    const l = logs.find(x => x.id === id);
+    if(!l) return;
+    openDrawer(l.method + " " + l.path,
+      `<p class="s6-muted">${l.time} · ${l.status} · ${l.latency} ms · ${env === "live" ? "Live" : "Test"} mode</p>
+       <h4 style="margin:18px 0 8px">Request</h4><pre class="s6-json">${esc(JSON.stringify(l.req,null,2))}</pre>
+       <h4 style="margin:18px 0 8px">Response</h4><pre class="s6-json">${esc(JSON.stringify(l.resp,null,2))}</pre>`);
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-s6-log-detail]");
+    if(b) logDetail(b.dataset.s6LogDetail);
+  });
+
+  /* Modal */
+  const backdrop = $6("#s6-modal-backdrop");
+  function openModal(title, html){
+    lastFocus = document.activeElement;
+    $6("#s6-modal-title").textContent = title;
+    $6("#s6-modal-body").innerHTML = html;
+    backdrop.hidden = false;
+    const first = $6("#s6-modal-body input, #s6-modal-body select, #s6-modal-body button");
+    if(first) first.focus();
+  }
+  function closeModal(){ backdrop.hidden = true; if(lastFocus) lastFocus.focus(); }
+  $6("#s6-modal-close").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", e => { if(e.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", e => {
+    if(e.key !== "Escape") return;
+    if(!backdrop.hidden) closeModal();
+    else if(!drawer.hidden) closeDrawer();
+  });
+  function confirmModal(title, copy, confirmLabel, onConfirm){
+    openModal(title, `<p class="s6-confirm-copy">${copy}</p>
+      <div class="s6-modal-actions" style="margin-top:20px">
+        <button type="button" class="s6-small-btn" id="s6-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-dark btn-sm" id="s6-confirm-yes">${confirmLabel}</button>
+      </div>`);
+    $6("#s6-confirm-cancel").addEventListener("click", closeModal);
+    $6("#s6-confirm-yes").addEventListener("click", () => { closeModal(); onConfirm(); });
+  }
+
+  /* Environment */
+  const keyData = {
+    test:{pubFull:"omni_pk_test_8Kd2xQ9pLm4e51aa", pubMask:"omni_pk_test_8Kd2••••••••••••51aa", secFull:"omni_test_4f8c2Kd2xQ9pLm9d21", secMask:"omni_test_4f8c••••••••••••9d21"},
+    live:{pubFull:"omni_pk_live_7Kd2xQ9pLm4e77aa", pubMask:"omni_pk_live_7Kd2••••••••••••77aa", secFull:"omni_live_7Kd2xQ9pLm4e774e77", secMask:"omni_live_7Kd2••••••••••••4e77"}
+  };
+  function setKey(el, masked){
+    el.textContent = masked;
+    el.dataset.s6Full = masked.includes("pk_") ? keyData[env].pubFull : keyData[env].secFull;
+    el.dataset.s6Masked = masked;
+    el.dataset.s6Shown = "false";
+  }
+  function applyEnv(next){
+    env = next;
+    $$6("[data-s6-env]").forEach(b => {
+      const on = b.dataset.s6Env === env;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    $6("#s6-env-note").textContent = env === "live" ? "Live mode · Real payments, payouts to your linked bank" : "Test mode · Sandbox keys, no real money moves";
+    $$6("[data-s6-env-label]").forEach(el => { el.textContent = env === "live" ? "Live mode" : "Test mode"; });
+    setKey($6("#s6-pub-key"), keyData[env].pubMask);
+    setKey($6("#s6-secret-key"), keyData[env].secMask);
+    $$6("[data-s6-reveal]").forEach(b => { b.textContent = "Reveal"; });
+    const stats = env === "live"
+      ? {requests:"42,918", success:"99.6%", latency:"141 ms", p95:"356 ms", note:"Live traffic today"}
+      : {requests:"18,442", success:"99.2%", latency:"164 ms", p95:"412 ms", note:"Test mode traffic"};
+    $$6("[data-s6-stat]").forEach(el => { el.textContent = stats[el.dataset.s6Stat]; });
+    $6("[data-s6-stat-note]").textContent = stats.note;
+    renderLogs();
+    toast(env === "live" ? "Live mode. Real payments and payouts." : "Test mode. No real money moves.");
+  }
+  $$6("[data-s6-env]").forEach(b => b.addEventListener("click", () => applyEnv(b.dataset.s6Env)));
+
+  /* Copy and reveal */
+  document.addEventListener("click", e => {
+    const copyBtn = e.target.closest("[data-s6-copy]");
+    if(copyBtn){
+      const el = document.getElementById(copyBtn.dataset.s6Copy);
+      if(el) copyText(el.dataset.s6Full || el.textContent.trim(), copyBtn);
+      return;
+    }
+    const copyTextBtn = e.target.closest("[data-s6-copy-text]");
+    if(copyTextBtn){ copyText(copyTextBtn.dataset.s6CopyText, copyTextBtn); return; }
+    const revealBtn = e.target.closest("[data-s6-reveal]");
+    if(revealBtn){
+      const el = document.getElementById(revealBtn.dataset.s6Reveal);
+      if(!el) return;
+      if(!el.dataset.s6Full){
+        el.dataset.s6Full = "whsec_9Kd2xQ9pLm4e773f8a";
+        el.dataset.s6Masked = el.textContent.trim();
+      }
+      const shown = el.dataset.s6Shown === "true";
+      el.textContent = shown ? el.dataset.s6Masked : el.dataset.s6Full;
+      el.dataset.s6Shown = String(!shown);
+      revealBtn.textContent = shown ? "Reveal" : "Hide";
+    }
+  });
+
+  /* Keys: roll, restricted create/revoke */
+  function rollSecret(){
+    const suffix = Math.random().toString(36).slice(2,6);
+    if(env === "live"){
+      keyData.live.secFull = "omni_live_" + randId("") + suffix + "4e77";
+      keyData.live.secMask = "omni_live_••••••••••••" + suffix;
+    } else {
+      keyData.test.secFull = "omni_test_" + randId("") + suffix + "9d21";
+      keyData.test.secMask = "omni_test_••••••••••••" + suffix;
+    }
+    setKey($6("#s6-secret-key"), keyData[env].secMask);
+  }
+  $6("#s6-roll-key").addEventListener("click", () => {
+    confirmModal("Roll secret key",
+      "A new " + env + " secret key is created now. The old key keeps working for 24 hours so you can deploy the new one safely.",
+      "Roll key",
+      () => { rollSecret(); toast("Secret key rolled. Old key valid for 24 hours."); });
+  });
+  $6("#s6-new-restricted").addEventListener("click", () => {
+    openModal("Create restricted key", `
+      <form class="s6-modal-form" id="s6-restricted-form" novalidate>
+        <label>Key name<input id="s6-rk-name" type="text" placeholder="Usage reporter" required></label>
+        <div><strong style="font-size:13px">Permissions</strong>
+          <div class="s6-check-list" style="margin-top:10px">
+            <label><input type="checkbox" name="s6-rk-perm" value="payments:read"> payments:read</label>
+            <label><input type="checkbox" name="s6-rk-perm" value="payments:write"> payments:write</label>
+            <label><input type="checkbox" name="s6-rk-perm" value="customers:read"> customers:read</label>
+            <label><input type="checkbox" name="s6-rk-perm" value="usage:write"> usage:write</label>
+            <label><input type="checkbox" name="s6-rk-perm" value="disputes:read"> disputes:read</label>
+          </div></div>
+        <p class="s6-form-error" id="s6-rk-error" role="alert" hidden></p>
+        <div class="s6-modal-actions"><button type="button" class="s6-small-btn" id="s6-rk-cancel">Cancel</button><button type="submit" class="btn btn-dark btn-sm">Create key</button></div>
+      </form>`);
+    $6("#s6-rk-cancel").addEventListener("click", closeModal);
+    $6("#s6-restricted-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $6("#s6-rk-name");
+      const perms = $$6('input[name="s6-rk-perm"]:checked').map(i => i.value);
+      const err = $6("#s6-rk-error");
+      if(!name.value.trim() || !perms.length){
+        err.textContent = !name.value.trim() ? "Give the key a name." : "Choose at least one permission.";
+        err.hidden = false;
+        name.setAttribute("aria-invalid", String(!name.value.trim()));
+        return;
+      }
+      const suffix = Math.random().toString(36).slice(2,6);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${esc(name.value.trim())}</strong></td><td class="mono">omni_rk_${env}_••••${suffix}</td><td>${esc(perms.join(", "))}</td><td>Never</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-revoke>Revoke</button></td>`;
+      $6("#s6-restricted-body").prepend(tr);
+      closeModal();
+      toast("Restricted key created: " + name.value.trim());
+    });
+  });
+  document.addEventListener("click", e => {
+    const revoke = e.target.closest("[data-s6-revoke]");
+    if(revoke){
+      const row = revoke.closest("tr");
+      const name = row.querySelector("strong").textContent;
+      confirmModal("Revoke restricted key", "Revoke <strong>" + esc(name) + "</strong>? Requests using it fail immediately with 401 authentication.", "Revoke key", () => {
+        row.remove(); toast("Revoked " + name);
+      });
+    }
+  });
+
+  /* Webhooks */
+  const eventTypes = ["payment.completed","payment.failed","subscription.updated","invoice.finalized","usage.recorded","dispute.created","payout.paid"];
+  $6("#s6-add-endpoint").addEventListener("click", () => {
+    openModal("Add webhook endpoint", `
+      <form class="s6-modal-form" id="s6-hook-form" novalidate>
+        <label>Endpoint URL<input id="s6-hook-url" type="url" placeholder="https://api.example.com/webhooks/omni" required></label>
+        <div><strong style="font-size:13px">Events</strong>
+          <div class="s6-check-list" style="margin-top:10px">
+            ${eventTypes.map(t => `<label><input type="checkbox" name="s6-hook-event" value="${t}"${t === "payment.completed" ? " checked" : ""}> ${t}</label>`).join("")}
+          </div></div>
+        <p class="s6-form-error" id="s6-hook-error" role="alert" hidden></p>
+        <div class="s6-modal-actions"><button type="button" class="s6-small-btn" id="s6-hook-cancel">Cancel</button><button type="submit" class="btn btn-dark btn-sm">Add endpoint</button></div>
+      </form>`);
+    $6("#s6-hook-cancel").addEventListener("click", closeModal);
+    $6("#s6-hook-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const urlInput = $6("#s6-hook-url");
+      const events = $$6('input[name="s6-hook-event"]:checked').map(i => i.value);
+      const err = $6("#s6-hook-error");
+      let valid = false;
+      try{ const u = new URL(urlInput.value.trim()); valid = u.protocol === "https:"; }catch(_){ valid = false; }
+      if(!valid || !events.length){
+        err.textContent = !valid ? "Enter a valid https endpoint URL." : "Choose at least one event.";
+        err.hidden = false;
+        urlInput.setAttribute("aria-invalid", String(!valid));
+        return;
+      }
+      const div = document.createElement("div");
+      div.className = "s6-endpoint";
+      div.dataset.s6Endpoint = "";
+      div.innerHTML = `<div class="s6-endpoint-main"><strong class="mono">${esc(urlInput.value.trim())}</strong><small>${esc(events.join(" · "))}</small></div>
+        <span class="s6-status ok" data-s6-endpoint-status>Listening</span>
+        <span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-secret>Signing secret</button><button type="button" class="s6-small-btn" data-s6-disable>Disable</button></span>`;
+      $6("#s6-endpoints").appendChild(div);
+      closeModal();
+      toast("Webhook endpoint added");
+    });
+  });
+  document.addEventListener("click", e => {
+    const secretBtn = e.target.closest("[data-s6-secret]");
+    if(secretBtn){
+      const box = $6("#s6-secret-box");
+      box.hidden = !box.hidden;
+      if(!box.hidden) box.scrollIntoView({behavior:"smooth", block:"nearest"});
+      return;
+    }
+    const disableBtn = e.target.closest("[data-s6-disable]");
+    if(disableBtn){
+      const wrap = disableBtn.closest("[data-s6-endpoint]");
+      const status = wrap.querySelector("[data-s6-endpoint-status]");
+      const disabled = status.textContent.trim() === "Disabled";
+      if(disabled){
+        status.textContent = "Listening"; status.className = "s6-status ok"; disableBtn.textContent = "Disable";
+        toast("Endpoint enabled");
+      } else {
+        confirmModal("Disable endpoint", "Stop deliveries to this endpoint? Events keep recording and can be replayed later.", "Disable endpoint", () => {
+          status.textContent = "Disabled"; status.className = "s6-status bad"; disableBtn.textContent = "Enable";
+          toast("Endpoint disabled");
+        });
+      }
+      return;
+    }
+    const detailBtn = e.target.closest("[data-s6-delivery-detail]");
+    if(detailBtn){
+      const row = detailBtn.closest("tr");
+      const cells = $$6("td", row);
+      openDrawer("Delivery detail",
+        `<p class="s6-muted">${esc(cells[0].textContent)} to ${esc(cells[1].textContent)} · attempts ${esc(cells[3].textContent)} · ${esc(cells[4].textContent)}</p>
+         <h4 style="margin:18px 0 8px">Payload</h4>
+         <pre class="s6-json">${esc(JSON.stringify({id:randId("evt_"),type:cells[0].textContent.trim(),created:Math.floor(Date.now()/1000),data:{object:{id:"pay_8f42c1",status:"succeeded",amount:4850,currency:"cad"}}},null,2))}</pre>
+         <p class="s6-note">Signature header: Omni-Signature. Verify it with the endpoint signing secret before fulfilling.</p>`);
+      return;
+    }
+    const resendBtn = e.target.closest("[data-s6-resend]");
+    if(resendBtn){
+      const row = resendBtn.closest("tr");
+      const attempts = row.querySelector("[data-s6-attempts]");
+      attempts.textContent = String(parseInt(attempts.textContent,10) + 1);
+      const status = row.querySelector(".s6-status");
+      status.textContent = "200"; status.className = "s6-status ok";
+      toast("Delivery resent and accepted with 200");
+    }
+  });
+
+  /* Events */
+  const eventPayloads = {
+    evt_1:{id:"evt_1",type:"payment.completed",data:{object:{id:"pay_8f42c1",amount:4850,currency:"cad",status:"succeeded",customer:"cus_loopwork"}}},
+    evt_2:{id:"evt_2",type:"payment.failed",data:{object:{id:"pay_91bd07",amount:9900,currency:"cad",status:"failed",failure_code:"card_declined"}}},
+    evt_3:{id:"evt_3",type:"subscription.updated",data:{object:{id:"sub_4c91aa",status:"active",plan:"price_pro_monthly"}}},
+    evt_4:{id:"evt_4",type:"dispute.created",data:{object:{id:"dp_77e201",amount:8620,currency:"cad",reason:"not_received",evidence_due:"2026-12-24"}}}
+  };
+  document.addEventListener("click", e => {
+    const detail = e.target.closest("[data-s6-event-detail]");
+    if(detail){
+      const row = detail.closest("tr");
+      const payload = eventPayloads[row.dataset.s6Event] || {id:row.dataset.s6Event};
+      openDrawer(payload.type || "Event payload", `<pre class="s6-json">${esc(JSON.stringify(payload,null,2))}</pre>`);
+      return;
+    }
+    const replay = e.target.closest("[data-s6-replay]");
+    if(replay){
+      const row = replay.closest("tr");
+      const type = row.querySelector("td").textContent.trim();
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="mono">${esc(type)}</td><td class="mono">api.loopwork.ai</td><td><span class="s6-status ok">200</span></td><td data-s6-attempts>1</td><td>${nowTime()}</td><td class="r"><button type="button" class="s6-small-btn" data-s6-delivery-detail>Detail</button> <button type="button" class="s6-small-btn" data-s6-resend>Resend</button></td>`;
+      $6("#s6-deliveries").prepend(tr);
+      const delivery = row.querySelector(".s6-status");
+      delivery.textContent = "Delivered"; delivery.className = "s6-status ok";
+      toast("Event replayed to enabled endpoints");
+    }
+  });
+
+  /* Sandbox simulations */
+  const simDefs = {
+    payment:{label:"Payment simulated", method:"POST", path:"/v1/payments", status:200, event:"payment.completed",
+      resp:() => ({id:randId("pay_"),amount:4850,currency:"cad",status:"succeeded",customer:"cus_loopwork",payout:"linked bank account, next day"})},
+    refund:{label:"Refund simulated", method:"POST", path:"/v1/payments/pay_8f42c1/refunds", status:201, event:"refund.created",
+      resp:() => ({id:randId("re_"),payment:"pay_8f42c1",amount:4850,currency:"cad",status:"succeeded"})},
+    dispute:{label:"Dispute simulated", method:"POST", path:"/v1/disputes", status:201, event:"dispute.created",
+      resp:() => ({id:randId("dp_"),payment:"pay_8f42c1",amount:8620,currency:"cad",reason:"not_received",evidence_due:"2026-12-24"})},
+    webhook:{label:"Webhook simulated", method:"POST", path:"/v1/webhook_endpoints", status:200, event:"payment.completed",
+      resp:() => ({delivered:true,endpoint:"https://api.loopwork.ai/webhooks/omni",status:200,attempts:1})}
+  };
+  function addEventRow(type, objectId){
+    const id = randId("evt_");
+    eventPayloads[id] = {id, type, data:{object:{id:objectId, simulated:true}}};
+    const tr = document.createElement("tr");
+    tr.dataset.s6Event = id;
+    tr.innerHTML = `<td class="mono">${esc(type)}</td><td class="mono">${esc(objectId)}</td><td>${nowTime()}</td><td><span class="s6-status ok">Delivered</span></td><td class="r"><button type="button" class="s6-small-btn" data-s6-event-detail>Payload</button> <button type="button" class="s6-small-btn" data-s6-replay>Replay</button></td>`;
+    $6("#s6-event-body").prepend(tr);
+  }
+  $$6("[data-s6-simulate]").forEach(btn => btn.addEventListener("click", () => {
+    const def = simDefs[btn.dataset.s6Simulate];
+    const resp = def.resp();
+    const result = $6("#s6-sim-result");
+    result.hidden = false;
+    result.textContent = def.status + " · " + def.method + " " + def.path + "\n" + JSON.stringify(resp,null,2);
+    addLog(def.method, def.path, def.status, 90 + Math.floor(Math.random()*160), {simulated:true}, resp);
+    addEventRow(def.event, resp.id || "pay_8f42c1");
+    simCount += 1;
+    $6("#s6-sim-count").textContent = simCount + (simCount === 1 ? " simulation this session" : " simulations this session");
+    toast(def.label + ". Added to Logs and Events.");
+  }));
+  function resetSandbox(){
+    confirmModal("Reset test data", "Delete test payments, customers and events for Loopwork AI? Live data is untouched.", "Reset sandbox", () => {
+      simCount = 0;
+      $6("#s6-sim-count").textContent = "0 simulations this session";
+      $6("#s6-sim-result").hidden = true;
+      addLog("POST","/v1/sandbox/reset",200,58,{},{reset:true});
+      toast("Sandbox test data reset");
+    });
+  }
+  $6("#s6-reset-sandbox").addEventListener("click", resetSandbox);
+  $6("#s6-reset-settings").addEventListener("click", resetSandbox);
+
+  /* Workbench */
+  const workDefs = {
+    payments:{method:"POST", path:"/v1/payments", needsAmount:true},
+    payment_links:{method:"POST", path:"/v1/payment_links", needsAmount:true},
+    checkout:{method:"POST", path:"/v1/checkout/sessions", needsAmount:true},
+    customers:{method:"POST", path:"/v1/customers", needsAmount:false},
+    usage:{method:"POST", path:"/v1/usage", needsAmount:false},
+    balance:{method:"GET", path:"/v1/balance", needsAmount:false}
+  };
+  function workPathNote(){
+    const def = workDefs[$6("#s6-work-endpoint").value];
+    $6("#s6-work-path").textContent = def.method + " " + def.path + " · " + (env === "live" ? "live" : "sandbox");
+    $6("#s6-work-amount").disabled = !def.needsAmount;
+  }
+  $6("#s6-work-endpoint").addEventListener("change", workPathNote);
+  $6("#s6-work-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const key = $6("#s6-work-endpoint").value;
+    const def = workDefs[key];
+    const amountInput = $6("#s6-work-amount");
+    const amount = parseInt(amountInput.value,10);
+    const customer = $6("#s6-work-customer").value.trim();
+    const idem = $6("#s6-work-idem").value.trim();
+    const err = $6("#s6-work-error");
+    let message = "";
+    if(def.needsAmount && (!amount || amount < 50)) message = "Amount must be at least 50 cents.";
+    else if(!customer) message = "Customer is required for this request.";
+    else if(def.method === "POST" && !idem) message = "Add an idempotency key. Omni honours it for 24 hours.";
+    if(message){
+      err.textContent = message; err.hidden = false;
+      amountInput.setAttribute("aria-invalid", String(!!(def.needsAmount && (!amount || amount < 50))));
+      return;
+    }
+    err.hidden = true;
+    amountInput.removeAttribute("aria-invalid");
+    const currency = $6("#s6-work-currency").value;
+    const req = def.needsAmount ? {amount,currency,customer,idempotency_key:idem} : {customer,idempotency_key:idem};
+    const resp = key === "balance"
+      ? {available:361158,pending:41266,currency:"cad",payout_account:"linked bank account"}
+      : key === "customers"
+        ? {id:customer,email:"billing@loopwork.ai",created:Math.floor(Date.now()/1000)}
+        : key === "usage"
+          ? {id:randId("usage_"),customer,meter:"api_calls",quantity:1200,recorded:true}
+          : {id:randId(key === "payments" ? "pay_" : key === "payment_links" ? "plink_" : "cs_"),amount,currency,status:key === "payments" ? "succeeded" : "open",customer};
+    const status = def.method === "GET" ? 200 : 201;
+    const out = $6("#s6-work-response");
+    out.hidden = false;
+    out.textContent = status + " · " + def.method + " " + def.path + "\n" + JSON.stringify(resp,null,2);
+    addLog(def.method, def.path, status, 80 + Math.floor(Math.random()*180), req, resp);
+    if(key === "payments") addEventRow("payment.completed", resp.id);
+    toast("Request ran. Written to Logs.");
+  });
+
+  /* Team */
+  $6("#s6-invite").addEventListener("click", () => {
+    openModal("Invite developer", `
+      <form class="s6-modal-form" id="s6-invite-form" novalidate>
+        <label>Name<input id="s6-invite-name" type="text" placeholder="Alex Rivera" required></label>
+        <label>Email<input id="s6-invite-email" type="email" placeholder="alex@loopwork.ai" required></label>
+        <label>Role<select id="s6-invite-role"><option>Developer</option><option>Admin</option><option>Viewer</option></select></label>
+        <p class="s6-form-error" id="s6-invite-error" role="alert" hidden></p>
+        <div class="s6-modal-actions"><button type="button" class="s6-small-btn" id="s6-invite-cancel">Cancel</button><button type="submit" class="btn btn-dark btn-sm">Send invite</button></div>
+      </form>`);
+    $6("#s6-invite-cancel").addEventListener("click", closeModal);
+    $6("#s6-invite-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $6("#s6-invite-name");
+      const email = $6("#s6-invite-email");
+      const role = $6("#s6-invite-role").value;
+      const err = $6("#s6-invite-error");
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      if(!name.value.trim() || !emailOk){
+        err.textContent = !name.value.trim() ? "Enter their name." : "Enter a valid email address.";
+        err.hidden = false;
+        name.setAttribute("aria-invalid", String(!name.value.trim()));
+        email.setAttribute("aria-invalid", String(!emailOk));
+        return;
+      }
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${esc(name.value.trim())}</strong><small class="s6-cell-sub">${esc(email.value.trim())}</small></td>
+        <td><select class="s6-role" aria-label="Role for ${esc(name.value.trim())}"><option${role==="Admin"?" selected":""}>Admin</option><option${role==="Developer"?" selected":""}>Developer</option><option${role==="Viewer"?" selected":""}>Viewer</option></select></td>
+        <td><span class="s6-status warn">Invite sent</span></td><td>Never</td>
+        <td class="r"><button type="button" class="s6-small-btn danger" data-s6-remove-member>Remove</button></td>`;
+      $6("#s6-team-body").appendChild(tr);
+      closeModal();
+      toast("Invite sent to " + email.value.trim());
+    });
+  });
+  document.addEventListener("change", e => {
+    if(e.target.classList && e.target.classList.contains("s6-role")){
+      const name = e.target.closest("tr").querySelector("strong").textContent;
+      toast(name + " is now " + e.target.value);
+    }
+  });
+  document.addEventListener("click", e => {
+    const remove = e.target.closest("[data-s6-remove-member]");
+    if(remove){
+      const row = remove.closest("tr");
+      const name = row.querySelector("strong").textContent;
+      confirmModal("Remove member", "Remove <strong>" + esc(name) + "</strong> from Loopwork AI? Their console access ends immediately.", "Remove member", () => {
+        row.remove(); toast(name + " removed");
+      });
+    }
+  });
+
+  /* Settings */
+  $6("#s6-settings-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $6("#s6-account-name").value.trim();
+    if(!name){ toast("Account name cannot be empty"); return; }
+    $6(".s6-account strong").textContent = name;
+    $6("#s6-settings-note").textContent = "Saved · API " + $6("#s6-api-version").value + " · retries " + $6("#s6-retry-window").value;
+    toast("Console settings saved");
+  });
+  $6("#s6-rotate-all").addEventListener("click", () => {
+    confirmModal("Rotate all secret keys", "New test and live secret keys are created now. Old keys keep working for 24 hours. Restricted keys are unchanged.", "Rotate all keys", () => {
+      const keep = env;
+      env = "test"; rollSecret();
+      env = "live"; rollSecret();
+      env = keep;
+      setKey($6("#s6-secret-key"), keyData[env].secMask);
+      toast("All secret keys rotated. Old keys valid for 24 hours.");
+    });
+  });
+
+  /* Overview checklist */
+  function updateChecks(){
+    const boxes = $$6(".s6-check");
+    const done = boxes.filter(b => b.checked).length;
+    $6("#s6-check-count").textContent = done + " of " + boxes.length + " complete";
+  }
+  $$6(".s6-check").forEach(b => b.addEventListener("change", updateChecks));
+
+  /* Init */
+  setKey($6("#s6-pub-key"), keyData.test.pubMask);
+  setKey($6("#s6-secret-key"), keyData.test.secMask);
+  renderLogs();
+  workPathNote();
+  updateChecks();
+})();

@@ -3,20 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni Console (Sample 6)</title>
-<meta name="description" content="Omni Developer Console experiment page: API keys, test requests and logs.">
+<title>Omni Developer Console (Sample 6)</title>
+<meta name="description" content="Omni Developer Console: API keys, webhooks, logs, events, sandbox and workbench for Loopwork AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=63">
+<link rel="stylesheet" href="assets/style.css?v=64">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
-  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
-     letters set tight so they touch and flow into each other, in the brand gradient. */
   .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-  .omni-wordmark.sm{font-size:25px}
-  .omni-wordmark.lg{font-size:47px}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
   .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -28,83 +24,288 @@
     <span class="brand-name">OMNI</span>
     <span class="brand-sub">Console · Sample 6</span>
   </a>
-  <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
-</header>
-<main class="s6-main">
-<section class="view active" id="view-console">
-  <div class="wrap console-wrap">
-    <div class="sec-head left">
-      <span class="eyebrow dark">Omni Developers</span>
-      <h2>Developer Console</h2>
-      <p>Keys, test requests, live logs and webhooks for Loopwork AI, the same console every Omni developer gets.</p>
+  <div class="s6-top-actions">
+    <div class="s6-env" role="group" aria-label="Environment">
+      <button type="button" class="s6-env-btn active" data-s6-env="test" aria-pressed="true">Test</button>
+      <button type="button" class="s6-env-btn" data-s6-env="live" aria-pressed="false">Live</button>
     </div>
+    <a class="btn btn-ghost-dark btn-sm" href="sample-7.html">Documentation</a>
+    <a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a>
+  </div>
+</header>
 
-    <div class="console-shell">
-      <aside class="console-side">
-        <span class="nav-group">Build</span>
-        <button class="console-item active">Quickstart</button>
-        <button class="console-item">Authentication</button>
-        <button class="console-item">Payments</button>
-        <button class="console-item">Subscriptions</button>
-        <button class="console-item">Usage</button>
-        <button class="console-item">Webhooks</button>
-        <button class="console-item">Errors</button>
-        <div class="console-env">
-          <span class="nav-group">Environment</span>
-          <div class="seg"><button class="seg-btn active" data-env="test">Test</button><button class="seg-btn" data-env="live">Live</button></div>
-          <small id="env-label">Test mode · Sandbox keys, no real money moves</small>
-        </div>
-      </aside>
-
-      <div class="console-main">
-        <article class="cpanel">
-          <div class="panel-head"><h3>API keys</h3><small>Keep live keys server-side only</small></div>
-          <div class="key-row"><span class="key-kind">Test</span><code id="test-key">omni_test_4f8c••••••••••••9d21</code><button class="chip-btn" id="copy-test-key">Copy</button></div>
-          <div class="key-row"><span class="key-kind live">Live</span><code id="live-key">omni_live_••••••••••••4e77</code><button class="chip-btn" id="reveal-live-key">Reveal</button></div>
-          <p class="panel-note">Rate limit: 100 requests/second in test, 1,000/second live. Keys roll instantly, with a 24-hour grace window for the old key.</p>
-        </article>
-
-        <article class="cpanel">
-          <div class="panel-head"><h3>Send a test request</h3><small>POST /v1/payments</small></div>
-          <div class="code-card">
-            <pre class="code-body"><code>const payment = await omni.payments.create({
-  amount: 4850, currency: "cad",
-  customer: "cus_loopwork",
-  idempotency_key: "console_test_01",
-});</code></pre>
-          </div>
-          <div class="run-row"><button class="btn btn-grad btn-sm" id="run-test">Run request</button><span class="mono-note">Runs against the sandbox. Watch the log below.</span></div>
-          <pre class="resp" id="test-response" hidden></pre>
-        </article>
-
-        <article class="cpanel">
-          <div class="panel-head"><h3>Recent API requests</h3><span class="mono-note">Streaming from the sandbox</span></div>
-          <table class="tx-table"><thead><tr><th>Time</th><th>Method</th><th>Endpoint</th><th>Status</th><th class="r">Latency</th></tr></thead>
-          <tbody id="api-log-body">
-            <tr><td>10:42:08</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/usage</td><td><span class="status ok">200</span></td><td class="r">96 ms</td></tr>
-            <tr><td>10:41:52</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/payments</td><td><span class="status ok">200</span></td><td class="r">182 ms</td></tr>
-            <tr><td>10:40:31</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/subscriptions</td><td><span class="status ok">201</span></td><td class="r">240 ms</td></tr>
-            <tr><td>10:39:17</td><td><span class="pay-tag">POST</span></td><td class="mono">/v1/payments</td><td><span class="status warn">402</span></td><td class="r">151 ms</td></tr>
-            <tr><td>10:38:03</td><td><span class="pay-tag">GET</span></td><td class="mono">/v1/invoices/inv_2214</td><td><span class="status ok">200</span></td><td class="r">74 ms</td></tr>
-          </tbody></table>
-        </article>
-
-        <article class="cpanel">
-          <div class="panel-head"><h3>Webhook endpoints</h3><small>Signed with your endpoint secret</small></div>
-          <div class="hook-row"><div><strong class="mono">https://api.loopwork.ai/webhooks/omni</strong><small>payment.completed · subscription.updated · usage.recorded</small></div><span class="status ok">Delivered</span></div>
-          <div class="hook-row"><div><strong class="mono">https://staging.loopwork.ai/hooks/omni</strong><small>payment.failed · invoice.finalized</small></div><span class="status warn">Retrying</span></div>
-          <p class="panel-note">Failed deliveries retry for 72 hours with backoff. Alfie flags endpoints that keep failing before your customers notice.</p>
-        </article>
+<main class="s6-main">
+  <div class="s6-shell">
+    <aside class="s6-side" id="s6-side" aria-label="Console navigation">
+      <div class="s6-account">
+        <span class="s6-avatar" aria-hidden="true">L</span>
+        <div><strong>Loopwork AI</strong><small id="s6-env-note">Test mode · Sandbox keys, no real money moves</small></div>
       </div>
+      <nav class="s6-nav">
+        <span class="s6-nav-group">Console</span>
+        <button type="button" class="s6-nav-item active" data-s6-nav="overview">Overview</button>
+        <button type="button" class="s6-nav-item" data-s6-nav="keys">API keys</button>
+        <button type="button" class="s6-nav-item" data-s6-nav="webhooks">Webhooks <span class="s6-badge" id="s6-hook-badge">1 retrying</span></button>
+        <button type="button" class="s6-nav-item" data-s6-nav="logs">Logs</button>
+        <button type="button" class="s6-nav-item" data-s6-nav="events">Events</button>
+        <span class="s6-nav-group">Build</span>
+        <button type="button" class="s6-nav-item" data-s6-nav="sandbox">Sandbox</button>
+        <button type="button" class="s6-nav-item" data-s6-nav="workbench">Workbench</button>
+        <span class="s6-nav-group">Account</span>
+        <button type="button" class="s6-nav-item" data-s6-nav="team">Team &amp; access</button>
+        <button type="button" class="s6-nav-item" data-s6-nav="settings">Settings</button>
+      </nav>
+      <div class="s6-side-card">
+        <strong>Need the reference?</strong>
+        <p>Endpoints, code samples and error codes live in the public documentation.</p>
+        <a class="btn btn-dark btn-sm" href="sample-7.html">Open Documentation · Sample 7</a>
+      </div>
+    </aside>
+
+    <div class="s6-content">
+      <button type="button" class="btn btn-ghost-dark btn-sm s6-nav-toggle" id="s6-nav-toggle" aria-expanded="false" aria-controls="s6-side">Console menu</button>
+
+      <!-- Overview -->
+      <section class="s6-screen active" data-s6-screen="overview" aria-labelledby="s6-overview-title">
+        <div class="s6-head">
+          <div><span class="eyebrow dark">Omni Developers</span><h2 id="s6-overview-title">Developer Console</h2>
+          <p>API health, keys, webhooks, logs and sandbox tools for Loopwork AI. Omni is for all businesses, payouts go to any linked bank account.</p></div>
+          <div class="s6-head-actions"><button type="button" class="btn btn-ghost-dark btn-sm" data-s6-goto="sandbox">Open sandbox</button><button type="button" class="btn btn-dark btn-sm" data-s6-goto="workbench">Run a request</button></div>
+        </div>
+        <div class="s6-stats">
+          <article class="s6-stat"><span>API status</span><strong id="s6-health">Operational</strong><small>All regions · checked just now</small></article>
+          <article class="s6-stat"><span>Requests today</span><strong data-s6-stat="requests">18,442</strong><small data-s6-stat-note="requests">Test mode traffic</small></article>
+          <article class="s6-stat"><span>Success rate</span><strong data-s6-stat="success">99.2%</strong><small>Last 24 hours</small></article>
+          <article class="s6-stat"><span>Median latency</span><strong data-s6-stat="latency">164 ms</strong><small>p95 <span data-s6-stat="p95">412 ms</span></small></article>
+        </div>
+        <div class="s6-grid2">
+          <article class="s6-card">
+            <div class="s6-card-head"><h3>Recent errors</h3><button type="button" class="s6-link" data-s6-goto="logs">View logs</button></div>
+            <div class="s6-rows" id="s6-errors">
+              <div class="s6-row"><span class="s6-status warn">402</span><div><strong>payment.failed</strong><small>Card declined · POST /v1/payments · 10:39</small></div><button type="button" class="s6-small-btn" data-s6-log-detail="log_402">Inspect</button></div>
+              <div class="s6-row"><span class="s6-status warn">429</span><div><strong>rate_limited</strong><small>Test limit 100 requests/second · POST /v1/usage · 09:58</small></div><button type="button" class="s6-small-btn" data-s6-log-detail="log_429">Inspect</button></div>
+              <div class="s6-row"><span class="s6-status bad">500</span><div><strong>webhook delivery failed</strong><small>staging endpoint timed out · retrying with backoff</small></div><button type="button" class="s6-small-btn" data-s6-goto="webhooks">Fix</button></div>
+            </div>
+          </article>
+          <article class="s6-card">
+            <div class="s6-card-head"><h3>Quickstart</h3><a class="s6-link" href="sample-7.html#getting-started">Docs</a></div>
+            <ol class="s6-steps">
+              <li><strong>Copy your test key</strong><span>Use omni_test_ keys until you are ready. Test mode never moves real money.</span><button type="button" class="s6-small-btn" data-s6-goto="keys">Get keys</button></li>
+              <li><strong>Create a payment</strong><span>POST /v1/payments with an idempotency key on every create.</span><button type="button" class="s6-small-btn" data-s6-goto="workbench">Try it</button></li>
+              <li><strong>Listen for webhooks</strong><span>Verify the signature, then fulfil on payment.completed.</span><button type="button" class="s6-small-btn" data-s6-goto="webhooks">Add endpoint</button></li>
+            </ol>
+          </article>
+        </div>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>Integration checklist</h3><span class="s6-muted" id="s6-check-count">2 of 5 complete</span></div>
+          <div class="s6-checks">
+            <label><input type="checkbox" class="s6-check" checked> Test key copied</label>
+            <label><input type="checkbox" class="s6-check" checked> First test payment succeeded</label>
+            <label><input type="checkbox" class="s6-check"> Webhook signature verified</label>
+            <label><input type="checkbox" class="s6-check"> Idempotency keys on creates</label>
+            <label><input type="checkbox" class="s6-check"> Live keys stored server-side only</label>
+          </div>
+        </article>
+      </section>
+
+      <!-- API keys -->
+      <section class="s6-screen" data-s6-screen="keys" aria-labelledby="s6-keys-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / API keys</span><h2 id="s6-keys-title">API keys</h2><p>Publishable keys identify your account in the browser. Secret keys stay server-side only. Keys roll instantly, with a 24-hour grace window for the old key.</p></div>
+        <button type="button" class="btn btn-dark btn-sm" id="s6-new-restricted">Create restricted key</button></div>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>Standard keys</h3><span class="s6-muted" data-s6-env-label>Test mode</span></div>
+          <div class="s6-key-row"><div><strong>Publishable key</strong><small>Safe in client code · <span data-s6-env-label>Test mode</span></small></div><code id="s6-pub-key">omni_pk_test_8Kd2••••••••••••51aa</code><span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-copy="s6-pub-key">Copy</button><button type="button" class="s6-small-btn" data-s6-reveal="s6-pub-key">Reveal</button></span></div>
+          <div class="s6-key-row"><div><strong>Secret key</strong><small>Server-side only · never ship in an app or browser</small></div><code id="s6-secret-key">omni_test_4f8c••••••••••••9d21</code><span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-copy="s6-secret-key">Copy</button><button type="button" class="s6-small-btn" data-s6-reveal="s6-secret-key">Reveal</button><button type="button" class="s6-small-btn danger" id="s6-roll-key">Roll key</button></span></div>
+          <p class="s6-note">Rate limits: 100 requests/second in test, 1,000/second live. Rolling creates a new secret and keeps the old one valid for 24 hours.</p>
+        </article>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>Restricted keys</h3><span class="s6-muted">Least privilege for services and teammates</span></div>
+          <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Name</th><th>Key</th><th>Permissions</th><th>Last used</th><th></th></tr></thead>
+          <tbody id="s6-restricted-body">
+            <tr><td><strong>Usage reporter</strong></td><td class="mono">omni_rk_test_••••7c2e</td><td>usage:write, payments:read</td><td>10:42 today</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-revoke>Revoke</button></td></tr>
+            <tr><td><strong>Support read-only</strong></td><td class="mono">omni_rk_test_••••b91d</td><td>payments:read, customers:read, disputes:read</td><td>Yesterday</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-revoke>Revoke</button></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <!-- Webhooks -->
+      <section class="s6-screen" data-s6-screen="webhooks" aria-labelledby="s6-hooks-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Webhooks</span><h2 id="s6-hooks-title">Webhooks</h2><p>Signed event deliveries to your server. Failed deliveries retry for 72 hours with backoff. Verify the signature before you fulfil.</p></div>
+        <button type="button" class="btn btn-dark btn-sm" id="s6-add-endpoint">Add endpoint</button></div>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>Endpoints</h3><span class="s6-muted" data-s6-env-label>Test mode</span></div>
+          <div id="s6-endpoints">
+            <div class="s6-endpoint" data-s6-endpoint>
+              <div class="s6-endpoint-main"><strong class="mono">https://api.loopwork.ai/webhooks/omni</strong><small>payment.completed · subscription.updated · usage.recorded</small></div>
+              <span class="s6-status ok" data-s6-endpoint-status>Delivered</span>
+              <span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-secret>Signing secret</button><button type="button" class="s6-small-btn" data-s6-disable>Disable</button></span>
+            </div>
+            <div class="s6-endpoint" data-s6-endpoint>
+              <div class="s6-endpoint-main"><strong class="mono">https://staging.loopwork.ai/hooks/omni</strong><small>payment.failed · invoice.finalized</small></div>
+              <span class="s6-status warn" data-s6-endpoint-status>Retrying</span>
+              <span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-secret>Signing secret</button><button type="button" class="s6-small-btn" data-s6-disable>Disable</button></span>
+            </div>
+          </div>
+          <div class="s6-secret-box" id="s6-secret-box" hidden>
+            <div><strong>Endpoint signing secret</strong><small>Verify the Omni-Signature header with this secret. Keep it server-side.</small></div>
+            <code id="s6-signing-secret">whsec_••••••••••••••••3f8a</code>
+            <span class="s6-key-actions"><button type="button" class="s6-small-btn" data-s6-copy="s6-signing-secret">Copy</button><button type="button" class="s6-small-btn" data-s6-reveal="s6-signing-secret">Reveal</button></span>
+          </div>
+        </article>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>Recent deliveries</h3><span class="s6-muted">Newest first</span></div>
+          <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Event</th><th>Endpoint</th><th>Status</th><th>Attempts</th><th>Time</th><th></th></tr></thead>
+          <tbody id="s6-deliveries">
+            <tr data-s6-delivery="del_1"><td class="mono">payment.completed</td><td class="mono">api.loopwork.ai</td><td><span class="s6-status ok">200</span></td><td data-s6-attempts>1</td><td>10:42:09</td><td class="r"><button type="button" class="s6-small-btn" data-s6-delivery-detail>Detail</button> <button type="button" class="s6-small-btn" data-s6-resend>Resend</button></td></tr>
+            <tr data-s6-delivery="del_2"><td class="mono">invoice.finalized</td><td class="mono">staging.loopwork.ai</td><td><span class="s6-status warn">Timeout</span></td><td data-s6-attempts>3</td><td>10:31:44</td><td class="r"><button type="button" class="s6-small-btn" data-s6-delivery-detail>Detail</button> <button type="button" class="s6-small-btn" data-s6-resend>Resend</button></td></tr>
+            <tr data-s6-delivery="del_3"><td class="mono">usage.recorded</td><td class="mono">api.loopwork.ai</td><td><span class="s6-status ok">200</span></td><td data-s6-attempts>1</td><td>10:42:08</td><td class="r"><button type="button" class="s6-small-btn" data-s6-delivery-detail>Detail</button> <button type="button" class="s6-small-btn" data-s6-resend>Resend</button></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <!-- Logs -->
+      <section class="s6-screen" data-s6-screen="logs" aria-labelledby="s6-logs-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Logs</span><h2 id="s6-logs-title">API logs</h2><p>Every request with method, endpoint, status and latency. Select a row for the full request and response.</p></div></div>
+        <article class="s6-card">
+          <form class="s6-filters" id="s6-log-filters">
+            <label>Method<select id="s6-log-method"><option value="">All methods</option><option>GET</option><option>POST</option></select></label>
+            <label>Status<select id="s6-log-status"><option value="">All statuses</option><option value="ok">2xx success</option><option value="warn">4xx client</option><option value="bad">5xx Omni</option></select></label>
+            <label class="s6-grow">Search endpoint<input id="s6-log-search" type="search" placeholder="/v1/payments"></label>
+            <button type="button" class="s6-small-btn" id="s6-log-clear">Clear filters</button>
+          </form>
+          <p class="s6-muted" id="s6-log-count" aria-live="polite"></p>
+          <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Time</th><th>Method</th><th>Endpoint</th><th>Status</th><th class="r">Latency</th><th></th></tr></thead>
+          <tbody id="s6-log-body"></tbody></table></div>
+        </article>
+      </section>
+
+      <!-- Events -->
+      <section class="s6-screen" data-s6-screen="events" aria-labelledby="s6-events-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Events</span><h2 id="s6-events-title">Events</h2><p>The event stream behind your webhooks. Inspect a payload or replay an event to your endpoints.</p></div></div>
+        <article class="s6-card">
+          <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Event</th><th>Object</th><th>Created</th><th>Delivery</th><th></th></tr></thead>
+          <tbody id="s6-event-body">
+            <tr data-s6-event="evt_1"><td class="mono">payment.completed</td><td class="mono">pay_8f42c1</td><td>10:42:09</td><td><span class="s6-status ok">Delivered</span></td><td class="r"><button type="button" class="s6-small-btn" data-s6-event-detail>Payload</button> <button type="button" class="s6-small-btn" data-s6-replay>Replay</button></td></tr>
+            <tr data-s6-event="evt_2"><td class="mono">payment.failed</td><td class="mono">pay_91bd07</td><td>10:39:17</td><td><span class="s6-status ok">Delivered</span></td><td class="r"><button type="button" class="s6-small-btn" data-s6-event-detail>Payload</button> <button type="button" class="s6-small-btn" data-s6-replay>Replay</button></td></tr>
+            <tr data-s6-event="evt_3"><td class="mono">subscription.updated</td><td class="mono">sub_4c91aa</td><td>10:40:31</td><td><span class="s6-status ok">Delivered</span></td><td class="r"><button type="button" class="s6-small-btn" data-s6-event-detail>Payload</button> <button type="button" class="s6-small-btn" data-s6-replay>Replay</button></td></tr>
+            <tr data-s6-event="evt_4"><td class="mono">dispute.created</td><td class="mono">dp_77e201</td><td>09:12:03</td><td><span class="s6-status warn">Retrying</span></td><td class="r"><button type="button" class="s6-small-btn" data-s6-event-detail>Payload</button> <button type="button" class="s6-small-btn" data-s6-replay>Replay</button></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <!-- Sandbox -->
+      <section class="s6-screen" data-s6-screen="sandbox" aria-labelledby="s6-sandbox-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Sandbox</span><h2 id="s6-sandbox-title">Sandbox</h2><p>Test data and simulations. Nothing here moves real money, and every simulation lands in Logs, Events and Webhooks.</p></div>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="s6-reset-sandbox">Reset test data</button></div>
+        <div class="s6-grid2">
+          <article class="s6-card">
+            <div class="s6-card-head"><h3>Test payment methods</h3></div>
+            <div class="s6-rows">
+              <div class="s6-row"><div><strong class="mono">4242 4242 4242 4242</strong><small>Visa · succeeds · any future expiry, any CVC</small></div><button type="button" class="s6-small-btn" data-s6-copy-text="4242424242424242">Copy</button></div>
+              <div class="s6-row"><div><strong class="mono">4000 0000 0000 0002</strong><small>Visa · declined, card_declined</small></div><button type="button" class="s6-small-btn" data-s6-copy-text="4000000000000002">Copy</button></div>
+              <div class="s6-row"><div><strong class="mono">4000 0000 0000 9995</strong><small>Visa · declined, insufficient_funds</small></div><button type="button" class="s6-small-btn" data-s6-copy-text="4000000000009995">Copy</button></div>
+              <div class="s6-row"><div><strong>RenPay test wallet</strong><small>renpay_test_loopwork · QR settles instantly at 1.5% flat</small></div><button type="button" class="s6-small-btn" data-s6-copy-text="renpay_test_loopwork">Copy</button></div>
+            </div>
+          </article>
+          <article class="s6-card">
+            <div class="s6-card-head"><h3>Simulate</h3><span class="s6-muted" id="s6-sim-count">0 simulations this session</span></div>
+            <div class="s6-sim-grid">
+              <button type="button" class="s6-sim" data-s6-simulate="payment"><strong>Payment</strong><span>POST /v1/payments succeeds</span></button>
+              <button type="button" class="s6-sim" data-s6-simulate="refund"><strong>Refund</strong><span>Full refund on pay_8f42c1</span></button>
+              <button type="button" class="s6-sim" data-s6-simulate="dispute"><strong>Dispute</strong><span>Chargeback opened, evidence due</span></button>
+              <button type="button" class="s6-sim" data-s6-simulate="webhook"><strong>Webhook</strong><span>payment.completed delivery</span></button>
+            </div>
+            <pre class="s6-json" id="s6-sim-result" hidden></pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- Workbench -->
+      <section class="s6-screen" data-s6-screen="workbench" aria-labelledby="s6-work-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Workbench</span><h2 id="s6-work-title">Workbench</h2><p>Run API requests against the sandbox. Every run is written to Logs with its latency.</p></div>
+        <a class="btn btn-ghost-dark btn-sm" href="sample-7.html#payments">Endpoint reference</a></div>
+        <article class="s6-card">
+          <form id="s6-work-form" novalidate>
+            <div class="s6-form-grid">
+              <label class="s6-span2">Endpoint
+                <select id="s6-work-endpoint">
+                  <option value="payments">POST /v1/payments · Create payment</option>
+                  <option value="payment_links">POST /v1/payment_links · Create payment link</option>
+                  <option value="checkout">POST /v1/checkout/sessions · Create checkout session</option>
+                  <option value="customers">POST /v1/customers · Create customer</option>
+                  <option value="usage">POST /v1/usage · Record usage</option>
+                  <option value="balance">GET /v1/balance · Retrieve balance</option>
+                </select></label>
+              <label>Amount (cents)<input id="s6-work-amount" type="number" min="50" step="1" value="4850"></label>
+              <label>Currency<select id="s6-work-currency"><option value="cad">cad</option><option value="usd">usd</option></select></label>
+              <label>Customer<input id="s6-work-customer" type="text" value="cus_loopwork"></label>
+              <label>Idempotency key<input id="s6-work-idem" type="text" value="console_test_01"></label>
+            </div>
+            <p class="s6-form-error" id="s6-work-error" role="alert" hidden></p>
+            <div class="s6-actions"><span class="mono-note" id="s6-work-path">POST /v1/payments · sandbox</span><button type="submit" class="btn btn-dark btn-sm">Run request</button></div>
+          </form>
+          <pre class="s6-json" id="s6-work-response" hidden></pre>
+        </article>
+      </section>
+
+      <!-- Team -->
+      <section class="s6-screen" data-s6-screen="team" aria-labelledby="s6-team-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Team &amp; access</span><h2 id="s6-team-title">Team &amp; access</h2><p>Who can see keys, webhooks and logs. Admins manage access, Developers build, Viewers read.</p></div>
+        <button type="button" class="btn btn-dark btn-sm" id="s6-invite">Invite developer</button></div>
+        <article class="s6-card">
+          <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Last active</th><th></th></tr></thead>
+          <tbody id="s6-team-body">
+            <tr><td><strong>Jordan Kim</strong><small class="s6-cell-sub">jordan@loopwork.ai</small></td><td><select class="s6-role" aria-label="Role for Jordan Kim"><option selected>Admin</option><option>Developer</option><option>Viewer</option></select></td><td><span class="s6-status ok">Active</span></td><td>Just now</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-remove-member>Remove</button></td></tr>
+            <tr><td><strong>Priya Nair</strong><small class="s6-cell-sub">priya@loopwork.ai</small></td><td><select class="s6-role" aria-label="Role for Priya Nair"><option>Admin</option><option selected>Developer</option><option>Viewer</option></select></td><td><span class="s6-status ok">Active</span></td><td>10:18 today</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-remove-member>Remove</button></td></tr>
+            <tr><td><strong>Marcus Lee</strong><small class="s6-cell-sub">marcus@loopwork.ai</small></td><td><select class="s6-role" aria-label="Role for Marcus Lee"><option>Admin</option><option>Developer</option><option selected>Viewer</option></select></td><td><span class="s6-status warn">Invite sent</span></td><td>Never</td><td class="r"><button type="button" class="s6-small-btn danger" data-s6-remove-member>Remove</button></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <!-- Settings -->
+      <section class="s6-screen" data-s6-screen="settings" aria-labelledby="s6-settings-title" hidden>
+        <div class="s6-head"><div><span class="s6-crumb">Console / Settings</span><h2 id="s6-settings-title">Settings</h2><p>Account, API version and limits for Loopwork AI.</p></div></div>
+        <article class="s6-card">
+          <div class="s6-card-head"><h3>API settings</h3></div>
+          <form id="s6-settings-form">
+            <div class="s6-form-grid">
+              <label>Account name<input id="s6-account-name" type="text" value="Loopwork AI" required></label>
+              <label>API version<select id="s6-api-version"><option selected>2026-12-01</option><option>2026-09-01</option><option>2026-06-01</option></select></label>
+              <label>Webhook retries<select id="s6-retry-window"><option selected>72 hours with backoff</option><option>24 hours with backoff</option><option>7 days with backoff</option></select></label>
+              <label>Error alerts<select id="s6-alerts"><option selected>Admins and Developers</option><option>Admins only</option><option>Off</option></select></label>
+            </div>
+            <p class="s6-note">Rate limits: 100 requests/second in test, 1,000/second live. Idempotency keys are honoured for 24 hours on every create.</p>
+            <div class="s6-actions"><span class="s6-muted" id="s6-settings-note">Changes apply to test and live.</span><button type="submit" class="btn btn-dark btn-sm">Save settings</button></div>
+          </form>
+        </article>
+        <article class="s6-card s6-danger">
+          <div class="s6-card-head"><h3>Danger zone</h3></div>
+          <div class="s6-row"><div><strong>Rotate all secret keys</strong><small>New test and live secrets, old keys valid for 24 hours. Restricted keys keep working.</small></div><button type="button" class="s6-small-btn danger" id="s6-rotate-all">Rotate all keys</button></div>
+          <div class="s6-row"><div><strong>Reset sandbox data</strong><small>Deletes test payments, customers and events. Live data is untouched.</small></div><button type="button" class="s6-small-btn danger" id="s6-reset-settings">Reset sandbox</button></div>
+        </article>
+      </section>
+
+      <footer class="s6-footer">
+        <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+        <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+      </footer>
     </div>
   </div>
-</section>
-<footer class="s6-footer">
-  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
-  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
-</footer>
 </main>
 
-<script src="assets/app.js?v=63"></script>
+<!-- Modals and drawer -->
+<div class="s6-modal-backdrop" id="s6-modal-backdrop" hidden>
+  <div class="s6-modal" role="dialog" aria-modal="true" aria-labelledby="s6-modal-title">
+    <div class="s6-modal-head"><h3 id="s6-modal-title">Dialog</h3><button type="button" class="s6-icon-btn" id="s6-modal-close" aria-label="Close dialog">×</button></div>
+    <div id="s6-modal-body"></div>
+  </div>
+</div>
+<aside class="s6-drawer" id="s6-drawer" aria-label="Detail panel" hidden>
+  <div class="s6-modal-head"><h3 id="s6-drawer-title">Detail</h3><button type="button" class="s6-icon-btn" id="s6-drawer-close" aria-label="Close detail panel">×</button></div>
+  <div id="s6-drawer-body"></div>
+</aside>
+<div class="s6-toast" id="s6-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.js?v=64"></script>
 </body>
 </html>

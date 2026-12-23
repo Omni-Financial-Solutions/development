@@ -80,3 +80,19 @@ notes. Consistent positioning: Omni for all businesses, no Renda
 account assumed, licensed partners handle processing/PCI, RenPay
 1.5% flat, published rates. Footer Sample 7 links on main, Omni
 Marketing, and the dashboard experiment row. Assets ?v=63.
+
+PENDING 2026-12-22, Sample 6 only: developer console built out
+properly. Nine side-nav screens (Overview with API health, requests,
+success rate, latency and recent errors; API keys with publishable
+and secret reveal/copy, roll with confirm, restricted key create and
+revoke; Webhooks with add-endpoint flow, signing secret, deliveries,
+detail, resend and disable; Logs with method/status/search filters
+and request detail; Events with payload and replay; Sandbox with
+test methods and simulate payment/refund/dispute/webhook plus reset;
+Workbench explorer that runs requests into Logs; Team & access with
+invite, role change and remove; Settings with API version, retry
+window, alerts, rotate-all and sandbox reset). Test/Live toggle
+drives keys, stats and labels. Full-screen fluid layout, single
+logo, legal footer, Documentation Sample 7 cross-link. Markup only
+in sample-6.html, CSS body.sample-6 scoped s6-, JS guarded by
+[data-s6-nav]. Assets ?v=64.
