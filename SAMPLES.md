@@ -1,9 +1,10 @@
-# Samples 3 to 6: experiment copies of Terminal, Checkout, Billing, Console
+# Samples 3 to 7: experiment copies of Terminal, Checkout, Billing, Console, Documentation
 
 Created 2026-12-21 per user: create Sample 3, 4, 5 and 6 in the
 footer, for Terminal, Checkout, Billing and Console respectively.
-Each is a standalone page duplicating that one view from `index.html`,
-no marketing and no top view switcher. Small topbar: omni wordmark,
+Sample 7 added 2026-12-22: the public Documentation page, distinct
+from the private Console (Sample 6). Each is a standalone page, no
+marketing and no top view switcher. Small topbar: omni wordmark,
 "<View> · Sample N" label, Back to main. Legal footer strip at the
 bottom of each page, same copy as Omni Dashboard (business):
 subsidiary line plus licensed partners / PCI line.
@@ -14,8 +15,9 @@ subsidiary line plus licensed partners / PCI line.
 | Sample 4 | `sample-4.html` | Checkout view | Summary, Apple Pay, RenPay, card form, success |
 | Sample 5 | `sample-5.html` | Billing view | Loopwork AI, Alfie rail + drawer; nav sub-screens added (see below) |
 | Sample 6 | `sample-6.html` | Console view | Docs nav, Test/Live, API keys copy/reveal, test request JSON + log |
+| Sample 7 | `sample-7.html` | New: public Documentation | 15 sections, search, code tabs curl/Node/Python + copy, endpoint tables, JSON examples |
 
-Footer Company column links Sample 3 to 6 on `index.html` and
+Footer Company column links Sample 3 to 7 on `index.html` and
 `sample-1.html` (Omni Marketing), next to Omni Marketing and
 Omni Dashboard (business). The dashboard (`sample-2.html`) carries
 an experiment links row above its legal footer strip.
@@ -25,7 +27,7 @@ an experiment links row above its legal footer strip.
 Each sample is a test copy of its view. New ideas for that surface
 are built and judged there first. The main build (`index.html`)
 stays untouched until a change is explicitly approved for promotion.
-This file is the decision record for Samples 3 to 6; Sample 1 and
+This file is the decision record for Samples 3 to 7; Sample 1 and
 Sample 2 keep their own logs (`SAMPLE1.md`, `SAMPLE2.md`).
 
 ## Code separation rules (so nothing tangles)
@@ -36,12 +38,12 @@ Sample 2 keep their own logs (`SAMPLE1.md`, `SAMPLE2.md`).
 2. Experiment CSS lives in one clearly marked section at the end of
    `assets/style.css`, every rule scoped under `body.sample-N`.
 3. Experiment JS in `assets/app.js` is guarded by markup presence
-   (Sample 5 sub-screens run only when `[data-s5-link]` exists), so
+   (Sample 5 sub-screens run only when `[data-s5-link]` exists, Sample 7 docs only when `[data-s7-nav]` exists), so
    main behaviour is unchanged. Shared view JS (Terminal POS,
    Checkout, Console, Alfie rail/drawer) was already guarded.
 4. Shared assets are versioned (`assets/style.css?v=NN`,
    `assets/app.js?v=NN`); bump the version in ALL files (index,
-   sample-1 to sample-6) on every deploy.
+   sample-1 to sample-7) on every deploy.
 5. Sample classes are prefixed `sN-` so they are easy to find,
    audit and remove.
 
@@ -66,3 +68,15 @@ each one a real screen with content reconciled to the Loopwork AI
 demo numbers (MRR $48,290, 1,284 subscriptions, $18,940 usage,
 $1,940 of $2,314 recovered), heading updates per screen, "New plan"
 opens Plans, and Developer Console links to Sample 6. Assets ?v=62.
+
+PENDING 2026-12-22, Sample 7: public Documentation page, distinct
+from the Console. Left nav with 15 sections (Getting started,
+Authentication, Payments, Payment Links, Checkout, Terminals/POS,
+RenPay QR, Payouts, Billing/Subscriptions, Customers, Disputes,
+Webhooks, Errors, Sandbox/Test mode, Changelog), working search
+filter, each section its own panel with endpoint table, code tabs
+(curl/Node/Python) with copy buttons, JSON response example, and
+notes. Consistent positioning: Omni for all businesses, no Renda
+account assumed, licensed partners handle processing/PCI, RenPay
+1.5% flat, published rates. Footer Sample 7 links on main, Omni
+Marketing, and the dashboard experiment row. Assets ?v=63.

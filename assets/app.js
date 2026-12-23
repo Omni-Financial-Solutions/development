@@ -1545,3 +1545,85 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); show(l.dataset.s5Link); }));
   $$("[data-s5-goto]").forEach(b => b.addEventListener("click", () => show(b.dataset.s5Goto)));
 })();
+
+/* ---------- Sample 7 documentation (guarded: Sample 7 markup only) ---------- */
+(function(){
+  const navItems = $$("[data-s7-nav]");
+  if(!navItems.length) return;
+  const panels = $$("[data-s7-panel]");
+  const side = $("#s7-nav");
+  const toggle = $("#s7-nav-toggle");
+  const search = $("#s7-search");
+  const note = $("#s7-search-note");
+  function show(id, push){
+    let found = false;
+    navItems.forEach(item => {
+      const on = item.dataset.s7Nav === id;
+      item.classList.toggle("active", on);
+      if(on) found = true;
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.s7Panel !== id; });
+    if(found && push !== false){
+      try{ history.replaceState(null, "", "#" + id); }catch(e){}
+    }
+    if(side && window.innerWidth <= 960){
+      side.classList.remove("open");
+      if(toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+    return found;
+  }
+  navItems.forEach(item => item.addEventListener("click", () => show(item.dataset.s7Nav)));
+  if(toggle && side){
+    toggle.addEventListener("click", () => {
+      const open = side.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  if(search){
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      navItems.forEach(item => {
+        const match = !q || item.dataset.s7Search.includes(q) || item.textContent.toLowerCase().includes(q);
+        item.hidden = !match;
+        if(match) visible += 1;
+      });
+      $$(".s7-nav-group").forEach(group => { group.hidden = !!q; });
+      if(note) note.textContent = q ? (visible ? visible + (visible === 1 ? " section matches" : " sections match") : "No sections match. Try payments, webhooks, or errors.") : "";
+    });
+    search.addEventListener("keydown", e => {
+      if(e.key !== "Enter") return;
+      const first = navItems.find(item => !item.hidden);
+      if(first) show(first.dataset.s7Nav);
+    });
+  }
+  $$(".s7-code-card").forEach(card => {
+    const tabs = $$("[data-s7-tab]", card);
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.toggle("active", t === tab));
+      $$("[data-s7-code]", card).forEach(code => {
+        if(code.dataset.s7Code !== "json") code.hidden = code.dataset.s7Code !== tab.dataset.s7Tab;
+      });
+    }));
+  });
+  $$("[data-s7-copy]").forEach(btn => btn.addEventListener("click", async () => {
+    const card = btn.closest(".s7-code-card");
+    const code = card ? $$("[data-s7-code]", card).find(el => !el.hidden) : null;
+    if(!code) return;
+    const text = code.innerText.trim();
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    const original = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = original; }, 1500);
+  }));
+  const start = (location.hash || "").replace("#", "");
+  if(start) show(start, false);
+})();
