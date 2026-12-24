@@ -2073,3 +2073,29 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   workPathNote();
   updateChecks();
 })();
+
+/* Bright/dark switcher (Dashboard, Billing, Console, Documentation).
+   Guarded by toggle presence; choice shared via localStorage. */
+(function(){
+  var btn=document.querySelector("[data-theme-toggle]");
+  if(!btn) return;
+  function sync(){
+    var dark=document.documentElement.dataset.theme==="dark";
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.setAttribute("aria-label",dark?"Switch to bright theme":"Switch to dark theme");
+  }
+  sync();
+  btn.addEventListener("click",function(){
+    var dark=document.documentElement.dataset.theme!=="dark";
+    if(dark){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}
+    else{delete document.documentElement.dataset.theme;document.documentElement.style.colorScheme="";}
+    try{localStorage.setItem("omni-theme",dark?"dark":"bright");}catch(e){}
+    sync();
+  });
+  window.addEventListener("storage",function(e){
+    if(e.key!=="omni-theme") return;
+    if(e.newValue==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}
+    else{delete document.documentElement.dataset.theme;document.documentElement.style.colorScheme="";}
+    sync();
+  });
+})();

@@ -102,3 +102,9 @@ old switcher views/subpages removed; Samples 2 to 7 are now the
 mains for their surfaces, reached from the footer. Former home hero
 and side-by-side hardware section archived under Sample 4 Checkout.
 Assets ?v=65.
+
+BRIGHT/DARK 2026-12-24: sun/moon theme switcher in the topbar of
+Dashboard (sample-2), Billing (sample-5), Console (sample-6) and
+Documentation (sample-7) only. Default bright, choice shared across
+the four pages via localStorage "omni-theme", applied before first
+paint. Home, Terminal and Checkout unchanged. Assets ?v=66.
