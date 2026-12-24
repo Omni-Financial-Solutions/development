@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=64">
+<link rel="stylesheet" href="assets/style.css?v=65">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -86,12 +86,124 @@
     </div>
   </div>
 </section>
+
+<!-- Design reference archive: sections kept from the former main home page
+     at the user's direction (2026-12-24) for possible reuse. -->
+<section class="s4-archive" aria-label="Design reference archive">
+  <div class="wrap s4-archive-head">
+    <span class="eyebrow dark">Design reference</span>
+    <h2>Kept from the former home page</h2>
+    <p>Two sections preserved for reuse: the first hero and the side-by-side hardware section.</p>
+  </div>
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot-live"></span> Payments, powered by Alfie</span>
+        <h1>Take the payment.<br>Omni runs<br><em>everything after it.</em></h1>
+        <p class="hero-lede">Terminals, online checkout and APIs for every way your customers pay, with Alfie reconciling the sale, setting tax aside and moving the money to your Renda account. Automatically.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-grad btn-lg" href="sample-3.html">Try the terminal</a>
+          <a class="btn btn-ghost-light btn-lg" href="sample-2.html">See the dashboard</a>
+        </div>
+        <div class="hero-proof">
+          <div><strong>2.4% + 15¢</strong><span>in-person, no monthly fee</span></div>
+          <div><strong>Next day</strong><span>payouts to Renda</span></div>
+          <div><strong>4.9 / 5</strong><span>from early sellers</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&auto=format&fit=crop" alt="A customer paying at a café counter">
+        <div class="float-card fc-sale">
+          <div class="fc-row"><span class="fc-ico accent">✓</span><div><strong>Payment approved</strong><small>Visa •• 4242 · Maple &amp; Main Café</small></div><strong class="fc-amt">$48.50</strong></div>
+        </div>
+        <div class="float-card fc-alfie">
+          <div class="fc-row"><div><strong>Alfie reconciled this sale</strong><small>$5.58 HST set aside · Receipt matched</small></div></div>
+          <div class="fc-actions"><button class="chip-btn" data-alfie-approve>Approve payout</button><span class="fc-done" hidden>Sent to Renda ✓</span></div>
+        </div>
+        <div class="float-card fc-renpay">
+          <div class="qr-mini" data-qr="56"></div>
+          <div><strong>Pay with RenPay</strong><small>No card needed. Scan, confirm, done.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- HARDWARE -->
+  <div class="section wrap" id="archive-hardware">
+    <div class="sec-head">
+      <span class="eyebrow dark">Hardware</span>
+      <h2>Machines that look as smart as they work</h2>
+      <p>Free point-of-sale software on every device. No rental fees, no locked contracts. Omni devices are certified terminals from our manufacturing partners, branded OMNI and running Omni software, so payments and PCI stay with licensed processors, not on your counter.</p>
+    </div>
+    <div class="hw-grid">
+      <article class="hw-card featured clickable" data-device="register" tabindex="0" role="button" aria-label="See Omni Register details">
+        <span class="hw-tag">Best for counters</span>
+        <div class="device dev-register"><div class="dev-screen"><span class="dev-total">$48.50</span><small>Tap, insert or scan</small><div class="qr-mini light" data-qr="48"></div></div><div class="dev-stand"></div></div>
+        <h3>Omni Register</h3><p>Two screens: yours runs the sale, theirs checks out fast, with RenPay QR built into the customer display.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$999</strong><span>or $84/mo over 12 months</span></div>
+        <a class="btn btn-dark" href="sample-3.html">See it in action</a>
+      </article>
+      <article class="hw-card clickable" data-device="terminal" tabindex="0" role="button" aria-label="See Omni terminal details">
+        <div class="device dev-terminal"><div class="dev-screen sm"><span class="dev-total">$24.00</span><small>Tap to pay</small></div></div>
+        <h3>Omni Terminal</h3><p>The all-in-one terminal with receipt printing, for the counter or the table.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$399</strong><span>or $34/mo over 12 months</span></div>
+      </article>
+      <article class="hw-card clickable" data-device="stand" tabindex="0" role="button" aria-label="See Omni stand details">
+        <div class="device dev-stand"><div class="dev-screen sm"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><small>Stand + tablet POS</small></div></div>
+        <h3>Omni Stand</h3><p>The swivelling stand that turns a tablet into a full point of sale.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$249</strong><span>or $21/mo over 12 months</span></div>
+      </article>
+      <article class="hw-card clickable" data-device="reader" tabindex="0" role="button" aria-label="See Omni reader details">
+        <div class="device dev-reader"><div class="reader-body"><span class="reader-ring"></span><small>TAP</small></div></div>
+        <h3>Omni Reader</h3><p>The pocket reader for every tap and insert, at markets, on site and on the go.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$69</strong><span>first reader free for new sellers</span></div>
+      </article>
+    </div>
+
+    <div class="hw-grid hw-extra" id="hw-extra" hidden>
+      <article class="hw-card clickable" data-device="handheld" tabindex="0" role="button" aria-label="See Omni Handheld details">
+        <div class="device dev-terminal"><div class="dev-screen sm"><span class="dev-total">$18.40</span><small>Tableside</small></div></div>
+        <h3>Omni Handheld</h3><p>A lighter terminal your team carries all shift, with ordering built in.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$329</strong><span>or $28/mo over 12 months</span></div>
+      </article>
+      <article class="hw-card clickable" data-device="kiosk" tabindex="0" role="button" aria-label="See Omni Kiosk details">
+        <div class="device dev-register"><div class="dev-screen"><span class="dev-total">Order here</span><small>Self-serve</small></div><div class="dev-stand"></div></div>
+        <h3>Omni Kiosk</h3><p>Self-serve ordering and payment for busy counters and quick-service lines.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$1,299</strong><span>or $108/mo over 12 months</span></div>
+      </article>
+      <article class="hw-card clickable" data-device="tapphone" tabindex="0" role="button" aria-label="See Omni Tap on Phone details">
+        <div class="device dev-reader"><div class="reader-body"><span class="reader-ring"></span><small>PHONE</small></div></div>
+        <h3>Omni Tap on Phone</h3><p>No hardware at all. Your phone becomes the terminal, RenPay QR included.</p>
+        <span class="hw-more">See details →</span><div class="hw-price"><strong>$0</strong><span>included with every account</span></div>
+      </article>
+    </div>
+    <div class="see-more-row"><button class="btn btn-ghost-dark" id="hw-see-more" aria-expanded="false">See more devices</button></div>
+    <p class="fineprint">The four above are our most popular. The full lineup has a device for every counter, table and pocket.</p>
+    <p class="fineprint">Plus Tap to Pay on phone at no hardware cost: turn a compatible phone into a terminal from the Omni app.</p>
+  </div>
+</section>
+<!-- Device detail modal -->
+<div class="modal-backdrop" id="device-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dm-name">
+    <button class="modal-close" id="dm-close" aria-label="Close">×</button>
+    <img class="dm-img" id="dm-img" src="" alt="">
+    <span class="eyebrow dark" id="dm-best"></span>
+    <h3 id="dm-name"></h3>
+    <div class="dm-price"><strong id="dm-price"></strong><span id="dm-monthly"></span></div>
+    <p id="dm-desc"></p>
+    <h4>Specs</h4>
+    <ul class="check-list" id="dm-specs"></ul>
+    <h4>What’s in the box</h4>
+    <p id="dm-box"></p>
+    <a class="btn btn-grad" href="sample-3.html" id="dm-cta">See it take a payment</a>
+  </div>
+</div>
 <footer class="s4-footer">
   <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
   <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
 </footer>
 </main>
 
-<script src="assets/app.js?v=64"></script>
+<script src="assets/app.js?v=65"></script>
 </body>
 </html>

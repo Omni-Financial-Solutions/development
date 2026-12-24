@@ -201,3 +201,6 @@ changes updates the list) and Delete (confirm dialog, removes,
 toast with Undo restoring the row in place). Assets ?v=60.
 
 - 2026-12-21: renamed user-facing to "Omni Dashboard (business)" (title, topbar, footer links on main + Omni Marketing); file stays sample-2.html. Legal footer strip added at bottom of dashboard main content.
+
+CLEANUP 2026-12-24: Omni Marketing promoted to main; dashboard
+experiment row now links Home plus Samples 3 to 7. Assets ?v=65.

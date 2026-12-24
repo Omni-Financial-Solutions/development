@@ -17,8 +17,8 @@ subsidiary line plus licensed partners / PCI line.
 | Sample 6 | `sample-6.html` | Console view | Docs nav, Test/Live, API keys copy/reveal, test request JSON + log |
 | Sample 7 | `sample-7.html` | New: public Documentation | 15 sections, search, code tabs curl/Node/Python + copy, endpoint tables, JSON examples |
 
-Footer Company column links Sample 3 to 7 on `index.html` and
-`sample-1.html` (Omni Marketing), next to Omni Marketing and
+Footer Company column links Sample 3 to 7 on `index.html` (the
+promoted Omni Marketing home, 2026-12-24), next to
 Omni Dashboard (business). The dashboard (`sample-2.html`) carries
 an experiment links row above its legal footer strip.
 
@@ -43,7 +43,7 @@ Sample 2 keep their own logs (`SAMPLE1.md`, `SAMPLE2.md`).
    Checkout, Console, Alfie rail/drawer) was already guarded.
 4. Shared assets are versioned (`assets/style.css?v=NN`,
    `assets/app.js?v=NN`); bump the version in ALL files (index,
-   sample-1 to sample-7) on every deploy.
+   sample-2 to sample-7) on every deploy.
 5. Sample classes are prefixed `sN-` so they are easy to find,
    audit and remove.
 
@@ -96,3 +96,9 @@ drives keys, stats and labels. Full-screen fluid layout, single
 logo, legal footer, Documentation Sample 7 cross-link. Markup only
 in sample-6.html, CSS body.sample-6 scoped s6-, JS guarded by
 [data-s6-nav]. Assets ?v=64.
+
+CLEANUP 2026-12-24: Omni Marketing promoted to main `index.html`;
+old switcher views/subpages removed; Samples 2 to 7 are now the
+mains for their surfaces, reached from the footer. Former home hero
+and side-by-side hardware section archived under Sample 4 Checkout.
+Assets ?v=65.

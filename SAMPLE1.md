@@ -226,3 +226,20 @@ promoted.
    Sample 1 and its scoped CSS/JS entirely.
 
 Maintenance 2026-12-17: naming swept to Omni Payment Solution, concept-build pill and concept-pricing fineprint removed, dead CSS removed, asset version matched across pages.
+
+## PROMOTED 2026-12-24: Omni Marketing is the new main
+
+Per user cleanup decision: Omni Marketing became the main home page
+(`index.html`, body class `home`, `home-` class prefix). The old main
+build (header view switcher, six views, fourteen subpages) was
+removed; Dashboard, Terminal, Checkout, Billing, Console and
+Documentation live on as Samples 2 to 7, reached from the footer.
+`sample-1.html` was deleted (git history preserves it). Nav and
+footer links remapped to the sample pages or in-page sections; no
+dead hash links. Two sections from the old home were preserved under
+Sample 4 Checkout as a design-reference archive: the first hero
+("Payments, powered by Alfie") and the side-by-side hardware section.
+Dead CSS/JS from the removed views was cleaned out (view switcher,
+business-type tabs, old console, dedicated subpage styles). Assets
+?v=65. This log is closed; home changes now happen directly on
+`index.html`.
