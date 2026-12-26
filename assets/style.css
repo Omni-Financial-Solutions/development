@@ -76,8 +76,10 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin:18px 0 14px}
 /* Home section headlines at the clip headline's boldness
    (.clip-overlay h2 computes to 700), main 2026-12-15, ported to
-   Home same day. First hero h1 excluded (stays 800). */
-#view-marketing .sec-head h2{font-weight:700}
+   Home same day. Re-scoped to body.home 2026-12-25: the cleanup
+   removed the #view-marketing wrapper, which silently killed this
+   override and put section headlines back at 800. */
+body.home .sec-head h2{font-weight:700}
 .sec-head p{font-size:17.5px;color:var(--ink-soft)}
 .sec-sub{font-size:17.5px;color:var(--ink-soft);margin:16px 0 22px;max-width:520px}
 .check-list{list-style:none;display:grid;gap:10px}
