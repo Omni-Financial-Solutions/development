@@ -1103,7 +1103,7 @@ body.home #view-marketing .home-aud-panel>.section:first-child{padding-top:64px}
    full-bleed edge to edge. Content stays on the 1400px column via
    side padding; global foot margin removed so the two footer parts
    form one continuous grey block, hairline border kept between. */
-body.home #view-marketing .mkt-footer{background:#F4F4F4;max-width:none;margin:0;padding:64px max(28px,calc((100% - 1400px)/2)) 44px}
+body.home .mkt-footer{background:#F4F4F4;max-width:none;margin:0;padding:64px max(28px,calc((100% - 1400px)/2)) 44px}
 body.home .global-foot{background:#F4F4F4;max-width:none;margin:0;padding:22px max(28px,calc((100% - 1400px)/2)) 30px}
 @media(max-width:860px){
   body.home #view-marketing .clip-section{margin-top:32px}
@@ -1111,19 +1111,20 @@ body.home .global-foot{background:#F4F4F4;max-width:none;margin:0;padding:22px m
   body.home #view-marketing .home-zone-head{gap:32px}
   body.home #view-marketing .home-aud-panel>.section:first-child{padding-top:48px}
   body.home #view-marketing .home-bento-text{left:24px;right:24px;bottom:24px}
-  body.home #view-marketing .mkt-footer{padding:48px 18px 36px}
+  body.home .mkt-footer{padding:48px 18px 36px}
   body.home .global-foot{padding:20px 18px 26px}
 }
 
 /* Home finalised footer (promoted from Omni Marketing), 2026-12-16:
    bigger wordmark, corporate/legal writeup blocks below link columns. */
-body.home #view-marketing .foot-brand .omni-wordmark{font-size:40px}
-#view-marketing .foot-brand-text{max-width:780px;line-height:1.55}
-#view-marketing .foot-legal{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px;padding:36px 0 4px}
-#view-marketing .foot-legal h5{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin:0 0 9px}
-#view-marketing .foot-legal p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+body.home .foot-brand .omni-wordmark{font-size:60px}
+body.home .foot-brand-text{max-width:780px;line-height:1.55}
+body.home .foot-legal{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px;padding:36px 0 4px}
+body.home .foot-legal h5{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin:0 0 9px}
+body.home .foot-legal p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
 @media(max-width:860px){
-  #view-marketing .foot-legal{grid-template-columns:1fr;gap:28px;padding-top:30px}
+  body.home .foot-legal{grid-template-columns:1fr;gap:28px;padding-top:30px}
+  body.home .foot-brand .omni-wordmark{font-size:48px}
 }
 
 /* ---------- Sample 2: dashboard experiment page ---------- */
