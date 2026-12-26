@@ -119,3 +119,14 @@ removed), sticky sidebar, Alfie rail, drawer pushes content on
 desktop, theme toggle, legal strip inside the main column; Loopwork
 AI customer and billing screens/data preserved. POS terminal product
 grid and cart lines now carry real product photos. Assets ?v=68.
+
+HOME FIX + POS DEVICES 2026-12-26: home content column restored to
+1456px and logo strip top padding removed (dead #view-marketing
+rules re-scoped to body.home; Shopify spacing block left parked).
+POS terminal page now previews all four devices stacked, each with
+seller and customer views labelled: Register $999 (dual screen,
+cart syncs to customer display, charge, RenPay/card, receipt),
+Terminal $399 (existing working flow, labelled), Stand $249
+(tablet seller screen, spin to customer), Tap $69 (screenless
+reader; seller sets amount/items in phone app, sends to Tap,
+reader lights, customer tap or RenPay, receipt). Assets ?v=70.

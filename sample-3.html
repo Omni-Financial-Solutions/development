@@ -4,16 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omni POS terminal</title>
-<meta name="description" content="Omni POS terminal: point of sale and customer payment screen.">
+<meta name="description" content="Omni POS devices: Register, Terminal, Stand and Tap, seller and customer screens side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=69">
+<link rel="stylesheet" href="assets/style.css?v=70">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
-  /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
-     letters set tight so they touch and flow into each other, in the brand gradient. */
   .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
   .omni-wordmark.sm{font-size:25px}
   .omni-wordmark.lg{font-size:47px}
@@ -31,71 +29,284 @@
   <div class="top-actions"><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
 </header>
 <main class="s3-main">
-<section class="view active" id="view-terminal">
-  <div class="wrap term-wrap">
-    <div class="sec-head left">
-      <span class="eyebrow dark">Omni Register · Maple &amp; Main Café</span>
-      <h2>The POS terminal, live</h2>
-      <p>Tap items to build a sale on the left. On the right is exactly what your customer sees: card, tap, or RenPay QR with no card at all. Try paying both ways.</p>
+<div class="wrap term-wrap">
+  <div class="sec-head left">
+    <span class="eyebrow dark">Omni devices · Maple &amp; Main Café</span>
+    <h2>Four devices, one sale</h2>
+    <p>Every Omni device runs the same sale. What changes is the hardware in front of you and your customer. Try each one below: build a sale on the seller screen and watch the customer screen keep up.</p>
+    <nav class="s3-device-nav" aria-label="Devices">
+      <a href="#device-register">Register · $999</a>
+      <a href="#device-terminal">Terminal · $399</a>
+      <a href="#device-stand">Stand · $249</a>
+      <a href="#device-tap">Tap · $69</a>
+    </nav>
+  </div>
+
+  <!-- ============ REGISTER ============ -->
+  <section class="s3-device" id="device-register" data-device-pos>
+    <div class="s3-device-head">
+      <div>
+        <span class="eyebrow dark">Best for counters</span>
+        <h3>Omni Register <span class="s3-price">$999</span></h3>
+        <p>Two screens on the counter. Yours runs the sale, theirs shows the order and takes the payment, RenPay QR built into the customer display. For cafés, restaurants and busy retail.</p>
+      </div>
+    </div>
+    <div class="s3-pair">
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Seller view · Register screen</figcaption>
+        <div class="s3-frame s3-frame-register">
+          <div class="pos-card s3-seller">
+            <div class="pos-head"><strong>New sale</strong><span class="mono-note">Register 1 · Jordan</span></div>
+            <div class="pos-items s3-items"></div>
+            <div class="pos-cart">
+              <div class="s3-lines"><p class="cart-empty">Tap an item to start a sale.</p></div>
+              <div class="cart-totals">
+                <div><span>Subtotal</span><strong data-sub>$0.00</strong></div>
+                <div><span>HST (13%)</span><strong data-tax>$0.00</strong></div>
+                <div class="grand"><span>Total</span><strong data-total>$0.00</strong></div>
+              </div>
+              <div class="s3-seller-actions">
+                <button class="btn btn-ghost-dark" data-clear>Clear sale</button>
+                <button class="btn btn-grad" data-charge disabled>Charge customer</button>
+              </div>
+            </div>
+          </div>
+          <div class="s3-register-foot" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Customer view · Customer display</figcaption>
+        <div class="cust-device s3-cust">
+          <div class="cust-screen">
+            <div class="cust-brand"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><span>Maple &amp; Main Café</span></div>
+            <div data-cust-main>
+              <span class="cust-amount" data-cust-amount>$0.00</span>
+              <p class="cust-sub" data-cust-status>Your order will appear here.</p>
+              <div class="s3-cust-lines"></div>
+              <div data-cust-pay hidden>
+                <button class="pay-option renpay-opt" data-pay="RenPay">
+                  <span class="qr-box" data-qr="120"></span>
+                  <span class="pay-opt-copy"><strong>Pay with RenPay</strong><small>Scan with the RenPay app. No card needed.</small><span class="renpay-user">@mapleandmain · Omni</span></span>
+                </button>
+                <button class="pay-option" data-pay="Card"><span class="pay-ico">▭</span><span class="pay-opt-copy"><strong>Card or tap</strong><small>Chip, tap, Apple Pay, Google Pay, Interac</small></span></button>
+              </div>
+            </div>
+            <div data-cust-processing hidden class="s3-cust-state">
+              <div class="spinner"></div><strong data-processing-title>Processing…</strong>
+              <p class="cust-sub">One moment.</p>
+            </div>
+            <div data-cust-done hidden class="s3-cust-state">
+              <span class="done-ring">✓</span><strong>Payment approved</strong>
+              <p class="cust-sub" data-done-sub>Paid in full</p>
+              <div class="receipt s3-receipt"></div>
+              <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
+              <button class="btn btn-grad" data-new-sale>New sale</button>
+            </div>
+          </div>
+          <div class="cust-base"></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ TERMINAL (existing working flow) ============ -->
+  <section class="s3-device" id="device-terminal">
+    <div class="s3-device-head">
+      <div>
+        <span class="eyebrow dark">Best for tableside</span>
+        <h3>Omni Terminal <span class="s3-price">$399</span></h3>
+        <p>The all-in-one handheld with receipt printing. Build the sale on the seller side, then hand it over: the customer pays by card, tap, or RenPay QR with no card at all. This is the preview that was already on this page.</p>
+      </div>
     </div>
     <div class="term-grid">
-      <!-- Staff side -->
-      <div class="pos-card">
-        <div class="pos-head"><strong>New sale</strong><span class="mono-note">Register 1 · Jordan</span></div>
-        <div class="pos-items" id="pos-items"></div>
-        <div class="pos-cart">
-          <div id="cart-lines"><p class="cart-empty">Tap an item to start a sale.</p></div>
-          <div class="cart-totals">
-            <div><span>Subtotal</span><strong id="ct-sub">$0.00</strong></div>
-            <div><span>HST (13%)</span><strong id="ct-tax">$0.00</strong></div>
-            <div class="grand"><span>Total</span><strong id="ct-total">$0.00</strong></div>
-          </div>
-          <button class="btn btn-ghost-dark" id="cart-clear">Clear sale</button>
-        </div>
-      </div>
-
-      <!-- Customer side -->
-      <div class="cust-device">
-        <div class="cust-screen">
-          <div class="cust-brand"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><span>Maple &amp; Main Café</span></div>
-
-          <div id="pay-state-idle">
-            <span class="cust-amount" id="cust-amount">$0.00</span>
-            <p class="cust-sub">How would you like to pay?</p>
-            <button class="pay-option renpay-opt" id="btn-renpay">
-              <span class="qr-box" data-qr="120"></span>
-              <span class="pay-opt-copy"><strong>Pay with RenPay</strong><small>Scan with the RenPay app. No card needed, paid from your Renda balance in seconds.</small><span class="renpay-user">@mapleandmain · Omni</span></span>
-            </button>
-            <button class="pay-option" id="btn-card"><span class="pay-ico">▭</span><span class="pay-opt-copy"><strong>Card or tap</strong><small>Chip, tap, Apple Pay, Google Pay, Interac</small></span></button>
-            <p class="cust-note">RenPay payments skip card fees and settle instantly inside Renda.</p>
-          </div>
-
-          <div id="pay-state-processing" hidden>
-            <div class="spinner"></div>
-            <strong id="processing-title">Waiting for RenPay…</strong>
-            <p class="cust-sub" id="processing-sub">Confirm the payment in your RenPay app.</p>
-          </div>
-
-          <div id="pay-state-done" hidden>
-            <span class="done-ring">✓</span>
-            <strong>Payment approved</strong>
-            <p class="cust-sub" id="done-sub">RenPay · Paid in full</p>
-            <div class="receipt" id="receipt-lines"></div>
-            <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
-            <button class="btn btn-grad" id="btn-new-sale">New sale</button>
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Seller view · Terminal screen</figcaption>
+        <div class="pos-card">
+          <div class="pos-head"><strong>New sale</strong><span class="mono-note">Terminal 1 · Jordan</span></div>
+          <div class="pos-items" id="pos-items"></div>
+          <div class="pos-cart">
+            <div id="cart-lines"><p class="cart-empty">Tap an item to start a sale.</p></div>
+            <div class="cart-totals">
+              <div><span>Subtotal</span><strong id="ct-sub">$0.00</strong></div>
+              <div><span>HST (13%)</span><strong id="ct-tax">$0.00</strong></div>
+              <div class="grand"><span>Total</span><strong id="ct-total">$0.00</strong></div>
+            </div>
+            <button class="btn btn-ghost-dark" id="cart-clear">Clear sale</button>
           </div>
         </div>
-        <div class="cust-base"></div>
+      </figure>
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Customer view · Same terminal, handed over</figcaption>
+        <div class="cust-device">
+          <div class="cust-screen">
+            <div class="cust-brand"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><span>Maple &amp; Main Café</span></div>
+            <div id="pay-state-idle">
+              <span class="cust-amount" id="cust-amount">$0.00</span>
+              <p class="cust-sub">How would you like to pay?</p>
+              <button class="pay-option renpay-opt" id="btn-renpay">
+                <span class="qr-box" data-qr="120"></span>
+                <span class="pay-opt-copy"><strong>Pay with RenPay</strong><small>Scan with the RenPay app. No card needed, paid from your Renda balance in seconds.</small><span class="renpay-user">@mapleandmain · Omni</span></span>
+              </button>
+              <button class="pay-option" id="btn-card"><span class="pay-ico">▭</span><span class="pay-opt-copy"><strong>Card or tap</strong><small>Chip, tap, Apple Pay, Google Pay, Interac</small></span></button>
+              <p class="cust-note">RenPay payments skip card fees and settle instantly inside Renda.</p>
+            </div>
+            <div id="pay-state-processing" hidden>
+              <div class="spinner"></div>
+              <strong id="processing-title">Waiting for RenPay…</strong>
+              <p class="cust-sub" id="processing-sub">Confirm the payment in your RenPay app.</p>
+            </div>
+            <div id="pay-state-done" hidden>
+              <span class="done-ring">✓</span>
+              <strong>Payment approved</strong>
+              <p class="cust-sub" id="done-sub">RenPay · Paid in full</p>
+              <div class="receipt" id="receipt-lines"></div>
+              <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
+              <button class="btn btn-grad" id="btn-new-sale">New sale</button>
+            </div>
+          </div>
+          <div class="cust-base"></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ STAND ============ -->
+  <section class="s3-device" id="device-stand" data-device-pos>
+    <div class="s3-device-head">
+      <div>
+        <span class="eyebrow dark">Best for tablet POS</span>
+        <h3>Omni Stand <span class="s3-price">$249</span></h3>
+        <p>The swivelling stand that turns a tablet into the point of sale. You ring the sale up, then spin the tablet around and the customer confirms, tips and pays on the same screen. Tablet and reader sold separately.</p>
       </div>
     </div>
-  </div>
-</section>
+    <div class="s3-pair">
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Seller view · Tablet facing you</figcaption>
+        <div class="s3-frame s3-frame-tablet">
+          <div class="pos-card s3-seller">
+            <div class="pos-head"><strong>New sale</strong><span class="mono-note">Stand · Jordan</span></div>
+            <div class="pos-items s3-items"></div>
+            <div class="pos-cart">
+              <div class="s3-lines"><p class="cart-empty">Tap an item to start a sale.</p></div>
+              <div class="cart-totals">
+                <div><span>Subtotal</span><strong data-sub>$0.00</strong></div>
+                <div><span>HST (13%)</span><strong data-tax>$0.00</strong></div>
+                <div class="grand"><span>Total</span><strong data-total>$0.00</strong></div>
+              </div>
+              <div class="s3-seller-actions">
+                <button class="btn btn-ghost-dark" data-clear>Clear sale</button>
+                <button class="btn btn-grad" data-charge disabled>Spin to customer</button>
+              </div>
+            </div>
+          </div>
+          <div class="s3-stand-neck" aria-hidden="true"></div>
+          <div class="s3-stand-base" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Customer view · Tablet spun around</figcaption>
+        <div class="cust-device s3-cust s3-cust-tablet">
+          <div class="cust-screen">
+            <div class="cust-brand"><span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span><span>Maple &amp; Main Café</span></div>
+            <div data-cust-main>
+              <span class="cust-amount" data-cust-amount>$0.00</span>
+              <p class="cust-sub" data-cust-status>Your order will appear here.</p>
+              <div class="s3-cust-lines"></div>
+              <div data-cust-pay hidden>
+                <button class="pay-option renpay-opt" data-pay="RenPay">
+                  <span class="qr-box" data-qr="120"></span>
+                  <span class="pay-opt-copy"><strong>Pay with RenPay</strong><small>Scan with the RenPay app. No card needed.</small><span class="renpay-user">@mapleandmain · Omni</span></span>
+                </button>
+                <button class="pay-option" data-pay="Card"><span class="pay-ico">▭</span><span class="pay-opt-copy"><strong>Card or tap</strong><small>Tap or insert on the paired reader, or pay by wallet</small></span></button>
+              </div>
+            </div>
+            <div data-cust-processing hidden class="s3-cust-state">
+              <div class="spinner"></div><strong data-processing-title>Processing…</strong>
+              <p class="cust-sub">One moment.</p>
+            </div>
+            <div data-cust-done hidden class="s3-cust-state">
+              <span class="done-ring">✓</span><strong>Payment approved</strong>
+              <p class="cust-sub" data-done-sub>Paid in full</p>
+              <div class="receipt s3-receipt"></div>
+              <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
+              <button class="btn btn-grad" data-new-sale>New sale</button>
+            </div>
+          </div>
+          <div class="cust-base"></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ TAP ============ -->
+  <section class="s3-device" id="device-tap">
+    <div class="s3-device-head">
+      <div>
+        <span class="eyebrow dark">Best on the go</span>
+        <h3>Omni Tap <span class="s3-price">$69</span></h3>
+        <p>Tap has no screen, so it never asks the price. You set the amount in the Omni app on your phone, send it to Tap, and Tap only takes the payment: the customer taps their card or phone on it and the lights confirm. For markets, trades and pop-ups.</p>
+      </div>
+    </div>
+    <div class="s3-tap-grid">
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Seller view · Omni app on your phone</figcaption>
+        <div class="s3-phone">
+          <div class="s3-phone-screen">
+            <div class="pos-head"><strong>Charge</strong><span class="mono-note">Tap paired</span></div>
+            <div class="pos-items s3-items s3-tap-items" id="tap-items"></div>
+            <label class="s3-custom-amount">Or enter an amount
+              <span class="s3-amount-field">$<input id="tap-custom" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="Custom amount in dollars"></span>
+            </label>
+            <div class="s3-lines" id="tap-lines"><p class="cart-empty">Add items or enter an amount.</p></div>
+            <div class="cart-totals">
+              <div><span>Subtotal</span><strong id="tap-sub">$0.00</strong></div>
+              <div><span>HST (13%)</span><strong id="tap-tax">$0.00</strong></div>
+              <div class="grand"><span>Total</span><strong id="tap-total">$0.00</strong></div>
+            </div>
+            <div class="s3-seller-actions">
+              <button class="btn btn-ghost-dark" id="tap-clear">Clear</button>
+              <button class="btn btn-grad" id="tap-send" disabled>Send to Tap</button>
+            </div>
+            <p class="s3-tap-note" id="tap-seller-status">Tap is idle. The price lives in the app, not on the reader.</p>
+          </div>
+        </div>
+      </figure>
+      <figure class="s3-frame-wrap">
+        <figcaption class="s3-view-label">Customer view · Tap reader, no screen</figcaption>
+        <div class="s3-tap-stage">
+          <div class="s3-reader" id="tap-reader" aria-label="Omni Tap reader">
+            <span class="omni-wordmark sm on-dark" role="img" aria-label="OMNI">omni</span>
+            <span class="s3-reader-wave" aria-hidden="true">)))</span>
+            <span class="s3-reader-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <small id="tap-reader-status">Ready when you are</small>
+          </div>
+          <div class="s3-tap-prompt" id="tap-prompt">
+            <strong id="tap-prompt-title">Waiting for the seller</strong>
+            <p id="tap-prompt-sub">The seller sets the amount in the Omni app and sends it to Tap. Then you tap your card or phone on the reader.</p>
+            <span class="cust-amount s3-tap-amount" id="tap-prompt-amount" hidden>$0.00</span>
+            <div class="s3-tap-actions" id="tap-actions" hidden>
+              <button class="btn btn-grad" id="tap-simulate">Simulate customer tap</button>
+              <button class="btn btn-ghost-dark" id="tap-renpay">Pay with RenPay QR instead</button>
+            </div>
+            <div id="tap-done" hidden>
+              <span class="done-ring">✓</span>
+              <strong>Payment approved</strong>
+              <p class="cust-sub" id="tap-done-sub">Paid in full</p>
+              <div class="receipt s3-receipt" id="tap-receipt"></div>
+              <div class="alfie-receipt"><small>Alfie reconciled this sale and set the HST aside.</small></div>
+              <button class="btn btn-grad" id="tap-new-sale">New sale</button>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+</div>
 <footer class="s3-footer">
   <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
   <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
 </footer>
 </main>
-
-<script src="assets/app.js?v=69"></script>
+<script src="assets/app.js?v=70"></script>
 </body>
 </html>

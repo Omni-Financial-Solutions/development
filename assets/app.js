@@ -201,6 +201,151 @@ $("#btn-new-sale").addEventListener("click", () => { cart.clear(); renderCart();
 renderCart();
 }
 
+
+/* ---------- (g2) POS devices: Register, Stand, Tap (sample-3 only) ---------- */
+if($("[data-device-pos]") || $("#tap-items")){
+const DEV_ITEMS = [
+  { id:"latte", name:"Café latte", price:5.50, img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&h=375&q=75&auto=format&fit=crop", alt:"Café lattes with latte art" },
+  { id:"capp", name:"Cappuccino", price:5.25, img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&h=375&q=75&auto=format&fit=crop", alt:"Cappuccino with latte art" },
+  { id:"croissant", name:"Croissant", price:4.25, img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&h=375&q=75&auto=format&fit=crop", alt:"Fresh croissants" },
+  { id:"sandwich", name:"Turkey sandwich", price:12.75, img:"https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&h=375&q=75&auto=format&fit=crop", alt:"Turkey sandwich on a board" },
+  { id:"beans", name:"House beans 1 kg", price:32.00, img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&h=375&q=75&auto=format&fit=crop", alt:"Bag of house coffee beans" },
+  { id:"mug", name:"Stoneware mug", price:19.00, img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&h=375&q=75&auto=format&fit=crop", alt:"White stoneware mug" },
+];
+function devTotals(cart, custom){
+  let sub = custom || 0;
+  cart.forEach((qty,id) => { const it = DEV_ITEMS.find(i => i.id === id); if(it) sub += it.price * qty; });
+  const tax = sub * 0.13;
+  return { sub, tax, total: sub + tax };
+}
+function devLines(cart, custom){
+  const rows = [...cart.entries()].map(([id,qty]) => {
+    const it = DEV_ITEMS.find(i => i.id === id);
+    return { name: it.name, qty, amt: it.price * qty, img: it.img };
+  });
+  if(custom > 0) rows.push({ name:"Custom amount", qty:1, amt:custom, img:null });
+  return rows;
+}
+function fillDevGrid(grid, onAdd){
+  if(!grid) return;
+  grid.innerHTML = DEV_ITEMS.map(i =>
+    `<button class="pos-item" data-dev-item="${i.id}" aria-label="Add ${i.name}, ${money(i.price)}"><img class="pos-item-img" src="${i.img}" alt="${i.alt}" loading="lazy"><span class="pos-copy"><strong>${i.name}</strong><small>${money(i.price)}</small></span></button>`).join("");
+  $$("[data-dev-item]", grid).forEach(b => b.addEventListener("click", () => onAdd(b.dataset.devItem)));
+}
+/* Register and Stand share one engine: seller cart syncs to customer display */
+$$("[data-device-pos]").forEach(root => {
+  const cart = new Map();
+  const linesEl = $(".s3-lines", root), custLines = $(".s3-cust-lines", root);
+  const chargeBtn = $("[data-charge]", root), payBox = $("[data-cust-pay]", root);
+  const status = $("[data-cust-status]", root);
+  function showState(which){
+    $("[data-cust-main]", root).hidden = which !== "main";
+    $("[data-cust-processing]", root).hidden = which !== "processing";
+    $("[data-cust-done]", root).hidden = which !== "done";
+  }
+  function render(){
+    const rows = devLines(cart, 0), t = devTotals(cart, 0);
+    linesEl.innerHTML = rows.length ? rows.map(r =>
+      `<div class="cart-line"><img class="cl-thumb" src="${r.img}" alt=""><span class="cl-name">${r.name}<small>${money(r.amt / r.qty)} each</small></span><b>× ${r.qty}</b><span class="cl-amt">${money(r.amt)}</span></div>`).join("")
+      : `<p class="cart-empty">Tap an item to start a sale.</p>`;
+    custLines.innerHTML = rows.map(r =>
+      `<div><span>${r.name} × ${r.qty}</span><strong>${money(r.amt)}</strong></div>`).join("");
+    $("[data-sub]", root).textContent = money(t.sub);
+    $("[data-tax]", root).textContent = money(t.tax);
+    $("[data-total]", root).textContent = money(t.total);
+    $("[data-cust-amount]", root).textContent = money(t.total);
+    chargeBtn.disabled = t.total <= 0;
+    if(payBox.hidden) status.textContent = rows.length ? "Check your order. The seller will send it to payment." : "Your order will appear here.";
+  }
+  fillDevGrid($(".s3-items", root), id => { cart.set(id, (cart.get(id) || 0) + 1); render(); });
+  $("[data-clear]", root).addEventListener("click", () => { cart.clear(); payBox.hidden = true; showState("main"); render(); });
+  chargeBtn.addEventListener("click", () => {
+    payBox.hidden = false;
+    status.textContent = "How would you like to pay?";
+    payBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  $$("[data-pay]", root).forEach(b => b.addEventListener("click", () => {
+    const method = b.dataset.pay, t = devTotals(cart, 0);
+    $("[data-processing-title]", root).textContent = method === "RenPay" ? "Waiting for RenPay…" : "Processing card…";
+    showState("processing");
+    setTimeout(() => {
+      $("[data-done-sub]", root).textContent = method + " · Paid in full · " + money(t.total);
+      $(".s3-receipt", root).innerHTML =
+        devLines(cart, 0).map(r => `<div><span>${r.name} × ${r.qty}</span><strong>${money(r.amt)}</strong></div>`).join("") +
+        `<div><span>HST (13%)</span><strong>${money(t.tax)}</strong></div>` +
+        `<div class="grand"><span>Total</span><strong>${money(t.total)}</strong></div>`;
+      showState("done");
+    }, 1400);
+  }));
+  $("[data-new-sale]", root).addEventListener("click", () => { cart.clear(); payBox.hidden = true; showState("main"); render(); });
+  render();
+});
+/* Tap: screenless reader, seller sets the price in the phone app */
+if($("#tap-items")){
+  const cart = new Map();
+  const customInput = $("#tap-custom"), sendBtn = $("#tap-send");
+  const reader = $("#tap-reader"), readerStatus = $("#tap-reader-status");
+  const sellerStatus = $("#tap-seller-status");
+  const custom = () => Math.max(0, parseFloat(customInput.value) || 0);
+  function render(){
+    const rows = devLines(cart, custom()), t = devTotals(cart, custom());
+    $("#tap-lines").innerHTML = rows.length ? rows.map(r =>
+      `<div class="cart-line">${r.img ? `<img class="cl-thumb" src="${r.img}" alt="">` : ""}<span class="cl-name">${r.name}</span><b>× ${r.qty}</b><span class="cl-amt">${money(r.amt)}</span></div>`).join("")
+      : `<p class="cart-empty">Add items or enter an amount.</p>`;
+    $("#tap-sub").textContent = money(t.sub);
+    $("#tap-tax").textContent = money(t.tax);
+    $("#tap-total").textContent = money(t.total);
+    sendBtn.disabled = t.total <= 0;
+  }
+  function resetTap(){
+    cart.clear(); customInput.value = "";
+    reader.className = "s3-reader";
+    readerStatus.textContent = "Ready when you are";
+    sellerStatus.textContent = "Tap is idle. The price lives in the app, not on the reader.";
+    $("#tap-prompt-title").textContent = "Waiting for the seller";
+    $("#tap-prompt-sub").textContent = "The seller sets the amount in the Omni app and sends it to Tap. Then you tap your card or phone on the reader.";
+    $("#tap-prompt-amount").hidden = true;
+    $("#tap-actions").hidden = true;
+    $("#tap-done").hidden = true;
+    render();
+  }
+  fillDevGrid($("#tap-items"), id => { cart.set(id, (cart.get(id) || 0) + 1); render(); });
+  customInput.addEventListener("input", render);
+  $("#tap-clear").addEventListener("click", resetTap);
+  sendBtn.addEventListener("click", () => {
+    const t = devTotals(cart, custom());
+    reader.className = "s3-reader waiting";
+    readerStatus.textContent = "Waiting for tap";
+    sellerStatus.textContent = "Sent " + money(t.total) + " to Tap. Ask the customer to tap their card or phone on the reader.";
+    $("#tap-prompt-title").textContent = "Tap to pay";
+    $("#tap-prompt-sub").textContent = "Hold your card or phone against the Tap reader. The amount came from the seller app.";
+    const amt = $("#tap-prompt-amount");
+    amt.textContent = money(t.total); amt.hidden = false;
+    $("#tap-actions").hidden = false;
+    $("#tap-done").hidden = true;
+  });
+  function tapPaid(method){
+    const t = devTotals(cart, custom());
+    reader.className = "s3-reader approved";
+    readerStatus.textContent = "Approved";
+    sellerStatus.textContent = "Paid " + money(t.total) + " by " + method + ". Alfie reconciled the sale.";
+    $("#tap-prompt-title").textContent = "Thank you";
+    $("#tap-prompt-sub").textContent = "Payment complete. Your receipt is below.";
+    $("#tap-actions").hidden = true;
+    $("#tap-done-sub").textContent = method + " · Paid in full · " + money(t.total);
+    $("#tap-receipt").innerHTML =
+      devLines(cart, custom()).map(r => `<div><span>${r.name} × ${r.qty}</span><strong>${money(r.amt)}</strong></div>`).join("") +
+      `<div><span>HST (13%)</span><strong>${money(t.tax)}</strong></div>` +
+      `<div class="grand"><span>Total</span><strong>${money(t.total)}</strong></div>`;
+    $("#tap-done").hidden = false;
+  }
+  $("#tap-simulate").addEventListener("click", () => tapPaid("Card tap"));
+  $("#tap-renpay").addEventListener("click", () => tapPaid("RenPay"));
+  $("#tap-new-sale").addEventListener("click", resetTap);
+  render();
+}
+}
+
 /* ---------- (h) Checkout (guarded: absent on Sample 2) ---------- */
 if($("#cc-num")){
 const ccNum = $("#cc-num"), ccExp = $("#cc-exp"), ccCvc = $("#cc-cvc");

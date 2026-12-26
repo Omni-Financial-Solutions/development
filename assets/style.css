@@ -605,8 +605,8 @@ body.home .sec-head h2{font-weight:700}
 
 /* ---------- round 10: layout breathing room + no-wrap labels ---------- */
 /* Marketing measure matched to Square About: 1400px content column (1456px incl. the 28px wrap padding each side) */
-#view-marketing .wrap{max-width:1456px}
-#view-marketing .mkt-nav{max-width:1456px}
+body.home .wrap{max-width:1456px} /* re-scoped 2026-12-26: dead #view-marketing wrapper removed in cleanup */
+body.home .mkt-nav{max-width:1456px}
 /* Dashboard + Billing: keep table cells and labels on one line; panels scroll internally if needed */
 #view-dashboard .tx-table th,#view-dashboard .tx-table td,
 #view-billing .tx-table th,#view-billing .tx-table td{white-space:nowrap}
@@ -633,7 +633,7 @@ body.home .sec-head h2{font-weight:700}
 
 /* ---------- round 13: clip carousel below the hero (BDP-style) ---------- */
 .clip-section{width:calc(100% - 128px);margin:44px auto 32px}
-#view-marketing .strip{padding-top:0}
+body.home .strip{padding-top:0} /* re-scoped 2026-12-26 */
 .clip-box{position:relative;aspect-ratio:2/1;background:#0B0E11;border-radius:12px;overflow:hidden}
 .clip-cols{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:70px}
 .clip-col{position:relative;overflow:hidden;border-radius:32px;min-width:0}
@@ -1872,3 +1872,65 @@ body.sample-3 .pos-item-img{width:100%;aspect-ratio:4/3;object-fit:cover;display
 body.sample-3 .pos-copy{display:grid;gap:3px;padding:12px 14px 14px}
 body.sample-3 .pos-item:hover{border-color:var(--ink)}
 body.sample-3 .cl-thumb{width:44px;height:44px;flex:none;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:var(--paper)}
+
+/* POS devices (sample-3, 2026-12-26): Register / Terminal / Stand / Tap previews */
+body.sample-3 .s3-device-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+body.sample-3 .s3-device-nav a{font-family:var(--font-d);font-weight:700;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none}
+body.sample-3 .s3-device-nav a:hover{border-color:var(--ink)}
+body.sample-3 .s3-device{margin-top:72px;scroll-margin-top:96px}
+body.sample-3 .s3-device-head{max-width:820px;margin-bottom:28px}
+body.sample-3 .s3-device-head h3{font-family:var(--font-d);font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:10px 0 10px}
+body.sample-3 .s3-price{color:var(--muted);font-size:.62em;font-weight:700;white-space:nowrap}
+body.sample-3 .s3-device-head p{font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+body.sample-3 .s3-pair{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+body.sample-3 .s3-frame-wrap{margin:0;min-width:0}
+body.sample-3 .s3-view-label{font-family:var(--font-d);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+body.sample-3 .s3-frame{background:#10151A;border-radius:30px;padding:14px;box-shadow:var(--shadow)}
+body.sample-3 .s3-frame .pos-card{border-radius:20px}
+body.sample-3 .s3-register-foot{width:46%;height:26px;margin:0 auto;background:#10151A;border-radius:0 0 18px 18px}
+body.sample-3 .s3-stand-neck{width:90px;height:44px;margin:0 auto;background:#2A3138}
+body.sample-3 .s3-stand-base{width:280px;max-width:70%;height:16px;margin:0 auto;background:#10151A;border-radius:999px}
+body.sample-3 .s3-cust{position:static}
+body.sample-3 .s3-cust .cust-screen{min-height:520px}
+body.sample-3 .s3-seller-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+body.sample-3 .s3-seller-actions .btn{flex:1;min-width:150px}
+body.sample-3 .s3-seller-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+body.sample-3 .s3-cust-lines{display:grid;gap:8px;margin:0 0 20px}
+body.sample-3 .s3-cust-lines>div{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;color:#C7CFD6}
+body.sample-3 .s3-cust-lines strong{font-family:var(--font-m);font-weight:600;color:#fff}
+body.sample-3 .s3-cust-state{text-align:center;padding-top:40px;display:flex;flex-direction:column;align-items:center}
+body.sample-3 .s3-cust-state strong{font-family:var(--font-d);font-size:22px}
+body.sample-3 .s3-cust-state .receipt{width:100%}
+body.sample-3 .s3-tap-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+body.sample-3 .s3-phone{background:#10151A;border-radius:44px;padding:12px;box-shadow:var(--shadow);max-width:430px}
+body.sample-3 .s3-phone-screen{background:#fff;border-radius:34px;padding:22px}
+body.sample-3 .s3-tap-items{grid-template-columns:repeat(3,1fr)}
+body.sample-3 .s3-custom-amount{display:grid;gap:8px;font-family:var(--font-d);font-weight:700;font-size:14px;margin:18px 0 6px}
+body.sample-3 .s3-amount-field{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-family:var(--font-m);font-size:18px}
+body.sample-3 .s3-amount-field input{border:0;outline:0;font:inherit;width:100%;min-width:0;color:var(--ink);background:transparent}
+body.sample-3 .s3-tap-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:14px}
+body.sample-3 .s3-tap-stage{display:grid;gap:22px;justify-items:center;background:#F4F4F4;border-radius:30px;padding:36px 28px}
+body.sample-3 .s3-reader{width:230px;aspect-ratio:1;background:linear-gradient(145deg,#232B32,#10151A);border-radius:44px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:24px}
+body.sample-3 .s3-reader-wave{font-family:var(--font-m);font-size:26px;color:#C6CCD3;letter-spacing:.1em}
+body.sample-3 .s3-reader-lights{display:flex;gap:10px}
+body.sample-3 .s3-reader-lights i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .2s}
+body.sample-3 .s3-reader.waiting .s3-reader-lights i{background:#fff;animation:s3Light 1s ease-in-out infinite}
+body.sample-3 .s3-reader.waiting .s3-reader-lights i:nth-child(2){animation-delay:.15s}
+body.sample-3 .s3-reader.waiting .s3-reader-lights i:nth-child(3){animation-delay:.3s}
+body.sample-3 .s3-reader.waiting .s3-reader-lights i:nth-child(4){animation-delay:.45s}
+body.sample-3 .s3-reader.approved .s3-reader-lights i{background:#fff}
+@keyframes s3Light{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body.sample-3 .s3-reader.waiting .s3-reader-lights i{animation:none}}
+body.sample-3 .s3-reader small{font-size:12.5px;color:#9AA4AC}
+body.sample-3 .s3-tap-prompt{width:100%;max-width:520px;background:#171D23;color:#fff;border-radius:26px;padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center}
+body.sample-3 .s3-tap-prompt>strong{font-family:var(--font-d);font-size:21px}
+body.sample-3 .s3-tap-prompt p{color:#9AA4AC;font-size:14.5px;line-height:1.6;margin:8px 0 0}
+body.sample-3 .s3-tap-amount{font-size:44px;margin:14px 0 4px}
+body.sample-3 .s3-tap-actions{display:grid;gap:10px;width:100%;margin-top:16px}
+body.sample-3 #tap-done{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:8px}
+body.sample-3 #tap-done .receipt{width:100%}
+@media(max-width:900px){
+  body.sample-3 .s3-pair,body.sample-3 .s3-tap-grid{grid-template-columns:1fr}
+  body.sample-3 .s3-phone{margin:0 auto;width:100%}
+  body.sample-3 .s3-device{margin-top:52px}
+}
