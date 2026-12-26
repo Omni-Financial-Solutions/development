@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni Documentation (Sample 7)</title>
+<title>Omni Documentation</title>
 <meta name="description" content="Omni public developer documentation: guides, API reference, webhooks, errors and sandbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=67">
+<link rel="stylesheet" href="assets/style.css?v=68">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
@@ -25,11 +25,11 @@
   <a class="brand" href="index.html" aria-label="OMNI home">
     <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
     <span class="brand-name">OMNI</span>
-    <span class="brand-sub">Documentation · Sample 7</span>
+    <span class="brand-sub">Documentation</span>
   </a>
   <div class="top-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="btn btn-ghost-dark btn-sm s7-nav-toggle" id="s7-nav-toggle" aria-expanded="false" aria-controls="s7-nav">Sections</button>
-    <a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Console · Sample 6</a>
+    <a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Developer Console</a>
     <a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a>
   </div>
 </header>
@@ -62,15 +62,15 @@
       </nav>
       <div class="s7-side-card">
         <strong>Need your keys?</strong>
-        <p>Documentation is public. Keys, test requests and logs live in the Console.</p>
-        <a class="btn btn-dark btn-sm" href="sample-6.html">Open Console · Sample 6</a>
+        <p>Documentation is public. Keys, test requests and logs live in the Developer Console.</p>
+        <a class="btn btn-dark btn-sm" href="sample-6.html">Open Developer Console</a>
       </div>
     </aside>
     <section class="s7-content" id="s7-content">
 <article class="s7-panel" data-s7-panel="getting-started">
       <p class="s7-crumb">Documentation / Start</p>
       <h2>Getting started</h2>
-      <p class="s7-lede">Omni is for all businesses, whether you sell at a counter, online, or both. Create an account, get test keys from the Console, make a sandbox payment, then swap in live keys. No Renda account is required: payouts go to the bank account you link, and a Renda Business account is simply one option you can link instead.</p>
+      <p class="s7-lede">Omni is for all businesses, whether you sell at a counter, online, or both. Create an account, get test keys from the Developer Console, make a sandbox payment, then swap in live keys. No Renda account is required: payouts go to the bank account you link, and a Renda Business account is simply one option you can link instead.</p>
       <h3>Endpoints</h3>
       <div class="s7-table-wrap"><table class="s7-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s7-method">POST</span></td><td class="mono">/v1/payments</td><td>Create your first sandbox payment</td></tr>
 <tr><td><span class="s7-method">GET</span></td><td class="mono">/v1/payments/:id</td><td>Retrieve a payment</td></tr>
@@ -118,10 +118,10 @@ print(result.id, result.status)</code></pre>
 <article class="s7-panel" data-s7-panel="authentication" hidden>
       <p class="s7-crumb">Documentation / Start</p>
       <h2>Authentication</h2>
-      <p class="s7-lede">Authenticate every request with a secret API key as a Bearer token. Publishable keys identify your business in browser and mobile checkout; secret keys stay on your server and are never shipped to a client. Keys are managed, rolled, and revoked in the Console, with a 24-hour grace window when you roll a live key.</p>
+      <p class="s7-lede">Authenticate every request with a secret API key as a Bearer token. Publishable keys identify your business in browser and mobile checkout; secret keys stay on your server and are never shipped to a client. Keys are managed, rolled, and revoked in the Developer Console, with a 24-hour grace window when you roll a live key.</p>
       <h3>Endpoints</h3>
       <div class="s7-table-wrap"><table class="s7-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s7-method">GET</span></td><td class="mono">/v1/balance</td><td>Verify a key and read balance</td></tr>
-<tr><td><span class="s7-method">POST</span></td><td class="mono">/v1/keys/roll</td><td>Roll a secret key (Console or API)</td></tr>
+<tr><td><span class="s7-method">POST</span></td><td class="mono">/v1/keys/roll</td><td>Roll a secret key (Developer Console or API)</td></tr>
 <tr><td><span class="s7-method">DELETE</span></td><td class="mono">/v1/keys/:id</td><td>Revoke a key immediately</td></tr></tbody></table></div>
       <h3>Example request</h3>
       <div class="s7-code-card">
@@ -675,7 +675,7 @@ print(result.id, result.status)</code></pre>
 <article class="s7-panel" data-s7-panel="sandbox" hidden>
       <p class="s7-crumb">Documentation / Build</p>
       <h2>Sandbox / Test mode</h2>
-      <p class="s7-lede">Test mode is a full sandbox: test keys, test cards, simulated RenPay QR, terminal simulation, and webhook delivery to your staging endpoint. No real money moves. The Console toggles between Test and Live, and keys from one mode never work in the other.</p>
+      <p class="s7-lede">Test mode is a full sandbox: test keys, test cards, simulated RenPay QR, terminal simulation, and webhook delivery to your staging endpoint. No real money moves. The Developer Console toggles between Test and Live, and keys from one mode never work in the other.</p>
       <h3>Endpoints</h3>
       <div class="s7-table-wrap"><table class="s7-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s7-method">POST</span></td><td class="mono">/v1/payments</td><td>Sandbox payment with a test card</td></tr>
 <tr><td><span class="s7-method">POST</span></td><td class="mono">/v1/webhook_endpoints/:id/test</td><td>Fire a test webhook event</td></tr>
@@ -714,13 +714,13 @@ print(result.id, result.status)</code></pre>
 }</code></pre></div>
       <h3>Good to know</h3>
       <ul class="check-list"><li>Test card pm_card_visa_test always succeeds. pm_card_declined_test always declines.</li>
-<li>Simulate disputes, payout delays, and webhook failures from the Console before going live.</li>
+<li>Simulate disputes, payout delays, and webhook failures from the Developer Console before going live.</li>
 <li>Going live is a key swap. Your integration code does not change.</li></ul>
     </article>
 <article class="s7-panel" data-s7-panel="changelog" hidden>
       <p class="s7-crumb">Documentation / Build</p>
       <h2>Changelog</h2>
-      <p class="s7-lede">API changes are versioned and announced here. Breaking changes ship under a new API version with a migration window; additive changes, new fields, new events, and new payment methods, ship in place. Pin your version in the Console so upgrades happen on your schedule.</p>
+      <p class="s7-lede">API changes are versioned and announced here. Breaking changes ship under a new API version with a migration window; additive changes, new fields, new events, and new payment methods, ship in place. Pin your version in the Developer Console so upgrades happen on your schedule.</p>
       <h3>Endpoints</h3>
       <div class="s7-table-wrap"><table class="s7-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s7-method">GET</span></td><td class="mono">/v1/changelog</td><td>List API changes</td></tr>
 <tr><td><span class="s7-method">GET</span></td><td class="mono">/v1/version</td><td>Current and pinned API version</td></tr></tbody></table></div>
@@ -772,6 +772,6 @@ print(result.id, result.status)</code></pre>
     <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
   </footer>
 </main>
-<script src="assets/app.js?v=67"></script>
+<script src="assets/app.js?v=68"></script>
 </body>
 </html>

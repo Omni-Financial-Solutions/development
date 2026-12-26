@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni Billing (Sample 5)</title>
-<meta name="description" content="Omni Billing experiment page: subscriptions, usage and Alfie revenue recovery for Loopwork AI.">
+<title>Omni SAAS dashboard</title>
+<meta name="description" content="Omni SAAS dashboard: subscriptions, usage and Alfie revenue recovery for Loopwork AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=67">
+<link rel="stylesheet" href="assets/style.css?v=68">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -27,15 +27,14 @@
   <a class="brand" href="index.html" aria-label="OMNI home">
     <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
     <span class="brand-name">OMNI</span>
-    <span class="brand-sub">Billing · Sample 5</span>
+    <span class="brand-sub">SAAS dashboard</span>
   </a>
-  <div class="top-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+  <div class="top-actions s5-top-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
 </header>
 <main class="s5-main">
 <section class="view active" id="view-billing">
   <div class="dash-shell">
     <aside class="dash-side">
-      <div class="dash-brand"><span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span></div>
       <div class="biz-switch"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Loopwork AI</strong><small>Developer tools · SaaS</small></div><span>⌄</span></div>
       <nav class="dash-nav">
         <span class="nav-group">Billing</span>
@@ -152,7 +151,7 @@
           <div class="payout-row"><p><strong>Enterprise</strong><small>Custom limits · priority support</small></p><strong>$4,800<span class="s5-per">/mo</span></strong></div>
           <div class="payout-row"><p><strong>Scale</strong><small>Metered API and tokens included</small></p><strong>$1,450<span class="s5-per">/mo</span></strong></div>
           <div class="payout-row"><p><strong>Starter</strong><small>For first teams shipping</small></p><strong>$290<span class="s5-per">/mo</span></strong></div>
-        </div><p class="panel-note">New plan setup starts here in the experiment build. Existing subscribers keep their current pricing until you move them.</p></div>
+        </div><p class="panel-note">New plan setup starts here. Existing subscribers keep their current pricing until you move them.</p></div>
       </div>
       <div class="s5-screen" data-s5-screen="settings" hidden>
         <div class="panel"><div class="panel-head"><h3>Billing settings</h3><span class="mono-note">Loopwork AI</span></div>
@@ -166,7 +165,7 @@
     <aside class="panel alfie-rail" id="bill-alfie-rail" aria-label="Alfie for billing">
       <div class="rail-head">
         <div class="alfie-title"><h3>Alfie</h3><span class="nav-badge" id="bill-alfie-badge" title="Billing items waiting for you">2</span></div>
-        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-homeontext="billing">Expand</button><button class="rail-btn rail-collapse-btn" id="bill-alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
+        <div class="rail-head-actions"><button class="rail-btn alfie-open-btn" data-alfie-context="billing">Expand</button><button class="rail-btn rail-collapse-btn" id="bill-alfie-homeollapse-btn" aria-label="Collapse Alfie panel">›</button></div>
       </div>
       <button class="rail-strip" id="bill-alfie-strip" aria-label="Expand Alfie panel">
         <span class="strip-chev">‹</span>
@@ -186,17 +185,17 @@
       <div class="rail-ask">
         <label for="bill-alfie-ask-input">Ask Alfie</label>
         <div class="ask-row"><input id="bill-alfie-ask-input" type="text" placeholder="Ask about billing…" autocomplete="off"><button class="btn btn-grad btn-sm" id="bill-alfie-ask-send">Send</button></div>
-        <button class="ask-expand alfie-open-btn" data-alfie-homeontext="billing">Open the full conversation</button>
+        <button class="ask-expand alfie-open-btn" data-alfie-context="billing">Open the full conversation</button>
       </div>
     </aside>
       </div>
+      <footer class="s5-footer">
+        <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+        <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+      </footer>
     </div>
   </div>
 </section>
-<footer class="s5-footer">
-  <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
-  <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
-</footer>
 </main>
 <!-- Alfie conversation drawer -->
 <div class="alfie-scrim" id="alfie-scrim" hidden></div>
@@ -206,19 +205,19 @@
     <button class="rail-btn" id="alfie-drawer-close" aria-label="Close Alfie conversation">Close ×</button>
   </div>
   <div class="alfie-homehips" id="alfie-homehips">
-    <button class="alfie-homehip">Can we afford a second barista in December?</button>
-    <button class="alfie-homehip">What is our cash position next Friday?</button>
-    <button class="alfie-homehip">Why were card fees higher this week?</button>
+    <button class="alfie-homehip">Which failed payments can Alfie recover today?</button>
+    <button class="alfie-homehip">How is usage tracking against forecast?</button>
+    <button class="alfie-homehip">Which trials convert this week?</button>
   </div>
   <div class="alfie-thread" id="alfie-thread">
-    <div class="alfie-msg bot">Hi Jordan. Today at Maple &amp; Main is reconciled: $3,842.16 in sales across 96 payments, $412.66 of HST set aside, and $3,611.58 on its way to you tomorrow. Ask me anything about the week.</div>
+    <div class="alfie-msg bot">Hi Sana. Loopwork AI billing is reconciled: $48,290 in MRR across 1,284 subscriptions, $18,940 metered for November, and $1,940 of $2,314 in failed payments recovered. Ask me anything about billing.</div>
   </div>
   <div class="drawer-ask">
-    <input id="alfie-drawer-input" type="text" placeholder="Ask Alfie about Maple &amp; Main…" autocomplete="off">
+    <input id="alfie-drawer-input" type="text" placeholder="Ask Alfie about Loopwork AI…" autocomplete="off">
     <button class="btn btn-grad" id="alfie-drawer-send">Send</button>
   </div>
 </aside>
 
-<script src="assets/app.js?v=67"></script>
+<script src="assets/app.js?v=68"></script>
 </body>
 </html>

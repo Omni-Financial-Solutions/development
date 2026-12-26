@@ -110,20 +110,20 @@ renderChart("today");
 /* ---------- (g) Terminal POS (guarded: absent on Sample 2) ---------- */
 if($("#pos-items")){
 const ITEMS = [
-  { id:"espresso",  name:"Espresso",        price:3.75,  tile:"ES", color:"#FDEBD3" },
-  { id:"latte",     name:"Café latte",      price:5.50,  tile:"CL", color:"#F1EAFB" },
-  { id:"capp",      name:"Cappuccino",      price:5.25,  tile:"CA", color:"#E0EDFB" },
-  { id:"beans",     name:"House beans 1 kg",price:32.00, tile:"HB", color:"#EDE9FE" },
-  { id:"mug",       name:"Stoneware mug",   price:19.00, tile:"SM", color:"#FDEBD3" },
-  { id:"croissant", name:"Croissant",       price:4.25,  tile:"CR", color:"#F1EAFB" },
-  { id:"sandwich",  name:"Turkey sandwich", price:12.75, tile:"TS", color:"#E0EDFB" },
-  { id:"tea",       name:"Herbal tea",      price:4.00,  tile:"HT", color:"#EDE9FE" },
-  { id:"giftcard",  name:"Gift card $25",   price:25.00, tile:"GC", color:"#FAE8FF" },
+  { id:"espresso",  name:"Espresso",        price:3.75,  img:"https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&h=375&q=75&auto=format&fit=crop", alt:"Cup of espresso" },
+  { id:"latte",     name:"Café latte",      price:5.50,  img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&h=375&q=75&auto=format&fit=crop", alt:"Café lattes with latte art" },
+  { id:"capp",      name:"Cappuccino",      price:5.25,  img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&h=375&q=75&auto=format&fit=crop", alt:"Cappuccino with latte art" },
+  { id:"beans",     name:"House beans 1 kg",price:32.00, img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&h=375&q=75&auto=format&fit=crop", alt:"Bag of house coffee beans" },
+  { id:"mug",       name:"Stoneware mug",   price:19.00, img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&h=375&q=75&auto=format&fit=crop", alt:"White stoneware mug" },
+  { id:"croissant", name:"Croissant",       price:4.25,  img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&h=375&q=75&auto=format&fit=crop", alt:"Fresh croissants" },
+  { id:"sandwich",  name:"Turkey sandwich", price:12.75, img:"https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&h=375&q=75&auto=format&fit=crop", alt:"Turkey sandwich on a board" },
+  { id:"tea",       name:"Herbal tea",      price:4.00,  img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&h=375&q=75&auto=format&fit=crop", alt:"Cup of herbal tea with biscuits" },
+  { id:"giftcard",  name:"Gift card $25",   price:25.00, img:"https://thecrochetboutique.co.uk/cdn/shop/files/giftcard01.jpg?v=1730761750&width=533", alt:"Gift card in a kraft envelope" },
 ];
 const cart = new Map(); /* id -> qty */
 const posItems = $("#pos-items");
 posItems.innerHTML = ITEMS.map(i =>
-  `<button class="pos-item" data-item="${i.id}"><span class="pos-tile" style="background:${i.color}">${i.tile}</span><strong>${i.name}</strong><small>${money(i.price)}</small></button>`).join("");
+  `<button class="pos-item" data-item="${i.id}" aria-label="Add ${i.name}, ${money(i.price)}"><img class="pos-item-img" src="${i.img}" alt="${i.alt}" loading="lazy"><span class="pos-copy"><strong>${i.name}</strong><small>${money(i.price)}</small></span></button>`).join("");
 $$(".pos-item", posItems).forEach(b => b.addEventListener("click", () => {
   const id = b.dataset.item;
   cart.set(id, (cart.get(id) || 0) + 1);
@@ -142,7 +142,7 @@ function renderCart(){
   } else {
     lines.innerHTML = [...cart.entries()].map(([id,qty]) => {
       const it = ITEMS.find(i => i.id === id);
-      return `<div class="cart-line"><span class="cl-name">${it.name}<small>${money(it.price)} each</small></span>
+      return `<div class="cart-line"><img class="cl-thumb" src="${it.img}" alt=""><span class="cl-name">${it.name}<small>${money(it.price)} each</small></span>
         <span class="qty"><button data-qty="${id}|-1" aria-label="Remove one">−</button><b>${qty}</b><button data-qty="${id}|1" aria-label="Add one">+</button></span>
         <span class="cl-amt">${money(it.price * qty)}</span></div>`;
     }).join("");
@@ -357,12 +357,14 @@ const alfieThread = $("#alfie-thread");
 function openAlfieDrawer(){
   if(alfieDrawer){ alfieDrawer.classList.add("open"); alfieDrawer.setAttribute("aria-hidden","false"); }
   if(document.body.classList.contains("sample-2")) document.body.classList.add("s2-alfie-open");
+  if(document.body.classList.contains("sample-5")) document.body.classList.add("s5-alfie-open");
   if(alfieScrim) alfieScrim.hidden = false;
   const inp = $("#alfie-drawer-input"); if(inp) inp.focus();
 }
 function closeAlfieDrawer(){
   if(alfieDrawer){ alfieDrawer.classList.remove("open"); alfieDrawer.setAttribute("aria-hidden","true"); }
   document.body.classList.remove("s2-alfie-open");
+  document.body.classList.remove("s5-alfie-open");
   if(alfieScrim) alfieScrim.hidden = true;
 }
 $$(".alfie-open-btn").forEach(btn => btn.addEventListener("click", () => {

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni Developer Console (Sample 6)</title>
+<title>Omni Developer Console</title>
 <meta name="description" content="Omni Developer Console: API keys, webhooks, logs, events, sandbox and workbench for Loopwork AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=67">
+<link rel="stylesheet" href="assets/style.css?v=68">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
@@ -23,7 +23,7 @@
   <a class="brand" href="index.html" aria-label="OMNI home">
     <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
     <span class="brand-name">OMNI</span>
-    <span class="brand-sub">Console · Sample 6</span>
+    <span class="brand-sub">Developer Console</span>
   </a>
   <div class="s6-top-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="s6-env" role="group" aria-label="Environment">
@@ -37,13 +37,13 @@
 
 <main class="s6-main">
   <div class="s6-shell">
-    <aside class="s6-side" id="s6-side" aria-label="Console navigation">
+    <aside class="s6-side" id="s6-side" aria-label="Developer Console navigation">
       <div class="s6-account">
         <span class="s6-avatar" aria-hidden="true">L</span>
         <div><strong>Loopwork AI</strong><small id="s6-env-note">Test mode · Sandbox keys, no real money moves</small></div>
       </div>
       <nav class="s6-nav">
-        <span class="s6-nav-group">Console</span>
+        <span class="s6-nav-group">Developer Console</span>
         <button type="button" class="s6-nav-item active" data-s6-nav="overview">Overview</button>
         <button type="button" class="s6-nav-item" data-s6-nav="keys">API keys</button>
         <button type="button" class="s6-nav-item" data-s6-nav="webhooks">Webhooks <span class="s6-badge" id="s6-hook-badge">1 retrying</span></button>
@@ -59,12 +59,12 @@
       <div class="s6-side-card">
         <strong>Need the reference?</strong>
         <p>Endpoints, code samples and error codes live in the public documentation.</p>
-        <a class="btn btn-dark btn-sm" href="sample-7.html">Open Documentation · Sample 7</a>
+        <a class="btn btn-dark btn-sm" href="sample-7.html">Open Documentation</a>
       </div>
     </aside>
 
     <div class="s6-content">
-      <button type="button" class="btn btn-ghost-dark btn-sm s6-nav-toggle" id="s6-nav-toggle" aria-expanded="false" aria-controls="s6-side">Console menu</button>
+      <button type="button" class="btn btn-ghost-dark btn-sm s6-nav-toggle" id="s6-nav-toggle" aria-expanded="false" aria-controls="s6-side">Developer Console menu</button>
 
       <!-- Overview -->
       <section class="s6-screen active" data-s6-screen="overview" aria-labelledby="s6-overview-title">
@@ -111,7 +111,7 @@
 
       <!-- API keys -->
       <section class="s6-screen" data-s6-screen="keys" aria-labelledby="s6-keys-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / API keys</span><h2 id="s6-keys-title">API keys</h2><p>Publishable keys identify your account in the browser. Secret keys stay server-side only. Keys roll instantly, with a 24-hour grace window for the old key.</p></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / API keys</span><h2 id="s6-keys-title">API keys</h2><p>Publishable keys identify your account in the browser. Secret keys stay server-side only. Keys roll instantly, with a 24-hour grace window for the old key.</p></div>
         <button type="button" class="btn btn-dark btn-sm" id="s6-new-restricted">Create restricted key</button></div>
         <article class="s6-card">
           <div class="s6-card-head"><h3>Standard keys</h3><span class="s6-muted" data-s6-env-label>Test mode</span></div>
@@ -131,7 +131,7 @@
 
       <!-- Webhooks -->
       <section class="s6-screen" data-s6-screen="webhooks" aria-labelledby="s6-hooks-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Webhooks</span><h2 id="s6-hooks-title">Webhooks</h2><p>Signed event deliveries to your server. Failed deliveries retry for 72 hours with backoff. Verify the signature before you fulfil.</p></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Webhooks</span><h2 id="s6-hooks-title">Webhooks</h2><p>Signed event deliveries to your server. Failed deliveries retry for 72 hours with backoff. Verify the signature before you fulfil.</p></div>
         <button type="button" class="btn btn-dark btn-sm" id="s6-add-endpoint">Add endpoint</button></div>
         <article class="s6-card">
           <div class="s6-card-head"><h3>Endpoints</h3><span class="s6-muted" data-s6-env-label>Test mode</span></div>
@@ -166,7 +166,7 @@
 
       <!-- Logs -->
       <section class="s6-screen" data-s6-screen="logs" aria-labelledby="s6-logs-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Logs</span><h2 id="s6-logs-title">API logs</h2><p>Every request with method, endpoint, status and latency. Select a row for the full request and response.</p></div></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Logs</span><h2 id="s6-logs-title">API logs</h2><p>Every request with method, endpoint, status and latency. Select a row for the full request and response.</p></div></div>
         <article class="s6-card">
           <form class="s6-filters" id="s6-log-filters">
             <label>Method<select id="s6-log-method"><option value="">All methods</option><option>GET</option><option>POST</option></select></label>
@@ -182,7 +182,7 @@
 
       <!-- Events -->
       <section class="s6-screen" data-s6-screen="events" aria-labelledby="s6-events-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Events</span><h2 id="s6-events-title">Events</h2><p>The event stream behind your webhooks. Inspect a payload or replay an event to your endpoints.</p></div></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Events</span><h2 id="s6-events-title">Events</h2><p>The event stream behind your webhooks. Inspect a payload or replay an event to your endpoints.</p></div></div>
         <article class="s6-card">
           <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Event</th><th>Object</th><th>Created</th><th>Delivery</th><th></th></tr></thead>
           <tbody id="s6-event-body">
@@ -196,7 +196,7 @@
 
       <!-- Sandbox -->
       <section class="s6-screen" data-s6-screen="sandbox" aria-labelledby="s6-sandbox-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Sandbox</span><h2 id="s6-sandbox-title">Sandbox</h2><p>Test data and simulations. Nothing here moves real money, and every simulation lands in Logs, Events and Webhooks.</p></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Sandbox</span><h2 id="s6-sandbox-title">Sandbox</h2><p>Test data and simulations. Nothing here moves real money, and every simulation lands in Logs, Events and Webhooks.</p></div>
         <button type="button" class="btn btn-ghost-dark btn-sm" id="s6-reset-sandbox">Reset test data</button></div>
         <div class="s6-grid2">
           <article class="s6-card">
@@ -223,7 +223,7 @@
 
       <!-- Workbench -->
       <section class="s6-screen" data-s6-screen="workbench" aria-labelledby="s6-work-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Workbench</span><h2 id="s6-work-title">Workbench</h2><p>Run API requests against the sandbox. Every run is written to Logs with its latency.</p></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Workbench</span><h2 id="s6-work-title">Workbench</h2><p>Run API requests against the sandbox. Every run is written to Logs with its latency.</p></div>
         <a class="btn btn-ghost-dark btn-sm" href="sample-7.html#payments">Endpoint reference</a></div>
         <article class="s6-card">
           <form id="s6-work-form" novalidate>
@@ -251,7 +251,7 @@
 
       <!-- Team -->
       <section class="s6-screen" data-s6-screen="team" aria-labelledby="s6-team-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Team &amp; access</span><h2 id="s6-team-title">Team &amp; access</h2><p>Who can see keys, webhooks and logs. Admins manage access, Developers build, Viewers read.</p></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Team &amp; access</span><h2 id="s6-team-title">Team &amp; access</h2><p>Who can see keys, webhooks and logs. Admins manage access, Developers build, Viewers read.</p></div>
         <button type="button" class="btn btn-dark btn-sm" id="s6-invite">Invite developer</button></div>
         <article class="s6-card">
           <div class="s6-table-wrap"><table class="s6-table"><thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Last active</th><th></th></tr></thead>
@@ -265,7 +265,7 @@
 
       <!-- Settings -->
       <section class="s6-screen" data-s6-screen="settings" aria-labelledby="s6-settings-title" hidden>
-        <div class="s6-head"><div><span class="s6-crumb">Console / Settings</span><h2 id="s6-settings-title">Settings</h2><p>Account, API version and limits for Loopwork AI.</p></div></div>
+        <div class="s6-head"><div><span class="s6-crumb">Developer Console / Settings</span><h2 id="s6-settings-title">Settings</h2><p>Account, API version and limits for Loopwork AI.</p></div></div>
         <article class="s6-card">
           <div class="s6-card-head"><h3>API settings</h3></div>
           <form id="s6-settings-form">
@@ -307,6 +307,6 @@
 </aside>
 <div class="s6-toast" id="s6-toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.js?v=67"></script>
+<script src="assets/app.js?v=68"></script>
 </body>
 </html>

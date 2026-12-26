@@ -108,3 +108,14 @@ Dashboard (sample-2), Billing (sample-5), Console (sample-6) and
 Documentation (sample-7) only. Default bright, choice shared across
 the four pages via localStorage "omni-theme", applied before first
 paint. Home, Terminal and Checkout unchanged. Assets ?v=66.
+
+RENAMES + LAYOUT 2026-12-25: user-facing names settled, filenames
+unchanged. Sample 3 is POS terminal, Sample 4 is Omni online
+checkout, Sample 5 is SAAS dashboard (exact caps SAAS), Sample 6 is
+Developer Console, Sample 7 is Documentation. No "Sample N" labels
+remain user-facing. SAAS dashboard layout now matches the business
+dashboard: full-screen fluid shell, single topbar logo (sidebar logo
+removed), sticky sidebar, Alfie rail, drawer pushes content on
+desktop, theme toggle, legal strip inside the main column; Loopwork
+AI customer and billing screens/data preserved. POS terminal product
+grid and cart lines now carry real product photos. Assets ?v=68.
