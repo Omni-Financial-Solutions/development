@@ -1934,3 +1934,119 @@ body.sample-3 #tap-done .receipt{width:100%}
   body.sample-3 .s3-phone{margin:0 auto;width:100%}
   body.sample-3 .s3-device{margin-top:52px}
 }
+
+/* POS true form factors (sample-3, 2026-12-26): devices built to their
+   physical shape. Register/Stand landscape, products left, selected
+   items outlined right. Terminal long portrait handheld. Tap phone
+   portrait + screenless reader. */
+body.sample-3 .term-wrap{max-width:1456px}
+body.sample-3 .s3-pair,body.sample-3 .s3-terminal-pair,body.sample-3 .s3-tap-grid{background:linear-gradient(to bottom,#F7F7F5 0 84%,#E8E8E2 84% 100%);border-radius:36px;padding:38px 38px 30px}
+body.sample-3 .s3-terminal-pair,body.sample-3 .s3-tap-grid{background:#F4F4F4}
+body.sample-3 .s3-frame{background:transparent;padding:0;box-shadow:none;display:flex;flex-direction:column;align-items:center}
+body.sample-3 .s3-frame .pos-card{width:100%;border:14px solid #10151A;border-radius:30px;box-shadow:var(--shadow)}
+/* landscape seller screens: products left, selected items outlined right */
+body.sample-3 .s3-seller{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head head" "items cart";column-gap:20px;padding:22px}
+body.sample-3 .s3-seller .pos-head{grid-area:head;margin-bottom:16px}
+body.sample-3 .s3-seller .s3-items{grid-area:items;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+body.sample-3 .s3-seller .pos-cart{grid-area:cart;margin:0;border:2px solid #10151A;border-radius:20px;padding:16px;background:#FBFBF9;display:flex;flex-direction:column;min-height:0}
+body.sample-3 .s3-seller .pos-cart::before{content:"Selected items";font-family:var(--font-d);font-weight:800;font-size:15px;margin-bottom:8px}
+body.sample-3 .s3-seller .s3-lines{flex:1;overflow-y:auto;min-height:120px}
+body.sample-3 .s3-seller .cl-thumb{width:38px;height:38px}
+body.sample-3 .s3-seller .cart-line{font-size:13.5px}
+body.sample-3 .s3-seller .cl-amt{min-width:54px}
+body.sample-3 .s3-seller-actions{flex-direction:column-reverse}
+body.sample-3 .s3-seller-actions .btn{width:100%;min-width:0}
+/* Register: wide counter unit + separate landscape customer display */
+body.sample-3 .s3-pair-register{grid-template-columns:minmax(0,1.62fr) minmax(0,.92fr);gap:36px;align-items:end}
+body.sample-3 .s3-pair-register .s3-seller{min-height:572px}
+body.sample-3 .s3-register-neck{width:190px;height:36px;background:linear-gradient(to bottom,#2A3138,#10151A);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+body.sample-3 .s3-register-foot{width:440px;max-width:72%;height:18px;background:#10151A;border-radius:999px;box-shadow:0 10px 22px -10px rgba(11,14,17,.5)}
+body.sample-3 .s3-cust-register{border-radius:26px;padding:12px}
+body.sample-3 .s3-cust-register .cust-screen{min-height:486px;border-radius:18px;padding:24px}
+body.sample-3 .s3-cust-register .cust-amount{font-size:46px}
+body.sample-3 .s3-cust-lines{border:1px solid var(--line-light);border-radius:16px;padding:14px 16px}
+body.sample-3 .s3-cust-lines:empty{border:0;padding:0}
+/* Stand: tablet landscape on a swivel stand */
+body.sample-3 .s3-pair-stand{grid-template-columns:minmax(0,1.45fr) minmax(0,.95fr);gap:36px;align-items:end}
+body.sample-3 .s3-pair-stand .s3-seller{grid-template-columns:minmax(0,1fr) 272px;min-height:512px}
+body.sample-3 .s3-frame-tablet .pos-card{border-width:12px;border-radius:26px}
+body.sample-3 .s3-stand-neck{width:120px;height:52px;background:linear-gradient(to bottom,#2A3138,#10151A);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+body.sample-3 .s3-stand-base{width:340px;max-width:76%;height:18px;background:#10151A;border-radius:999px;box-shadow:0 10px 22px -10px rgba(11,14,17,.5)}
+body.sample-3 .s3-cust-tablet{border-radius:26px;padding:12px}
+body.sample-3 .s3-cust-tablet .cust-screen{min-height:470px;border-radius:18px;padding:24px}
+body.sample-3 .s3-cust-tablet .cust-amount{font-size:44px}
+/* Terminal: long portrait handheld, like an Android phone with printer */
+body.sample-3 .s3-terminal-pair{grid-template-columns:repeat(2,minmax(0,392px));justify-content:center;gap:52px}
+body.sample-3 .s3-terminal-pair .s3-view-label{text-align:center}
+body.sample-3 .s3-handheld,body.sample-3 .s3-handheld-cust{position:relative;width:min(364px,100%);margin:0 auto;background:linear-gradient(160deg,#232B32,#10151A 60%);border-radius:48px;padding:56px 14px 24px;box-shadow:var(--shadow)}
+body.sample-3 .s3-handheld-printer{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:132px;height:11px;border-radius:999px;background:#05080A;box-shadow:inset 0 2px 4px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.14)}
+body.sample-3 .s3-handheld-slot{position:absolute;right:-3px;top:190px;width:5px;height:158px;border-radius:3px;background:#2A3138}
+body.sample-3 .s3-handheld-screen{border-radius:34px;padding:18px;height:712px;display:flex;flex-direction:column;box-shadow:none}
+body.sample-3 .s3-handheld-screen .pos-items{grid-template-columns:repeat(2,1fr);gap:9px;overflow-y:auto;padding-right:2px}
+body.sample-3 .s3-handheld-screen .pos-item-img{aspect-ratio:auto;height:62px}
+body.sample-3 .s3-handheld-screen .pos-copy{padding:8px 10px 10px}
+body.sample-3 .s3-handheld-screen .pos-item strong{font-size:13px}
+body.sample-3 .s3-handheld-screen .pos-cart{margin-top:14px;border:2px solid #10151A;border-radius:18px;padding:13px 14px;background:#FBFBF9}
+body.sample-3 .s3-handheld-screen #cart-lines{max-height:118px;overflow-y:auto}
+body.sample-3 .s3-handheld-screen .cl-thumb{width:34px;height:34px}
+body.sample-3 .s3-handheld-screen .cart-line{font-size:13px;padding:6px 0}
+body.sample-3 .s3-handheld-screen #cart-clear{width:100%;margin-top:10px}
+body.sample-3 .s3-handheld-cust{position:relative;top:auto}
+body.sample-3 .s3-handheld-cust .cust-screen{min-height:712px;border-radius:34px;padding:22px}
+body.sample-3 .s3-handheld-cust .cust-amount{font-size:42px}
+body.sample-3 .s3-handheld-cust .pay-option{padding:14px;border-radius:18px}
+body.sample-3 .s3-handheld-cust .cust-base{display:none}
+/* Tap: portrait phone app + screenless reader beside it */
+body.sample-3 .s3-tap-grid{grid-template-columns:minmax(0,404px) minmax(0,1fr);gap:44px;align-items:start}
+body.sample-3 .s3-tap-grid .s3-view-label{text-align:center}
+body.sample-3 .s3-phone{position:relative;width:min(364px,100%);margin:0 auto;border-radius:50px;padding:14px;background:linear-gradient(160deg,#232B32,#10151A 60%)}
+body.sample-3 .s3-phone-notch{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:104px;height:24px;border-radius:999px;background:#10151A;z-index:2}
+body.sample-3 .s3-phone-screen{border-radius:38px;padding:52px 18px 20px;min-height:712px;display:flex;flex-direction:column}
+body.sample-3 .s3-tap-items{gap:8px}
+body.sample-3 .s3-tap-items .pos-item-img{aspect-ratio:auto;height:54px}
+body.sample-3 .s3-tap-items .pos-copy{padding:7px 9px 9px}
+body.sample-3 .s3-tap-items .pos-item strong{font-size:12.5px}
+body.sample-3 #tap-lines{max-height:128px;overflow-y:auto}
+body.sample-3 .s3-phone-screen .cl-thumb{width:34px;height:34px}
+body.sample-3 .s3-phone-screen .cart-line{font-size:13px;padding:6px 0}
+body.sample-3 .s3-phone-screen .s3-seller-actions{flex-direction:row}
+body.sample-3 .s3-tap-stage{background:transparent;padding:18px 0 0}
+body.sample-3 .s3-reader{width:216px;border-radius:48px}
+@media(max-width:1120px){
+  body.sample-3 .s3-pair-register,body.sample-3 .s3-pair-stand{grid-template-columns:1fr}
+  body.sample-3 .s3-cust-register,body.sample-3 .s3-cust-tablet{max-width:760px;margin:0 auto;width:100%}
+}
+@media(max-width:900px){
+  body.sample-3 .s3-pair,body.sample-3 .s3-terminal-pair,body.sample-3 .s3-tap-grid{grid-template-columns:1fr;padding:26px 18px 22px}
+  body.sample-3 .s3-seller,body.sample-3 .s3-pair-stand .s3-seller{grid-template-columns:minmax(0,1fr) 248px;min-height:0}
+  body.sample-3 .s3-seller .s3-items{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  body.sample-3 .s3-seller,body.sample-3 .s3-pair-stand .s3-seller{grid-template-columns:1fr;grid-template-areas:"head" "items" "cart"}
+  body.sample-3 .s3-seller .s3-items{grid-template-columns:repeat(3,1fr);gap:8px}
+  body.sample-3 .s3-seller .pos-copy{padding:7px 8px 9px}
+  body.sample-3 .s3-seller .pos-item strong{font-size:12px}
+  body.sample-3 .s3-seller .s3-lines{min-height:0}
+  body.sample-3 .s3-frame .pos-card{border-width:10px;border-radius:24px}
+  body.sample-3 .s3-cust-register .cust-screen,body.sample-3 .s3-cust-tablet .cust-screen{min-height:0}
+  body.sample-3 .s3-handheld-screen{height:660px}
+  body.sample-3 .s3-handheld-cust .cust-screen{min-height:660px}
+  body.sample-3 .s3-phone-screen{min-height:660px}
+}
+/* landscape customer displays: order left, payment right */
+body.sample-3 .pos-item-img{color:transparent;font-size:0}
+body.sample-3 .s3-pair-register{grid-template-columns:minmax(0,1.45fr) minmax(0,1.05fr)}
+body.sample-3 .s3-pair-stand{grid-template-columns:minmax(0,1.3fr) minmax(0,1.05fr)}
+body.sample-3 .s3-cust-register .cust-screen{min-height:432px}
+body.sample-3 .s3-cust-tablet .cust-screen{min-height:420px}
+body.sample-3 .s3-cust-register [data-cust-main],body.sample-3 .s3-cust-tablet [data-cust-main]{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+body.sample-3 .s3-cust-register [data-cust-main]:has([data-cust-pay]:not([hidden])),body.sample-3 .s3-cust-tablet [data-cust-main]:has([data-cust-pay]:not([hidden])){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:20px;grid-template-areas:"amount pay" "status pay" "lines pay"}
+body.sample-3 .s3-cust-register [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-amount],body.sample-3 .s3-cust-tablet [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-amount]{grid-area:amount}
+body.sample-3 .s3-cust-register [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-status],body.sample-3 .s3-cust-tablet [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-status]{grid-area:status}
+body.sample-3 .s3-cust-register [data-cust-main]:has([data-cust-pay]:not([hidden])) .s3-cust-lines,body.sample-3 .s3-cust-tablet [data-cust-main]:has([data-cust-pay]:not([hidden])) .s3-cust-lines{grid-area:lines}
+body.sample-3 .s3-cust-register [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-pay],body.sample-3 .s3-cust-tablet [data-cust-main]:has([data-cust-pay]:not([hidden])) [data-cust-pay]{grid-area:pay}
+body.sample-3 .s3-cust-register .pay-option,body.sample-3 .s3-cust-tablet .pay-option{padding:13px;gap:12px;border-radius:16px}
+body.sample-3 .s3-cust-register .qr-box,body.sample-3 .s3-cust-tablet .qr-box{width:82px;height:82px}
+body.sample-3 .s3-cust-register .qr-box svg,body.sample-3 .s3-cust-tablet .qr-box svg{width:100%;height:100%}
+body.sample-3 .s3-cust-register .pay-opt-copy strong,body.sample-3 .s3-cust-tablet .pay-opt-copy strong{font-size:15px}
+@media(max-width:1120px){body.sample-3 .s3-pair-register,body.sample-3 .s3-pair-stand{grid-template-columns:1fr}}

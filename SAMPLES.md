@@ -130,3 +130,12 @@ Terminal $399 (existing working flow, labelled), Stand $249
 (tablet seller screen, spin to customer), Tap $69 (screenless
 reader; seller sets amount/items in phone app, sends to Tap,
 reader lights, customer tap or RenPay, receipt). Assets ?v=70.
+
+POS FORM FACTORS 2026-12-26: device previews rebuilt to physical
+shape. Register and Stand are wide landscape screens on counter
+bases/stands, products left, selected items outlined right, with
+separate landscape customer displays (order left, payment right).
+Terminal is a long portrait handheld with printer slot and side
+card slot, seller and customer views. Tap is a portrait phone app
+beside the small screenless reader. Page column widened to 1456px.
+All sale/payment/reset flows unchanged. Assets ?v=71.
