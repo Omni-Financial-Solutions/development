@@ -155,3 +155,14 @@ recovery settings, plan create/edit/archive/restore, settings
 (billing, taxes, emails, recovery) with save. KPIs, MRR, dunning
 badge and Alfie rail sync with actions. Workspace switcher and
 side user wired. Bright/dark + mobile verified. Assets ?v=72.
+
+SAAS PROFILE DROPDOWN PARITY 2026-12-26: SAAS dashboard profile now
+mirrors the business dashboard location selector exactly (rotating SVG
+chevron, menu layout, selected check, keyboard/outside/Escape close,
+same font sizes). Profile reads Loopwork AI / Developer tools; menu
+lists the SAAS businesses the user controls with their kind (Loopwork
+AI Developer tools, Northbeam Analytics Analytics, Craftline Design
+tools, Fieldset CRM). No switch-to-business-dashboard option; the
+old workspace modal is removed. Selecting updates profile, eyebrow
+and Showing context, toast notes demo data stays Loopwork AI's.
+Assets ?v=73.

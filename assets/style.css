@@ -2063,7 +2063,6 @@ body.sample-5 .s5-global-hit{display:grid;gap:1px;text-align:left;padding:11px 1
 body.sample-5 button.s5-global-hit:hover{background:var(--paper-2)}
 body.sample-5 .s5-global-hit strong{font-size:14.5px}
 body.sample-5 .s5-global-hit small{font-size:12.5px;color:var(--muted)}
-body.sample-5 .s5-biz-switch{width:100%;text-align:left;font:inherit;color:inherit}
 body.sample-5 .s5-side-user{width:100%;text-align:left;font:inherit;color:inherit;border-radius:14px;padding:6px}
 body.sample-5 .s5-side-user:hover{background:var(--paper-2)}
 body.sample-5 .s5-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
@@ -2128,12 +2127,6 @@ body.sample-5 .s5-detail-grid strong{font-size:15px}
 body.sample-5 .s5-inv-lines{display:grid;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
 body.sample-5 .s5-inv-lines>div{display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
 body.sample-5 .s5-inv-lines .total{border-top:1px solid var(--line);padding-top:12px;font-family:var(--font-d);font-size:17px}
-body.sample-5 .s5-ws-list{display:grid;gap:10px;margin-top:14px}
-body.sample-5 .s5-ws-item{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:15px 17px;text-decoration:none;background:var(--paper);width:100%;font:inherit;color:inherit}
-body.sample-5 .s5-ws-item strong{display:block;font-size:15px}
-body.sample-5 .s5-ws-item small{color:var(--muted);font-size:13px}
-body.sample-5 .s5-ws-item span{margin-left:auto;font-weight:700}
-body.sample-5 .s5-ws-item.active{border-color:var(--ink)}
 body.sample-5 .s5-toast{position:fixed;z-index:310;left:50%;bottom:26px;transform:translateX(-50%);background:#0B0E11;color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 18px 44px -12px rgba(11,14,17,.45);max-width:calc(100vw - 32px);text-align:center}
 html[data-theme="dark"] body.sample-5 .s5-global-search input,html[data-theme="dark"] body.sample-5 .s5-global-results,
 html[data-theme="dark"] body.sample-5 .s5-search input,html[data-theme="dark"] body.sample-5 .s5-toolbar select,
@@ -2142,8 +2135,7 @@ html[data-theme="dark"] body.sample-5 button.s5-global-hit:hover{background:#232
 html[data-theme="dark"] body.sample-5 .s5-link-btn,html[data-theme="dark"] body.sample-5 .s5-empty strong{color:#EDF1F4}
 html[data-theme="dark"] body.sample-5 .s5-error{color:#FF9D94}
 html[data-theme="dark"] body.sample-5 .s5-toast{background:#232A31;border:1px solid var(--line)}
-html[data-theme="dark"] body.sample-5 .s5-ws-item.active{border-color:#C9CED6}
-@media(max-width:980px){body.sample-5 .s5-meters{grid-template-columns:1fr}}
+html[data-theme="dark"] @media(max-width:980px){body.sample-5 .s5-meters{grid-template-columns:1fr}}
 @media(max-width:640px){
   body.sample-5 .s5-global-search{order:3;flex:1 1 100%}
   body.sample-5 .s5-global-search input{width:100%}
@@ -2157,3 +2149,33 @@ html[data-theme="dark"] body.sample-5 .s5-ws-item.active{border-color:#C9CED6}
   body.sample-5 .s5-top-actions{width:100%;justify-content:flex-start}
   body.sample-5 .s5-toast{border-radius:22px;padding:12px 16px}
 }
+
+/* SAAS profile dropdown parity with business dashboard (2026-12-26):
+   mirrors body.sample-2 .s2-loc rules exactly; kind replaces location. */
+body.sample-5 .s5-biz{position:relative}
+body.sample-5 .s5-biz-btn{width:100%;text-align:left;border:1px solid transparent;transition:border-color .15s,background .15s;font:inherit;color:inherit}
+body.sample-5 .s5-biz-btn:hover{border-color:var(--line)}
+body.sample-5 .s5-biz-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.sample-5 .s5-biz-text{flex:1;min-width:0}
+body.sample-5 .s5-biz-btn img{width:40px;height:40px;flex:none}
+body.sample-5 .s5-biz-text strong{font-family:var(--font-d);font-size:13.5px;display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sample-5 .s5-biz-text small{font-size:12.5px;font-weight:600;color:var(--accent-dark);display:block;line-height:1.35}
+body.sample-5 .s5-biz-chev{flex:none;color:var(--muted);transition:transform .25s ease}
+body.sample-5 .s5-biz-btn[aria-expanded="true"] .s5-biz-chev{transform:rotate(180deg)}
+body.sample-5 .s5-biz-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:80;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+body.sample-5 .s5-biz-menu[hidden]{display:none}
+body.sample-5 .s5-biz-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font-family:var(--font-d);font-weight:600;font-size:14px;color:var(--ink-soft);padding:10px 12px;border-radius:11px}
+body.sample-5 .s5-biz-item:hover,body.sample-5 .s5-biz-item:focus-visible{background:var(--paper);outline:none}
+body.sample-5 .s5-biz-item.active{color:var(--ink);background:var(--accent-tint)}
+body.sample-5 .s5-biz-item-text{display:grid;gap:1px;min-width:0}
+body.sample-5 .s5-biz-item-text>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sample-5 .s5-biz-item-text small{font-family:var(--font-b,inherit);font-size:12.5px;font-weight:600;color:var(--muted)}
+body.sample-5 .s5-biz-check{visibility:hidden;font-weight:800;color:var(--accent-dark)}
+body.sample-5 .s5-biz-item.active .s5-biz-check{visibility:visible}
+body.sample-5 .s5-biz-context{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:7px}
+@media(min-width:1600px){
+  body.sample-5 .s5-biz-text strong{font-size:15px}
+  body.sample-5 .s5-biz-text small{font-size:13px}
+}
+html[data-theme="dark"] body.sample-5 .s5-biz-menu{background:#171C21}
+html[data-theme="dark"] body.sample-5 .s5-biz-item.active{color:#EDF1F4}

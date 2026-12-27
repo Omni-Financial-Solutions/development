@@ -2219,17 +2219,51 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     toast("Recovery settings saved. Alfie follows them on every retry.");
   }));
 
-  /* workspace switcher + side user */
-  const biz=$5("#s5-biz-switch");
-  if(biz) biz.addEventListener("click",()=>{
-    const root=openModal("Workspace","One login, every Omni surface.",
-      `<div class="s5-ws-list">
-        <button type="button" class="s5-ws-item active" data-s5-ws="Loopwork AI"><strong>Loopwork AI</strong><small>SAAS dashboard · current</small><span>✓</span></button>
-        <a class="s5-ws-item" href="sample-2.html"><strong>Maple &amp; Main Café</strong><small>Omni Dashboard (business)</small><span>→</span></a>
-        <a class="s5-ws-item" href="sample-6.html"><strong>Developer Console</strong><small>API keys, webhooks, logs</small><span>→</span></a>
-      </div>`);
-    $$5("[data-s5-ws]",root).forEach(b=>b.addEventListener("click",()=>{closeModal();toast("Already in the Loopwork AI workspace.");}));
-  });
+  /* SAAS business profile dropdown: same flow as the business
+     dashboard location selector; SAAS kind replaces location. */
+  const bizBtn=$5(".s5-biz-btn"),bizMenu=$5("#s5-biz-menu");
+  if(bizBtn&&bizMenu){
+    const bizItems=$$5("[data-s5-business]",bizMenu);
+    const bizName=$5("#s5-biz-name"),bizKind=$5("#s5-biz-kind");
+    const bizEyebrow=$5("#s5-biz-eyebrow"),bizContext=$5("#s5-biz-context");
+    function setBizOpen(open){
+      bizMenu.hidden=!open;
+      bizBtn.setAttribute("aria-expanded",open?"true":"false");
+    }
+    bizBtn.addEventListener("click",()=>setBizOpen(bizMenu.hidden));
+    bizBtn.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"){e.preventDefault();setBizOpen(true);const cur=bizItems.find(i=>i.classList.contains("active"))||bizItems[0];if(cur)cur.focus();}
+      if(e.key==="Escape"&&!bizMenu.hidden){setBizOpen(false);}
+    });
+    bizItems.forEach((item,i)=>{
+      item.addEventListener("click",()=>{
+        const name=item.dataset.s5Business,kind=item.dataset.s5Kind;
+        bizItems.forEach(x=>{
+          const on=x===item;
+          x.classList.toggle("active",on);
+          x.setAttribute("aria-checked",on?"true":"false");
+        });
+        if(bizName)bizName.textContent=name;
+        if(bizKind)bizKind.textContent=kind;
+        if(bizEyebrow)bizEyebrow.textContent=name+" · November";
+        if(bizContext)bizContext.textContent="Showing "+name;
+        CONTEXT.settings=name;
+        if(state.screen==="settings")show("settings");
+        bizBtn.setAttribute("aria-label","Switch business, currently "+name);
+        setBizOpen(false);
+        bizBtn.focus();
+        toast(name==="Loopwork AI"?"Showing Loopwork AI.":"Showing "+name+". Demo billing data stays Loopwork AI's.");
+      });
+      item.addEventListener("keydown",e=>{
+        if(e.key==="ArrowDown"){e.preventDefault();(bizItems[i+1]||bizItems[0]).focus();}
+        if(e.key==="ArrowUp"){e.preventDefault();(bizItems[i-1]||bizBtn).focus();}
+        if(e.key==="Escape"){e.preventDefault();setBizOpen(false);bizBtn.focus();}
+      });
+    });
+    document.addEventListener("click",e=>{
+      if(!bizMenu.hidden&&!e.target.closest(".s5-biz"))setBizOpen(false);
+    });
+  }
   const sideUser=$5("#s5-side-user");
   if(sideUser) sideUser.addEventListener("click",()=>show("settings"));
 

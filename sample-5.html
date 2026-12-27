@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=72">
+<link rel="stylesheet" href="assets/style.css?v=73">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -35,7 +35,19 @@
 <section class="view active" id="view-billing">
   <div class="dash-shell">
     <aside class="dash-side">
-      <button type="button" class="biz-switch s5-biz-switch" id="s5-biz-switch" aria-label="Switch workspace, currently Loopwork AI"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Loopwork AI</strong><small>Developer tools · SaaS</small></div><span aria-hidden="true">⌄</span></button>
+      <div class="s5-biz">
+        <button class="biz-switch s5-biz-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="s5-biz-menu" aria-label="Switch business, currently Loopwork AI">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt="">
+          <span class="s5-biz-text"><strong id="s5-biz-name">Loopwork AI</strong><small id="s5-biz-kind">Developer tools</small></span>
+          <svg class="s5-biz-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="s5-biz-menu" id="s5-biz-menu" role="menu" aria-label="SAAS businesses" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" class="s5-biz-item active" data-s5-business="Loopwork AI" data-s5-kind="Developer tools"><span class="s5-biz-item-text"><span>Loopwork AI</span><small>Developer tools</small></span><span class="s5-biz-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s5-biz-item" data-s5-business="Northbeam Analytics" data-s5-kind="Analytics"><span class="s5-biz-item-text"><span>Northbeam Analytics</span><small>Analytics</small></span><span class="s5-biz-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s5-biz-item" data-s5-business="Craftline" data-s5-kind="Design tools"><span class="s5-biz-item-text"><span>Craftline</span><small>Design tools</small></span><span class="s5-biz-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="s5-biz-item" data-s5-business="Fieldset" data-s5-kind="CRM"><span class="s5-biz-item-text"><span>Fieldset</span><small>CRM</small></span><span class="s5-biz-check" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
       <nav class="dash-nav">
         <span class="nav-group">Billing</span>
         <a class="active" href="#" data-s5-link="overview">Overview</a><a href="#" data-s5-link="subscriptions">Subscriptions</a><a href="#" data-s5-link="usage">Usage</a><a href="#" data-s5-link="invoices">Invoices</a>
@@ -48,7 +60,7 @@
 
     <div class="dash-main">
       <div class="dash-head">
-        <div><span class="eyebrow dark">Loopwork AI · November</span><h2>Billing overview</h2></div>
+        <div><span class="eyebrow dark" id="s5-biz-eyebrow">Loopwork AI · November</span><h2>Billing overview</h2><p class="s5-biz-context" id="s5-biz-context">Showing Loopwork AI</p></div>
         <span class="mono-note" id="s5-head-context">November · next run Dec 1</span>
       </div>
 
@@ -221,6 +233,6 @@
 
 <div id="s5-modal-root" hidden></div>
 <div class="s5-toast" id="s5-toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/app.js?v=72"></script>
+<script src="assets/app.js?v=73"></script>
 </body>
 </html>
