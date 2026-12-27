@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=71">
+<link rel="stylesheet" href="assets/style.css?v=72">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -29,37 +29,37 @@
     <span class="brand-name">OMNI</span>
     <span class="brand-sub">SAAS dashboard</span>
   </a>
-  <div class="top-actions s5-top-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
+  <div class="top-actions s5-top-actions"><div class="s5-global-search"><label class="s5-sr" for="s5-global-search">Search customers, invoices and plans</label><input id="s5-global-search" type="search" placeholder="Search customers, invoices, plans" autocomplete="off"><div class="s5-global-results" id="s5-global-results" hidden></div></div><a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Developer Console</a><button type="button" class="btn btn-dark btn-sm" data-s5-new-plan>New plan</button><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a></div>
 </header>
 <main class="s5-main">
 <section class="view active" id="view-billing">
   <div class="dash-shell">
     <aside class="dash-side">
-      <div class="biz-switch"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Loopwork AI</strong><small>Developer tools · SaaS</small></div><span>⌄</span></div>
+      <button type="button" class="biz-switch s5-biz-switch" id="s5-biz-switch" aria-label="Switch workspace, currently Loopwork AI"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=70&auto=format&fit=crop" alt=""><div><strong>Loopwork AI</strong><small>Developer tools · SaaS</small></div><span aria-hidden="true">⌄</span></button>
       <nav class="dash-nav">
         <span class="nav-group">Billing</span>
         <a class="active" href="#" data-s5-link="overview">Overview</a><a href="#" data-s5-link="subscriptions">Subscriptions</a><a href="#" data-s5-link="usage">Usage</a><a href="#" data-s5-link="invoices">Invoices</a>
         <span class="nav-group">Manage</span>
-        <a href="#" data-s5-link="customers">Customers</a><a href="#" data-s5-link="dunning">Dunning <span class="nav-badge">3</span></a><a href="#" data-s5-link="plans">Plans</a><a href="#" data-s5-link="settings">Settings</a>
+        <a href="#" data-s5-link="customers">Customers</a><a href="#" data-s5-link="dunning">Dunning <span class="nav-badge" id="s5-dunning-badge">3</span></a><a href="#" data-s5-link="plans">Plans</a><a href="#" data-s5-link="settings">Settings</a>
       </nav>
       <div class="side-alfie"><div><strong>Alfie is recovering revenue</strong><small>Retrying failed payments and updating expired cards as you bill.</small></div></div>
-      <div class="side-user"><span class="avatar">SR</span><div><strong>Sana Rao</strong><small>Founder</small></div></div>
+      <button type="button" class="side-user s5-side-user" id="s5-side-user" aria-label="Sana Rao, open billing settings"><span class="avatar">SR</span><div><strong>Sana Rao</strong><small>Founder</small></div></button>
     </aside>
 
     <div class="dash-main">
       <div class="dash-head">
         <div><span class="eyebrow dark">Loopwork AI · November</span><h2>Billing overview</h2></div>
-        <div class="dash-head-actions"><a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Developer Console</a><button class="btn btn-dark btn-sm" data-s5-goto="plans">New plan</button></div>
+        <span class="mono-note" id="s5-head-context">November · next run Dec 1</span>
       </div>
 
       <div class="dash-body" id="bill-body">
       <div class="dash-content">
       <div class="s5-screen" data-s5-screen="overview">
       <div class="kpi-row">
-        <article class="kpi-card"><span>Monthly recurring revenue</span><strong>$48,290</strong><small class="up">↑ 12.4% vs October</small></article>
-        <article class="kpi-card"><span>Active subscriptions</span><strong>1,284</strong><small>96 on free trials</small></article>
-        <article class="kpi-card"><span>Usage revenue, November</span><strong>$18,940</strong><small>Metered through the API</small></article>
-        <article class="kpi-card"><span>Failed payments</span><strong>23</strong><small>$2,314 at risk · Alfie is on it</small></article>
+        <article class="kpi-card"><span>Monthly recurring revenue</span><strong id="s5-kpi-mrr">$48,290</strong><small class="up">↑ 12.4% vs October</small></article>
+        <article class="kpi-card"><span>Active subscriptions</span><strong id="s5-kpi-subs">1,284</strong><small>96 on free trials</small></article>
+        <article class="kpi-card"><span>Usage revenue, November</span><strong id="s5-kpi-usage">$18,940</strong><small>Metered through the API</small></article>
+        <article class="kpi-card"><span>Failed payments</span><strong id="s5-kpi-failed">23</strong><small id="s5-kpi-failed-sub">$1,047 at risk · Alfie is on it</small></article>
       </div>
 
       <div class="dash-grid">
@@ -73,93 +73,94 @@
 
         <article class="panel">
           <div class="panel-head"><h3>Usage by metric</h3><small>November, billed Dec 1</small></div>
-          <div class="top-row"><div class="top-main"><div><strong>API calls</strong><span>42.8M events</span></div><div class="prog"><i style="width:88%"></i></div></div><strong class="top-amt">$9,412</strong></div>
-          <div class="top-row"><div class="top-main"><div><strong>AI tokens</strong><span>1.9B tokens</span></div><div class="prog"><i style="width:70%"></i></div></div><strong class="top-amt">$7,605</strong></div>
-          <div class="top-row"><div class="top-main"><div><strong>Seats</strong><span>1,284 active</span></div><div class="prog"><i style="width:36%"></i></div></div><strong class="top-amt">$3,923</strong></div>
-          <p class="panel-note">Every event arrives through <span class="mono">omni.usage.record</span> and is rated against each customer’s plan automatically.</p>
+          <div id="s5-overview-meters"></div>
         </article>
 
         <article class="panel span2">
-          <div class="panel-head"><h3>Subscriptions</h3><span class="mono-note">1,284 active · Showing largest</span></div>
-          <table class="tx-table"><thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Next billing</th><th class="r">MRR</th></tr></thead>
-          <tbody>
-            <tr><td>Copperline Systems</td><td>Enterprise</td><td><span class="status ok">Active</span></td><td>Dec 1</td><td class="r">$4,800</td></tr>
-            <tr><td>Northwind Labs</td><td>Scale</td><td><span class="status ok">Active</span></td><td>Dec 1</td><td class="r">$1,450</td></tr>
-            <tr><td>Atlas Robotics</td><td>Usage</td><td><span class="status warn">Past due</span></td><td>Retrying</td><td class="r">$612</td></tr>
-            <tr><td>Helios Health</td><td>Pro</td><td><span class="status ok">Active</span></td><td>Dec 3</td><td class="r">$290</td></tr>
-            <tr><td>Fernway Studio</td><td>Pro</td><td><span class="status pend">Trialing</span></td><td>Dec 9</td><td class="r">$0</td></tr>
-          </tbody></table>
+          <div class="panel-head"><h3>Subscriptions</h3><button type="button" class="chip-btn ghost" data-s5-goto="subscriptions">View all</button></div>
+          <div class="s5-table-wrap"><table class="tx-table"><thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Next billing</th><th class="r">MRR</th></tr></thead>
+          <tbody id="s5-overview-subs"></tbody></table></div>
         </article>
 
         <article class="panel">
-          <div class="panel-head"><h3>Dunning</h3><small>Alfie at work</small></div>
-          <div class="dun-row"><p><strong>Atlas Robotics · $612</strong><small>Card declined, Nov 24. Alfie found a newer card on file.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
-          <div class="dun-row"><p><strong>Beacon Legal · $290</strong><small>Card expired. Alfie emailed a one-tap update link.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve reminder</button><span class="fc-done" hidden>Reminder sent ✓</span></div></div>
-          <div class="dun-row"><p><strong>Kiln &amp; Co · $145</strong><small>Insufficient funds. Best retry window: payday, Nov 28.</small></p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve smart retry</button><span class="fc-done" hidden>Retry set for Nov 28 ✓</span></div></div>
-          <p class="panel-note">This month Alfie recovered <strong>$1,940 of $2,314</strong> in failed payments (84%) without Loopwork lifting a finger.</p>
-        </article>
+          <div class="panel-head"><h3>Dunning</h3><small>Alfie at work</small></div><div id="s5-overview-dunning"></div></article>
 
         <article class="panel">
-          <div class="panel-head"><h3>Recent invoices</h3><small>Auto-sent by Omni</small></div>
-          <div class="payout-row"><div><strong>INV-2214 · Copperline Systems</strong><small>Enterprise · November usage included</small></div><span class="status ok">Paid</span></div>
-          <div class="payout-row"><div><strong>INV-2213 · Northwind Labs</strong><small>Scale plan · Prorated seat change</small></div><span class="status ok">Paid</span></div>
-          <div class="payout-row"><div><strong>INV-2212 · Atlas Robotics</strong><small>Usage only · Payment failed</small></div><span class="status warn">In dunning</span></div>
-          <div class="payout-row"><div><strong>INV-2211 · Helios Health</strong><small>Pro plan · Annual discount applied</small></div><span class="status pend">Sent</span></div>
-        </article>
+          <div class="panel-head"><h3>Recent invoices</h3><small>Auto-sent by Omni</small></div><div id="s5-overview-invoices"></div><button type="button" class="chip-btn ghost s5-view-all" data-s5-goto="invoices">View all invoices</button></article>
       </div>
       </div>
       <div class="s5-screen" data-s5-screen="subscriptions" hidden>
-        <div class="panel"><div class="panel-head"><h3>Subscriptions</h3><span class="mono-note">1,284 active · 96 on trial</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>Copperline Systems</strong><small>Enterprise · renews Dec 1</small></p><strong>$4,800<span class="s5-per">/mo</span></strong></div>
-          <div class="payout-row"><p><strong>Northwind Labs</strong><small>Scale · renews Dec 1</small></p><strong>$1,450<span class="s5-per">/mo</span></strong></div>
-          <div class="payout-row"><p><strong>Atlas Robotics</strong><small>Scale · past due, Alfie retry ready</small></p><strong>$612<span class="s5-per">/mo</span></strong></div>
-          <div class="payout-row"><p><strong>Fernway Studio</strong><small>Trial · ends Dec 9, card on file</small></p><strong>$290<span class="s5-per">/mo</span></strong></div>
-        </div><p class="panel-note">Trials convert automatically with the card on file. Alfie sends the nudge three days before a trial ends.</p></div>
+        <div class="panel"><div class="panel-head"><h3>Subscriptions</h3><span class="mono-note" id="s5-subs-note"></span></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-subs">Search</label><input id="s5-search-subs" type="search" placeholder="Search customer, plan or status" data-s5-search="subs" autocomplete="off"></div><label class="s5-sr" for="s5-filter-subsStatus">Filter</label><select id="s5-filter-subsStatus" data-s5-filter="subsStatus"><option>All</option><option>Active</option><option>Trialing</option><option>Past due</option><option>Paused</option><option>Cancelled</option></select><button type="button" class="btn btn-dark btn-sm" data-s5-new-sub>New subscription</button></div>
+<div class="s5-table-wrap"><table class="tx-table"><thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Next billing</th><th class="r">MRR</th><th class="r">Action</th></tr></thead><tbody id="s5-subs-body"></tbody></table></div>
+<p class="panel-note">Trials convert automatically with the card on file. Alfie sends the nudge three days before a trial ends.</p></div>
       </div>
       <div class="s5-screen" data-s5-screen="usage" hidden>
-        <div class="panel"><div class="panel-head"><h3>Usage, November</h3><span class="mono-note">$18,940 metered</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>API calls</strong><small>42.8M events · peak 5.6M in one day</small></p><strong>$9,412</strong></div>
-          <div class="payout-row"><p><strong>AI tokens</strong><small>1.9B tokens</small></p><strong>$7,605</strong></div>
-          <div class="payout-row"><p><strong>Seats</strong><small>Active seats across plans</small></p><strong>$3,923</strong></div>
-        </div><p class="panel-note">Every event arrives through omni.usage.record and is rated against each plan before the December 1 invoice run.</p></div>
+        <div class="panel"><div class="panel-head"><h3>Usage, November</h3><span class="mono-note" id="s5-usage-total">$18,940 metered</span></div>
+<div class="s5-meters" id="s5-meters"></div>
+<p class="panel-note">Every event arrives through omni.usage.record and is rated against each plan before the December 1 invoice run.</p></div>
+<div class="panel s5-panel-gap"><div class="panel-head"><h3>Usage events</h3><span class="mono-note">Latest first</span></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-events">Search</label><input id="s5-search-events" type="search" placeholder="Search customer, metric or event id" data-s5-search="events" autocomplete="off"></div><label class="s5-sr" for="s5-filter-eventsMetric">Filter</label><select id="s5-filter-eventsMetric" data-s5-filter="eventsMetric"><option>All</option><option>API calls</option><option>AI tokens</option><option>Seats</option></select><button type="button" class="btn btn-dark btn-sm" data-s5-record-usage>Record usage</button></div>
+<div class="s5-table-wrap"><table class="tx-table"><thead><tr><th>Event</th><th>Customer</th><th>Metric</th><th class="r">Quantity</th><th class="r">Rated</th><th>When</th></tr></thead><tbody id="s5-events-body"></tbody></table></div></div>
       </div>
       <div class="s5-screen" data-s5-screen="invoices" hidden>
         <div class="panel"><div class="panel-head"><h3>Invoices</h3><span class="mono-note">Next run Dec 1</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>INV-1042 · Copperline Systems</strong><small>Due Dec 1 · plan + usage</small></p><span class="status pend">Scheduled</span></div>
-          <div class="payout-row"><p><strong>INV-1038 · Atlas Robotics</strong><small>Failed Nov 24 · Alfie found a newer card</small></p><span class="status pend">Past due</span></div>
-          <div class="payout-row"><p><strong>INV-1031 · Northwind Labs</strong><small>Paid Nov 1 · card</small></p><span class="status ok">Paid</span></div>
-        </div><p class="panel-note">All 1,284 subscriptions renew on the run date, with November usage billed alongside.</p></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-invoices">Search</label><input id="s5-search-invoices" type="search" placeholder="Search invoice, customer or status" data-s5-search="invoices" autocomplete="off"></div><label class="s5-sr" for="s5-filter-invoicesStatus">Filter</label><select id="s5-filter-invoicesStatus" data-s5-filter="invoicesStatus"><option>All</option><option>Paid</option><option>Sent</option><option>Scheduled</option><option>Past due</option><option>Void</option></select><button type="button" class="btn btn-ghost-dark btn-sm" data-s5-export-invoices>Export CSV</button><button type="button" class="btn btn-dark btn-sm" data-s5-new-invoice>Create invoice</button></div>
+<div class="s5-table-wrap"><table class="tx-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Status</th><th>Due</th><th class="r">Amount</th><th class="r">Action</th></tr></thead><tbody id="s5-invoices-body"></tbody></table></div>
+<p class="panel-note">All 1,284 subscriptions renew on the run date, with November usage billed alongside. Failed payments move to Dunning automatically.</p></div>
       </div>
       <div class="s5-screen" data-s5-screen="customers" hidden>
         <div class="panel"><div class="panel-head"><h3>Customers</h3><span class="mono-note">Largest accounts first</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>Copperline Systems</strong><small>Enterprise · $4,800 MRR</small></p><span class="status ok">Active</span></div>
-          <div class="payout-row"><p><strong>Northwind Labs</strong><small>Scale · $1,450 MRR</small></p><span class="status ok">Active</span></div>
-          <div class="payout-row"><p><strong>Atlas Robotics</strong><small>Scale · $612 past due</small></p><span class="status pend">Needs eyes</span></div>
-        </div></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-customers">Search</label><input id="s5-search-customers" type="search" placeholder="Search name, email or plan" data-s5-search="customers" autocomplete="off"></div><label class="s5-sr" for="s5-filter-customersStatus">Filter</label><select id="s5-filter-customersStatus" data-s5-filter="customersStatus"><option>All</option><option>Active</option><option>Trialing</option><option>Past due</option></select><button type="button" class="btn btn-dark btn-sm" data-s5-new-customer>Add customer</button></div>
+<div class="s5-rows" id="s5-customers-list"></div></div>
       </div>
       <div class="s5-screen" data-s5-screen="dunning" hidden>
-        <div class="panel"><div class="panel-head"><h3>Dunning</h3><span class="mono-note">$374 still recovering</span></div>
-        <p class="panel-note">Alfie has recovered $1,940 of $2,314 in failed payments this month, 84 percent, by finding newer cards on file and timing retries to payday. Approve a retry from the Overview panel or the Alfie rail and it goes out today.</p></div>
+        <div class="kpi-row s5-dun-kpis">
+<article class="kpi-card"><span>Recovered in November</span><strong id="s5-dun-recovered">$1,940</strong><small id="s5-dun-rate">84% of $2,314 recovered</small></article>
+<article class="kpi-card"><span>Still recovering</span><strong id="s5-dun-open">$1,047</strong><small id="s5-dun-open-sub">3 cases still recovering</small></article>
+<article class="kpi-card"><span>Average recovery time</span><strong>2.1 days</strong><small>Card updates land fastest</small></article>
+<article class="kpi-card"><span>Alfie retries this month</span><strong>31</strong><small>No weekend retries</small></article></div>
+<div class="panel"><div class="panel-head"><h3>Recovery cases</h3><span class="mono-note">Alfie prepares, you approve</span></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-dunning">Search</label><input id="s5-search-dunning" type="search" placeholder="Search customer, invoice or reason" data-s5-search="dunning" autocomplete="off"></div></div>
+<div class="s5-cases" id="s5-cases-list"></div></div>
+<div class="panel s5-panel-gap"><div class="panel-head"><h3>Recovery settings</h3><span class="mono-note">How Alfie retries</span></div>
+<div class="switch-row"><span><strong>Smart retries</strong><small class="s5-switch-sub">Time retries to payday and card updates</small></span><label class="switch"><input type="checkbox" checked aria-label="Smart retries"><i></i></label></div>
+<div class="switch-row"><span><strong>Card update emails</strong><small class="s5-switch-sub">One-tap link when a card expires</small></span><label class="switch"><input type="checkbox" checked aria-label="Card update emails"><i></i></label></div>
+<div class="switch-row"><span><strong>Pause access after final failure</strong><small class="s5-switch-sub">After 4 failed attempts over 14 days</small></span><label class="switch"><input type="checkbox" aria-label="Pause access after final failure"><i></i></label></div>
+<div class="s5-settings-actions"><button type="button" class="btn btn-dark btn-sm" data-s5-save-dunning>Save recovery settings</button></div></div>
       </div>
       <div class="s5-screen" data-s5-screen="plans" hidden>
         <div class="panel"><div class="panel-head"><h3>Plans</h3><span class="mono-note">Usage rated per plan</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>Enterprise</strong><small>Custom limits · priority support</small></p><strong>$4,800<span class="s5-per">/mo</span></strong></div>
-          <div class="payout-row"><p><strong>Scale</strong><small>Metered API and tokens included</small></p><strong>$1,450<span class="s5-per">/mo</span></strong></div>
-          <div class="payout-row"><p><strong>Starter</strong><small>For first teams shipping</small></p><strong>$290<span class="s5-per">/mo</span></strong></div>
-        </div><p class="panel-note">New plan setup starts here. Existing subscribers keep their current pricing until you move them.</p></div>
+<div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-plans">Search</label><input id="s5-search-plans" type="search" placeholder="Search plan or feature" data-s5-search="plans" autocomplete="off"></div><button type="button" class="btn btn-dark btn-sm" data-s5-new-plan>New plan</button></div>
+<div class="s5-plans-grid" id="s5-plans-grid"></div>
+<p class="panel-note">Existing subscribers keep their current pricing until you move them. Archived plans stay on current subscriptions.</p></div>
       </div>
       <div class="s5-screen" data-s5-screen="settings" hidden>
-        <div class="panel"><div class="panel-head"><h3>Billing settings</h3><span class="mono-note">Loopwork AI</span></div>
-        <div class="s5-rows">
-          <div class="payout-row"><p><strong>Invoice run</strong><small>Monthly, on the 1st</small></p><strong>Dec 1</strong></div>
-          <div class="payout-row"><p><strong>Failed payment recovery</strong><small>Alfie retries and card updates</small></p><span class="status ok">On</span></div>
-          <div class="payout-row"><p><strong>Trial conversion</strong><small>Card on file, nudge 3 days before end</small></p><span class="status ok">On</span></div>
-        </div></div>
+        <div class="s5-settings-grid">
+<div class="panel"><div class="panel-head"><h3>Billing</h3><span class="mono-note">Invoice run</span></div>
+<form class="s5-form" id="s5-settings-billing">
+<label class="s5-field"><span>Invoice run day</span><select name="runDay"><option>1st of the month</option><option>15th of the month</option><option>Subscription anniversary</option></select></label>
+<label class="s5-field"><span>Payment terms</span><select name="terms"><option>On receipt</option><option>Net 14</option><option>Net 30</option></select></label>
+<label class="s5-field"><span>Currency</span><select name="currency"><option>CAD</option><option>USD</option></select></label>
+</form></div>
+<div class="panel"><div class="panel-head"><h3>Taxes</h3><span class="mono-note">Canada</span></div>
+<form class="s5-form">
+<label class="s5-field"><span>HST rate (%)</span><input name="taxRate" type="number" min="0" max="30" step="0.1" value="13"></label>
+<div class="switch-row"><span><strong>Collect tax automatically</strong><small class="s5-switch-sub">By customer province</small></span><label class="switch"><input type="checkbox" checked aria-label="Collect tax automatically"><i></i></label></div>
+<div class="switch-row"><span><strong>Tax ID on invoices</strong><small class="s5-switch-sub">Shown in the invoice footer</small></span><label class="switch"><input type="checkbox" checked aria-label="Tax ID on invoices"><i></i></label></div>
+</form></div>
+<div class="panel"><div class="panel-head"><h3>Emails</h3><span class="mono-note">Customer facing</span></div>
+<div class="switch-row"><span><strong>Invoice sent</strong><small class="s5-switch-sub">With pay link, RenPay and card</small></span><label class="switch"><input type="checkbox" checked aria-label="Invoice sent email"><i></i></label></div>
+<div class="switch-row"><span><strong>Trial ending nudge</strong><small class="s5-switch-sub">Three days before a trial ends</small></span><label class="switch"><input type="checkbox" checked aria-label="Trial ending nudge"><i></i></label></div>
+<div class="switch-row"><span><strong>Payment failed</strong><small class="s5-switch-sub">Alfie card update link included</small></span><label class="switch"><input type="checkbox" checked aria-label="Payment failed email"><i></i></label></div>
+<div class="switch-row"><span><strong>Receipt on payment</strong><small class="s5-switch-sub">Sent the moment payment clears</small></span><label class="switch"><input type="checkbox" checked aria-label="Receipt email"><i></i></label></div>
+</div>
+<div class="panel"><div class="panel-head"><h3>Recovery</h3><span class="mono-note">Alfie</span></div>
+<div class="switch-row"><span><strong>Failed payment recovery</strong><small class="s5-switch-sub">Alfie retries and card updates</small></span><label class="switch"><input type="checkbox" checked aria-label="Failed payment recovery"><i></i></label></div>
+<div class="switch-row"><span><strong>Trial conversion</strong><small class="s5-switch-sub">Card on file, nudge 3 days before end</small></span><label class="switch"><input type="checkbox" checked aria-label="Trial conversion"><i></i></label></div>
+<label class="s5-field s5-field-gap"><span>Retry attempts before pausing</span><select name="attempts"><option>3 attempts</option><option selected>4 attempts</option><option>6 attempts</option></select></label>
+</div></div>
+<div class="s5-settings-actions"><button type="button" class="btn btn-dark" data-s5-save-settings>Save billing settings</button></div>
       </div>
       </div>
     <aside class="panel alfie-rail" id="bill-alfie-rail" aria-label="Alfie for billing">
@@ -173,8 +174,8 @@
         <span class="nav-badge">2</span>
       </button>
       <div class="rail-scroll">
-        <div class="insight"><p><strong>Atlas Robotics is ready to retry.</strong> $612 card payment failed on Nov 24, and Alfie found a newer card on file. One approval and the retry goes out today.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
-        <div class="insight"><p><strong>Recovered $1,940 of $2,314.</strong> Alfie has brought back 84% of this month's failed payments for Loopwork. $374 is still in dunning across 3 invoices.</p></div>
+        <div class="insight" id="s5-rail-atlas"><p><strong>Atlas Robotics is ready to retry.</strong> $612 card payment failed on Nov 24, and Alfie found a newer card on file. One approval and the retry goes out today.</p><div class="fc-actions"><button class="chip-btn grad" data-alfie-approve>Approve Alfie retry</button><span class="fc-done" hidden>Retry scheduled ✓</span></div></div>
+        <div class="insight"><p id="s5-rail-recovered"><strong>Recovered $1,940 of $2,314.</strong> Alfie has brought back 84% of this month's failed payments for Loopwork.</p></div>
         <div class="insight"><p><strong>Usage is outrunning the forecast.</strong> $18,940 metered for November, with API calls peaking at 5.6M in a day. MRR is $48,290, up 12.4% on October.</p></div>
         <div class="alfie-feed">
           <div class="feed-line"><span class="feed-dot"></span><p>Alfie sent Beacon Legal a one-tap card update link</p><time>18 min ago</time></div>
@@ -218,6 +219,8 @@
   </div>
 </aside>
 
-<script src="assets/app.js?v=71"></script>
+<div id="s5-modal-root" hidden></div>
+<div class="s5-toast" id="s5-toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/app.js?v=72"></script>
 </body>
 </html>

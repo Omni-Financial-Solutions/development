@@ -1559,19 +1559,715 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   apply();
 })();
 
-/* ---------- Sample 5 billing sub-screens (guarded: Sample 5 markup only) ---------- */
+/* ---------- SAAS dashboard build-out (guarded: Sample 5 markup only) ---------- */
 (function(){
-  const links = $$("[data-s5-link]");
-  if(!links.length) return;
-  const TITLES = {overview:"Billing overview", subscriptions:"Subscriptions", usage:"Usage", invoices:"Invoices", customers:"Customers", dunning:"Dunning", plans:"Plans", settings:"Billing settings"};
-  function show(name){
-    links.forEach(l => l.classList.toggle("active", l.dataset.s5Link === name));
-    $$("[data-s5-screen]").forEach(sc => { sc.hidden = sc.dataset.s5Screen !== name; });
-    const h2 = $("#view-billing .dash-head h2");
-    if(h2 && TITLES[name]) h2.textContent = TITLES[name];
+  if(!document.body.classList.contains("sample-5")) return;
+  const $5 = (s,c=document)=>c.querySelector(s);
+  const $$5 = (s,c=document)=>[...c.querySelectorAll(s)];
+  const esc = s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const fmt = n=>"$"+Number(n).toLocaleString("en-CA",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+  const fmt2 = n=>"$"+Number(n).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  const state = {
+    screen:"overview", mrrBase:48290, mrrDelta:0, subsBase:1284, subsDelta:0,
+    usageTotal:18940, recovered:1940, atRisk:2314,
+    plans:[
+      {id:"enterprise",name:"Enterprise",price:4800,interval:"month",status:"Active",features:"Custom limits, priority support, dedicated success manager",subs:38},
+      {id:"scale",name:"Scale",price:1450,interval:"month",status:"Active",features:"Metered API and tokens included, usage alerts",subs:214},
+      {id:"pro",name:"Pro",price:290,interval:"month",status:"Active",features:"Core API, team seats, email support",subs:731},
+      {id:"starter",name:"Starter",price:145,interval:"month",status:"Active",features:"For first teams shipping, community support",subs:301}
+    ],
+    customers:[
+      {id:"copperline",name:"Copperline Systems",email:"billing@copperline.example",plan:"enterprise",mrr:4800,status:"Active",since:"Mar 2025",method:"Visa ···· 4242",seats:84},
+      {id:"northwind",name:"Northwind Labs",email:"finance@northwind.example",plan:"scale",mrr:1450,status:"Active",since:"Jun 2025",method:"Mastercard ···· 8810",seats:32},
+      {id:"atlas",name:"Atlas Robotics",email:"ap@atlasrobotics.example",plan:"scale",mrr:612,status:"Past due",since:"Jan 2026",method:"Visa ···· 1904 (newer card on file)",seats:18},
+      {id:"helios",name:"Helios Health",email:"billing@helios.example",plan:"pro",mrr:290,status:"Active",since:"Sep 2025",method:"Amex ···· 1005",seats:12},
+      {id:"fernway",name:"Fernway Studio",email:"hello@fernway.example",plan:"pro",mrr:0,status:"Trialing",since:"Nov 2026",method:"Visa ···· 7781",seats:6},
+      {id:"beacon",name:"Beacon Legal",email:"accounts@beaconlegal.example",plan:"pro",mrr:290,status:"Past due",since:"Apr 2025",method:"Visa ···· 3319 (expired)",seats:9},
+      {id:"kiln",name:"Kiln & Co",email:"studio@kiln.example",plan:"starter",mrr:145,status:"Past due",since:"Aug 2025",method:"Debit ···· 5520",seats:4},
+      {id:"juniper",name:"Juniper Finance",email:"ops@juniper.example",plan:"scale",mrr:1450,status:"Active",since:"Feb 2026",method:"Visa ···· 6643",seats:27}
+    ],
+    subs:[
+      {id:"sub_copper",customer:"copperline",plan:"enterprise",qty:1,status:"Active",next:"Dec 1",mrr:4800,started:"Mar 1, 2025"},
+      {id:"sub_north",customer:"northwind",plan:"scale",qty:1,status:"Active",next:"Dec 1",mrr:1450,started:"Jun 1, 2025"},
+      {id:"sub_atlas",customer:"atlas",plan:"scale",qty:1,status:"Past due",next:"Retrying",mrr:612,started:"Jan 1, 2026"},
+      {id:"sub_helios",customer:"helios",plan:"pro",qty:1,status:"Active",next:"Dec 3",mrr:290,started:"Sep 3, 2025"},
+      {id:"sub_fern",customer:"fernway",plan:"pro",qty:1,status:"Trialing",next:"Dec 9",mrr:0,started:"Nov 25, 2026"},
+      {id:"sub_beacon",customer:"beacon",plan:"pro",qty:1,status:"Past due",next:"Retrying",mrr:290,started:"Apr 1, 2025"},
+      {id:"sub_kiln",customer:"kiln",plan:"starter",qty:1,status:"Past due",next:"Nov 28",mrr:145,started:"Aug 1, 2025"},
+      {id:"sub_juniper",customer:"juniper",plan:"scale",qty:1,status:"Active",next:"Dec 5",mrr:1450,started:"Feb 5, 2026"}
+    ],
+    invoices:[
+      {id:"INV-2214",customer:"copperline",desc:"Enterprise · November usage included",amount:6214.40,status:"Paid",due:"Nov 1",issued:"Nov 1"},
+      {id:"INV-2213",customer:"northwind",desc:"Scale plan · Prorated seat change",amount:1528.75,status:"Paid",due:"Nov 1",issued:"Nov 1"},
+      {id:"INV-2212",customer:"atlas",desc:"Usage only · Payment failed",amount:612,status:"Past due",due:"Nov 24",issued:"Nov 24"},
+      {id:"INV-2211",customer:"helios",desc:"Pro plan · Annual discount applied",amount:261,status:"Sent",due:"Dec 3",issued:"Nov 26"},
+      {id:"INV-2210",customer:"beacon",desc:"Pro plan · Card expired",amount:290,status:"Past due",due:"Nov 22",issued:"Nov 22"},
+      {id:"INV-2209",customer:"kiln",desc:"Starter plan · Insufficient funds",amount:145,status:"Past due",due:"Nov 21",issued:"Nov 21"},
+      {id:"INV-2208",customer:"juniper",desc:"Scale plan + tokens",amount:1986.20,status:"Paid",due:"Nov 5",issued:"Nov 5"},
+      {id:"INV-2215",customer:"copperline",desc:"Enterprise · December run",amount:4800,status:"Scheduled",due:"Dec 1",issued:"Dec 1"}
+    ],
+    cases:[
+      {id:"case_atlas",customer:"atlas",invoice:"INV-2212",amount:612,reason:"Card declined, Nov 24",alfie:"Alfie found a newer card on file.",action:"Approve Alfie retry",status:"Ready",attempts:1,next:"Today"},
+      {id:"case_beacon",customer:"beacon",invoice:"INV-2210",amount:290,reason:"Card expired, Nov 22",alfie:"Alfie emailed a one-tap update link.",action:"Approve reminder",status:"Ready",attempts:2,next:"Today"},
+      {id:"case_kiln",customer:"kiln",invoice:"INV-2209",amount:145,reason:"Insufficient funds, Nov 21",alfie:"Best retry window: payday, Nov 28.",action:"Approve smart retry",status:"Scheduled",attempts:1,next:"Nov 28"}
+    ],
+    meters:[
+      {id:"api",name:"API calls",qty:42.8,unit:"M events",amount:9412,rate:"$0.22 per 1,000 calls",pct:88},
+      {id:"tokens",name:"AI tokens",qty:1.9,unit:"B tokens",amount:7605,rate:"$4.00 per 1M tokens",pct:70},
+      {id:"seats",name:"Seats",qty:1284,unit:"active seats",amount:3923,rate:"Rated per plan",pct:36}
+    ],
+    events:[
+      {id:"evt_9841",customer:"copperline",metric:"API calls",qty:"184,200",amount:40.52,time:"12 min ago"},
+      {id:"evt_9840",customer:"northwind",metric:"AI tokens",qty:"8.4M",amount:33.60,time:"26 min ago"},
+      {id:"evt_9839",customer:"juniper",metric:"API calls",qty:"96,750",amount:21.29,time:"41 min ago"},
+      {id:"evt_9838",customer:"atlas",metric:"AI tokens",qty:"3.1M",amount:12.40,time:"1 hr ago"},
+      {id:"evt_9837",customer:"helios",metric:"API calls",qty:"18,400",amount:4.05,time:"2 hrs ago"},
+      {id:"evt_9836",customer:"copperline",metric:"Seats",qty:"84 seats",amount:0,time:"3 hrs ago"},
+      {id:"evt_9835",customer:"fernway",metric:"API calls",qty:"6,120",amount:1.35,time:"4 hrs ago"},
+      {id:"evt_9834",customer:"beacon",metric:"AI tokens",qty:"1.2M",amount:4.80,time:"5 hrs ago"}
+    ],
+    seq:{sub:9000,inv:2216,cust:100,plan:100,evt:9842}
+  };
+  const cust = id=>state.customers.find(c=>c.id===id)||{name:id,email:"",method:"No card on file"};
+  const plan = id=>state.plans.find(p=>p.id===id)||{name:id,price:0};
+  const statusCls = s=>s==="Active"||s==="Paid"||s==="Recovered"?"ok":(s==="Past due"||s==="Failed"?"warn":"pend");
+
+  /* toast */
+  let toastTimer;
+  function toast(msg){
+    const t=$5("#s5-toast"); if(!t) return;
+    t.textContent=msg; t.hidden=false;
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.hidden=true;},3400);
   }
-  links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); show(l.dataset.s5Link); }));
-  $$("[data-s5-goto]").forEach(b => b.addEventListener("click", () => show(b.dataset.s5Goto)));
+
+  /* modal */
+  let lastFocus=null;
+  function openModal(title,sub,bodyHtml,actions){
+    lastFocus=document.activeElement;
+    const root=$5("#s5-modal-root");
+    root.innerHTML=`<div class="s5-modal-backdrop" data-s5-close></div>
+      <div class="s5-modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+        <div class="s5-modal-head"><div><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div>
+        <button type="button" class="s5-icon-btn" data-s5-close aria-label="Close">×</button></div>
+        <div class="s5-modal-body">${bodyHtml}</div>
+        ${actions?`<div class="s5-modal-actions">${actions}</div>`:""}
+      </div>`;
+    root.hidden=false;
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    const first=$5("input,select,textarea,button:not(.s5-icon-btn)",root);
+    if(first) first.focus();
+    return root;
+  }
+  function closeModal(){
+    const root=$5("#s5-modal-root"); root.hidden=true; root.innerHTML="";
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!$5("#s5-modal-root").hidden) closeModal();
+  });
+  function confirmModal(title,body,confirmLabel,onConfirm,danger){
+    const root=openModal(title,"",`<p class="s5-modal-copy">${esc(body)}</p>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn ${danger?"btn-dark":"btn-dark"} btn-sm" id="s5-confirm">${esc(confirmLabel)}</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-confirm",root).addEventListener("click",()=>{closeModal();onConfirm();});
+  }
+  function field(label,inner,errId){
+    return `<label class="s5-field"><span>${esc(label)}</span>${inner}${errId?`<small class="s5-error" id="${errId}" hidden></small>`:""}</label>`;
+  }
+  function setErr(id,msg){
+    const e=$5("#"+id); if(!e) return;
+    e.textContent=msg||""; e.hidden=!msg;
+  }
+  const custOptions=(sel)=>state.customers.map(c=>`<option value="${c.id}"${c.id===sel?" selected":""}>${esc(c.name)}</option>`).join("");
+  const planOptions=(sel)=>state.plans.filter(p=>p.status==="Active"||p.id===sel).map(p=>`<option value="${p.id}"${p.id===sel?" selected":""}>${esc(p.name)} · ${fmt(p.price)}/mo</option>`).join("");
+
+  /* navigation */
+  const TITLES={overview:"Billing overview",subscriptions:"Subscriptions",usage:"Usage",invoices:"Invoices",customers:"Customers",dunning:"Dunning",plans:"Plans",settings:"Billing settings"};
+  const CONTEXT={overview:"November · next run Dec 1",subscriptions:"1,284 active · 96 on trial",usage:"November · billed Dec 1",invoices:"Next run Dec 1",customers:"Largest accounts first",dunning:"Alfie revenue recovery",plans:"Usage rated per plan",settings:"Loopwork AI"};
+  function show(name){
+    state.screen=name;
+    $$5("[data-s5-link]").forEach(l=>l.classList.toggle("active",l.dataset.s5Link===name));
+    $$5("[data-s5-screen]").forEach(sc=>{sc.hidden=sc.dataset.s5Screen!==name;});
+    const h2=$5("#view-billing .dash-head h2"); if(h2) h2.textContent=TITLES[name]||name;
+    const ctx=$5("#s5-head-context"); if(ctx) ctx.textContent=name==="subscriptions"?(state.subsBase+state.subsDelta).toLocaleString()+" active · 96 on trial":CONTEXT[name]||"";
+    const main=$5(".dash-main"); if(main&&window.innerWidth<=980) main.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $$5("[data-s5-link]").forEach(l=>l.addEventListener("click",e=>{e.preventDefault();show(l.dataset.s5Link);}));
+  document.addEventListener("click",e=>{
+    const g=e.target.closest("[data-s5-goto]"); if(g){show(g.dataset.s5Goto);}
+  });
+
+  /* search helpers */
+  function matches(q,...parts){ return !q || parts.join(" ").toLowerCase().includes(q.toLowerCase()); }
+  function emptyRow(msg){ return `<div class="s5-empty"><strong>No matches</strong><p>${esc(msg)}</p></div>`; }
+  const filters={};
+  $$5("[data-s5-search]").forEach(inp=>{
+    inp.addEventListener("input",()=>{filters[inp.dataset.s5Search]=inp.value.trim();renderAll();});
+  });
+  $$5("[data-s5-filter]").forEach(sel=>{
+    sel.addEventListener("change",()=>{filters[sel.dataset.s5Filter]=sel.value;renderAll();});
+  });
+
+  /* ---------- renderers ---------- */
+  function renderKpis(){
+    const mrr=state.mrrBase+state.mrrDelta;
+    const set=(id,v)=>{const e=$5("#"+id);if(e)e.textContent=v;};
+    set("s5-kpi-mrr",fmt(mrr));
+    set("s5-kpi-subs",(state.subsBase+state.subsDelta).toLocaleString());
+    set("s5-kpi-usage",fmt(state.usageTotal));
+    const open=state.cases.filter(c=>c.status!=="Recovered");
+    set("s5-kpi-failed",String(20+open.length));
+    set("s5-kpi-failed-sub",fmt(open.reduce((a,c)=>a+c.amount,0)+1267)+" at risk · Alfie is on it");
+    const badge=$5("#s5-dunning-badge"); if(badge){badge.textContent=open.length;badge.hidden=!open.length;}
+    const railBadge=$5("#bill-alfie-badge"); if(railBadge) railBadge.textContent=Math.min(open.length,2)||0;
+    const railRec=$5("#s5-rail-recovered");
+    if(railRec) railRec.innerHTML="<strong>Recovered "+fmt(state.recovered)+" of "+fmt(state.atRisk)+".</strong> Alfie has brought back "+Math.round(state.recovered/state.atRisk*100)+"% of this month's failed payments for Loopwork."+(open.length?" "+fmt(open.reduce((a,c)=>a+c.amount,0))+" is still in dunning across "+open.length+" invoice"+(open.length===1?"":"s")+".":" Dunning is clear.");
+    const atlas=state.cases.find(c=>c.id==="case_atlas");
+    const railAtlas=$5("#s5-rail-atlas");
+    if(railAtlas&&atlas&&atlas.status==="Recovered"){
+      railAtlas.innerHTML="<p><strong>Atlas Robotics recovered.</strong> The $612 retry cleared and INV-2212 is paid. Alfie reconciled it.</p>";
+    }
+  }
+  function subRow(s,actions){
+    const c=cust(s.customer),p=plan(s.plan);
+    return `<tr>
+      <td><button type="button" class="s5-link-btn" data-s5-sub="${s.id}">${esc(c.name)}</button><small class="s5-sub-note">${esc(s.id)}</small></td>
+      <td>${esc(p.name)}${s.qty>1?" × "+s.qty:""}</td>
+      <td><span class="status ${statusCls(s.status)}">${esc(s.status)}</span></td>
+      <td>${esc(s.next)}</td><td class="r">${fmt(s.mrr)}</td>
+      ${actions?`<td class="r"><button type="button" class="chip-btn ghost" data-s5-sub="${s.id}">Manage</button></td>`:""}
+    </tr>`;
+  }
+  function renderOverview(){
+    const tb=$5("#s5-overview-subs");
+    if(tb) tb.innerHTML=[...state.subs].sort((a,b)=>b.mrr-a.mrr).slice(0,5).map(s=>subRow(s,false)).join("");
+    const dun=$5("#s5-overview-dunning");
+    if(dun){
+      const open=state.cases.filter(c=>c.status!=="Recovered");
+      dun.innerHTML=(open.length?open.map(caseRow).join(""):`<p class="panel-note">All caught up. Alfie recovered every failed payment in dunning.</p>`)
+        +`<p class="panel-note">This month Alfie recovered <strong>${fmt(state.recovered)} of ${fmt(state.atRisk)}</strong> in failed payments (${Math.round(state.recovered/state.atRisk*100)}%) without Loopwork lifting a finger.</p>`;
+    }
+    const inv=$5("#s5-overview-invoices");
+    if(inv) inv.innerHTML=state.invoices.slice(0,4).map(i=>`
+      <div class="payout-row"><div><button type="button" class="s5-link-btn" data-s5-invoice="${i.id}">${i.id} · ${esc(cust(i.customer).name)}</button><small>${esc(i.desc)}</small></div>
+      <span class="status ${statusCls(i.status)}">${i.status==="Past due"?"In dunning":esc(i.status)}</span></div>`).join("");
+    const um=$5("#s5-overview-meters");
+    if(um) um.innerHTML=state.meters.map(m=>`
+      <div class="top-row"><div class="top-main"><div><strong>${esc(m.name)}</strong><span>${m.qty.toLocaleString()} ${esc(m.unit)}</span></div>
+      <div class="prog"><i style="width:${m.pct}%"></i></div></div><strong class="top-amt">${fmt(m.amount)}</strong></div>`).join("")
+      +`<p class="panel-note">Every event arrives through <span class="mono">omni.usage.record</span> and is rated against each customer’s plan automatically.</p>`;
+  }
+  function caseRow(cs){
+    const c=cust(cs.customer);
+    const done=cs.status==="Recovered";
+    return `<div class="dun-row"><p><button type="button" class="s5-link-btn" data-s5-case="${cs.id}">${esc(c.name)} · ${fmt(cs.amount)}</button>
+      <small>${esc(cs.reason)}. ${esc(cs.alfie)}</small></p>
+      <div class="fc-actions">${done?`<span class="fc-done">Recovered ✓</span>`:
+        cs.status==="Scheduled"?`<span class="fc-done">Retry set for ${esc(cs.next)} ✓</span>
+        <button type="button" class="chip-btn ghost" data-s5-case="${cs.id}">Details</button>`:
+        `<button type="button" class="chip-btn grad" data-s5-approve="${cs.id}">${esc(cs.action)}</button>`}
+      </div></div>`;
+  }
+  function renderSubs(){
+    const q=filters.subs||"",st=filters.subsStatus||"All";
+    const rows=state.subs.filter(s=>matches(q,cust(s.customer).name,plan(s.plan).name,s.status,s.id)&&(st==="All"||s.status===st));
+    const tb=$5("#s5-subs-body");
+    if(tb) tb.innerHTML=rows.length?rows.map(s=>subRow(s,true)).join(""):`<tr><td colspan="6">${emptyRow("Try another customer, plan or status.")}</td></tr>`;
+    const note=$5("#s5-subs-note"); if(note) note.textContent=rows.length+" shown · "+(state.subsBase+state.subsDelta).toLocaleString()+" active in total";
+  }
+  function renderUsage(){
+    const mg=$5("#s5-meters");
+    if(mg) mg.innerHTML=state.meters.map(m=>`
+      <article class="s5-meter"><span>${esc(m.name)}</span><strong>${m.qty.toLocaleString()} <small>${esc(m.unit)}</small></strong>
+      <div class="prog"><i style="width:${m.pct}%"></i></div>
+      <p>${fmt(m.amount)} rated · ${esc(m.rate)}</p></article>`).join("");
+    const q=filters.events||"",metric=filters.eventsMetric||"All";
+    const rows=state.events.filter(ev=>matches(q,cust(ev.customer).name,ev.metric,ev.id)&&(metric==="All"||ev.metric===metric));
+    const tb=$5("#s5-events-body");
+    if(tb) tb.innerHTML=rows.length?rows.map(ev=>`<tr><td class="mono">${ev.id}</td><td>${esc(cust(ev.customer).name)}</td><td>${esc(ev.metric)}</td><td class="r">${esc(ev.qty)}</td><td class="r">${fmt2(ev.amount)}</td><td>${esc(ev.time)}</td></tr>`).join("")
+      :`<tr><td colspan="6">${emptyRow("No usage events match that search.")}</td></tr>`;
+    const total=$5("#s5-usage-total"); if(total) total.textContent=fmt(state.usageTotal)+" metered";
+  }
+  function renderInvoices(){
+    const q=filters.invoices||"",st=filters.invoicesStatus||"All";
+    const rows=state.invoices.filter(i=>matches(q,i.id,cust(i.customer).name,i.desc,i.status)&&(st==="All"||i.status===st));
+    const tb=$5("#s5-invoices-body");
+    if(tb) tb.innerHTML=rows.length?rows.map(i=>`<tr>
+      <td><button type="button" class="s5-link-btn" data-s5-invoice="${i.id}">${i.id}</button><small class="s5-sub-note">${esc(i.desc)}</small></td>
+      <td>${esc(cust(i.customer).name)}</td><td><span class="status ${statusCls(i.status)}">${esc(i.status)}</span></td>
+      <td>${esc(i.due)}</td><td class="r">${fmt2(i.amount)}</td>
+      <td class="r"><button type="button" class="chip-btn ghost" data-s5-invoice="${i.id}">Open</button></td></tr>`).join("")
+      :`<tr><td colspan="6">${emptyRow("No invoices match that search.")}</td></tr>`;
+  }
+  function renderCustomers(){
+    const q=filters.customers||"",st=filters.customersStatus||"All";
+    const rows=state.customers.filter(c=>matches(q,c.name,c.email,plan(c.plan).name,c.status)&&(st==="All"||c.status===st));
+    const el=$5("#s5-customers-list");
+    if(el) el.innerHTML=rows.length?rows.map(c=>`
+      <div class="payout-row s5-cust-row"><p><button type="button" class="s5-link-btn" data-s5-customer="${c.id}">${esc(c.name)}</button>
+      <small>${esc(plan(c.plan).name)} · ${fmt(c.mrr)} MRR · ${esc(c.email)}</small></p>
+      <span class="status ${statusCls(c.status)}">${esc(c.status)}</span>
+      <button type="button" class="chip-btn ghost" data-s5-customer="${c.id}">Open</button></div>`).join("")
+      :emptyRow("No customers match that search.");
+  }
+  function renderDunning(){
+    const q=filters.dunning||"";
+    const rows=state.cases.filter(cs=>matches(q,cust(cs.customer).name,cs.invoice,cs.reason,cs.status));
+    const el=$5("#s5-cases-list");
+    if(el) el.innerHTML=rows.length?rows.map(cs=>`
+      <div class="s5-case-card"><div><button type="button" class="s5-link-btn" data-s5-case="${cs.id}">${esc(cust(cs.customer).name)} · ${fmt(cs.amount)}</button>
+      <small>${esc(cs.invoice)} · ${esc(cs.reason)} · ${cs.attempts} attempt${cs.attempts===1?"":"s"} · next ${esc(cs.next)}</small>
+      <p>${esc(cs.alfie)}</p></div>
+      <span class="status ${statusCls(cs.status)}">${esc(cs.status)}</span>
+      <div class="fc-actions">${cs.status==="Recovered"?`<span class="fc-done">Recovered ✓</span>`:
+        `<button type="button" class="chip-btn grad" data-s5-retry="${cs.id}">Retry now</button>
+         <button type="button" class="chip-btn ghost" data-s5-case="${cs.id}">Details</button>`}</div></div>`).join("")
+      :emptyRow("No dunning cases match that search.");
+    const open=state.cases.filter(c=>c.status!=="Recovered");
+    const set=(id,v)=>{const e=$5("#"+id);if(e)e.textContent=v;};
+    set("s5-dun-recovered",fmt(state.recovered));
+    set("s5-dun-rate",Math.round(state.recovered/state.atRisk*100)+"% of "+fmt(state.atRisk)+" recovered");
+    set("s5-dun-open",fmt(open.reduce((a,c)=>a+c.amount,0)));
+    set("s5-dun-open-sub",open.length+" case"+(open.length===1?"":"s")+" still recovering");
+  }
+  function renderPlans(){
+    const q=filters.plans||"";
+    const rows=state.plans.filter(p=>matches(q,p.name,p.features,p.status));
+    const el=$5("#s5-plans-grid");
+    if(el) el.innerHTML=rows.length?rows.map(p=>`
+      <article class="s5-plan-card${p.status==="Archived"?" archived":""}">
+        <div class="s5-plan-head"><h4>${esc(p.name)}</h4><span class="status ${p.status==="Active"?"ok":"pend"}">${esc(p.status)}</span></div>
+        <p class="s5-plan-price">${fmt(p.price)}<small>/${esc(p.interval)}</small></p>
+        <p>${esc(p.features)}</p><small>${p.subs.toLocaleString()} subscribers</small>
+        <div class="s5-card-actions">
+          <button type="button" class="chip-btn ghost" data-s5-edit-plan="${p.id}">Edit plan</button>
+          ${p.status==="Active"?`<button type="button" class="chip-btn ghost" data-s5-archive-plan="${p.id}">Archive</button>`
+            :`<button type="button" class="chip-btn ghost" data-s5-restore-plan="${p.id}">Restore</button>`}
+        </div></article>`).join("")
+      :emptyRow("No plans match that search.");
+  }
+  function renderAll(){renderKpis();renderOverview();renderSubs();renderUsage();renderInvoices();renderCustomers();renderDunning();renderPlans();}
+
+  /* ---------- actions ---------- */
+  function approveCase(id,viaRetry){
+    const cs=state.cases.find(c=>c.id===id); if(!cs||cs.status==="Recovered") return;
+    cs.attempts+=1;
+    if(cs.id==="case_kiln"&&!viaRetry){
+      cs.status="Scheduled"; cs.next="Nov 28";
+      toast("Smart retry set for payday, Nov 28, for Kiln & Co.");
+    }else{
+      cs.status="Recovered"; cs.next="Recovered";
+      state.recovered+=cs.amount;
+      const inv=state.invoices.find(i=>i.id===cs.invoice); if(inv) inv.status="Paid";
+      const sub=state.subs.find(s=>s.customer===cs.customer);
+      if(sub&&sub.status==="Past due"){sub.status="Active";sub.next="Dec 1";}
+      const c=cust(cs.customer); if(c.status==="Past due") c.status="Active";
+      toast("Recovered "+fmt(cs.amount)+" from "+c.name+". Invoice "+cs.invoice+" is paid.");
+    }
+    renderAll();
+  }
+  document.addEventListener("click",e=>{
+    const ap=e.target.closest("[data-s5-approve]"); if(ap){approveCase(ap.dataset.s5Approve,false);return;}
+    const rt=e.target.closest("[data-s5-retry]"); if(rt){approveCase(rt.dataset.s5Retry,true);return;}
+    const legacy=e.target.closest("[data-alfie-approve]");
+    if(legacy&&legacy.dataset.s5CaseLink){approveCase(legacy.dataset.s5CaseLink,false);}
+  });
+
+  /* plan create/edit */
+  function planForm(p){
+    const isNew=!p;
+    const root=openModal(isNew?"New plan":"Edit plan",isNew?"Existing subscribers keep current pricing until you move them.":"Changes apply to new subscriptions. Existing subscribers keep their price.",
+      `<form id="s5-plan-form" class="s5-form" novalidate>
+        ${field("Plan name",`<input name="name" type="text" value="${p?esc(p.name):""}" placeholder="Growth" autocomplete="off">`,"s5-plan-name-err")}
+        <div class="s5-form-2">
+        ${field("Price (CAD)",`<input name="price" type="number" min="1" step="1" value="${p?p.price:""}" placeholder="490">`,"s5-plan-price-err")}
+        ${field("Billing interval",`<select name="interval"><option value="month"${p&&p.interval==="month"?" selected":""}>Monthly</option><option value="year"${p&&p.interval==="year"?" selected":""}>Yearly</option></select>`)}
+        </div>
+        ${field("Features",`<textarea name="features" rows="3" placeholder="Metered API included, usage alerts, email support">${p?esc(p.features):""}</textarea>`,"s5-plan-feat-err")}
+      </form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-plan-save">${isNew?"Create plan":"Save plan"}</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-plan-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-plan-form",root);
+      const name=f.name.value.trim(),price=Number(f.price.value),features=f.features.value.trim();
+      let ok=true;
+      setErr("s5-plan-name-err",name?"":"Give the plan a name."); if(!name)ok=false;
+      setErr("s5-plan-price-err",price>0?"":"Enter a price above $0."); if(!(price>0))ok=false;
+      setErr("s5-plan-feat-err",features?"":"List at least one feature."); if(!features)ok=false;
+      if(!ok) return;
+      if(isNew){
+        state.plans.push({id:"plan_"+(++state.seq.plan),name,price,interval:f.interval.value,status:"Active",features,subs:0});
+        toast("Plan "+name+" created at "+fmt(price)+"/"+f.interval.value+".");
+      }else{
+        Object.assign(p,{name,price,interval:f.interval.value,features});
+        toast("Plan "+name+" updated.");
+      }
+      closeModal(); show("plans"); renderAll();
+    });
+  }
+  $$5("[data-s5-new-plan]").forEach(b=>b.addEventListener("click",()=>planForm(null)));
+  document.addEventListener("click",e=>{
+    const ed=e.target.closest("[data-s5-edit-plan]"); if(ed){planForm(plan(ed.dataset.s5EditPlan));return;}
+    const ar=e.target.closest("[data-s5-archive-plan]");
+    if(ar){const p=plan(ar.dataset.s5ArchivePlan);
+      confirmModal("Archive "+p.name+"?","New subscriptions can no longer pick "+p.name+". "+p.subs.toLocaleString()+" existing subscribers keep it.","Archive plan",()=>{
+        p.status="Archived";renderAll();toast(p.name+" archived. Existing subscribers are unaffected.");},true);return;}
+    const re=e.target.closest("[data-s5-restore-plan]");
+    if(re){const p=plan(re.dataset.s5RestorePlan);p.status="Active";renderAll();toast(p.name+" is active again.");}
+  });
+
+  /* subscription create + detail */
+  function subForm(){
+    const root=openModal("New subscription","Starts today. Usage rates against the plan from the first event.",
+      `<form id="s5-sub-form" class="s5-form" novalidate>
+        ${field("Customer",`<select name="customer">${custOptions()}</select>`)}
+        ${field("Plan",`<select name="plan">${planOptions("pro")}</select>`)}
+        <div class="s5-form-2">
+        ${field("Quantity",`<input name="qty" type="number" min="1" max="999" value="1">`,"s5-sub-qty-err")}
+        ${field("Trial days",`<input name="trial" type="number" min="0" max="90" value="0">`,"s5-sub-trial-err")}
+        </div></form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-sub-save">Create subscription</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-sub-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-sub-form",root);
+      const qty=Number(f.qty.value),trial=Number(f.trial.value);
+      let ok=true;
+      setErr("s5-sub-qty-err",qty>=1?"":"Quantity must be at least 1."); if(!(qty>=1))ok=false;
+      setErr("s5-sub-trial-err",trial>=0&&trial<=90?"":"Trial must be 0 to 90 days."); if(!(trial>=0&&trial<=90))ok=false;
+      if(!ok) return;
+      const p=plan(f.plan.value),c=cust(f.customer.value);
+      const mrr=trial>0?0:p.price*qty;
+      state.subs.unshift({id:"sub_"+(++state.seq.sub),customer:c.id,plan:p.id,qty,status:trial>0?"Trialing":"Active",next:trial>0?"Trial ends in "+trial+" days":"Dec 1",mrr,started:"Today"});
+      state.subsDelta+=1; state.mrrDelta+=mrr; p.subs+=1;
+      closeModal(); show("subscriptions"); renderAll();
+      toast("Subscription created for "+c.name+" on "+p.name+(trial>0?", "+trial+" day trial.":", "+fmt(mrr)+"/mo."));
+    });
+  }
+  function subDetail(id){
+    const s=state.subs.find(x=>x.id===id); if(!s) return;
+    const c=cust(s.customer),p=plan(s.plan);
+    const root=openModal(c.name,s.id+" · started "+s.started,
+      `<div class="s5-detail-grid">
+        <div><span>Plan</span><strong>${esc(p.name)}</strong></div>
+        <div><span>Status</span><strong>${esc(s.status)}</strong></div>
+        <div><span>Next billing</span><strong>${esc(s.next)}</strong></div>
+        <div><span>MRR</span><strong>${fmt(s.mrr)}</strong></div>
+        <div><span>Payment method</span><strong>${esc(c.method)}</strong></div>
+        <div><span>Seats</span><strong>${c.seats}</strong></div>
+      </div>
+      <form id="s5-sub-edit" class="s5-form">
+        ${field("Change plan",`<select name="plan">${planOptions(s.plan)}</select>`)}
+        ${field("Quantity",`<input name="qty" type="number" min="1" max="999" value="${s.qty}">`,"s5-subedit-qty-err")}
+      </form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-cancel">Cancel subscription</button>
+       ${s.status==="Paused"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-resume">Resume</button>`
+         :s.status!=="Cancelled"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-pause">Pause</button>`:""}
+       <button type="button" class="btn btn-dark btn-sm" id="s5-sub-apply">Save changes</button>`);
+    const applyBtn=$5("#s5-sub-apply",root);
+    if(applyBtn) applyBtn.addEventListener("click",()=>{
+      const f=$5("#s5-sub-edit",root),qty=Number(f.qty.value);
+      if(!(qty>=1)){setErr("s5-subedit-qty-err","Quantity must be at least 1.");return;}
+      const newPlan=plan(f.plan.value);
+      const newMrr=s.status==="Trialing"||s.status==="Paused"||s.status==="Cancelled"?s.mrr:newPlan.price*qty;
+      state.mrrDelta+=newMrr-s.mrr;
+      if(newPlan.id!==s.plan){plan(s.plan).subs=Math.max(0,plan(s.plan).subs-1);newPlan.subs+=1;}
+      s.plan=newPlan.id;s.qty=qty;s.mrr=newMrr;
+      closeModal();renderAll();toast(c.name+" is now on "+newPlan.name+" × "+qty+", "+fmt(newMrr)+"/mo.");
+    });
+    const pause=$5("#s5-sub-pause",root);
+    if(pause) pause.addEventListener("click",()=>{
+      state.mrrDelta-=s.mrr; s.pausedMrr=s.mrr; s.mrr=0; s.status="Paused"; s.next="Paused";
+      closeModal();renderAll();toast("Subscription paused for "+c.name+". Billing stops until you resume it.");
+    });
+    const resume=$5("#s5-sub-resume",root);
+    if(resume) resume.addEventListener("click",()=>{
+      s.mrr=s.pausedMrr||plan(s.plan).price*s.qty; state.mrrDelta+=s.mrr;
+      s.status="Active"; s.next="Dec 1";
+      closeModal();renderAll();toast("Subscription resumed for "+c.name+" at "+fmt(s.mrr)+"/mo.");
+    });
+    const cancel=$5("#s5-sub-cancel",root);
+    if(cancel) cancel.addEventListener("click",()=>{
+      closeModal();
+      confirmModal("Cancel "+c.name+"?","Billing stops at the end of the current period. Usage already metered still invoices on Dec 1.","Cancel subscription",()=>{
+        state.mrrDelta-=s.mrr; s.mrr=0; s.status="Cancelled"; s.next="Ends Dec 1"; state.subsDelta-=1;
+        plan(s.plan).subs=Math.max(0,plan(s.plan).subs-1);
+        renderAll();toast("Subscription cancelled for "+c.name+".");
+      },true);
+    });
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-s5-sub]"); if(b) subDetail(b.dataset.s5Sub);
+    if(e.target.closest("[data-s5-new-sub]")) subForm();
+  });
+
+  /* customers */
+  function customerForm(c){
+    const isNew=!c;
+    const root=openModal(isNew?"Add customer":"Edit customer",isNew?"They can be subscribed to a plan right away.":"",
+      `<form id="s5-cust-form" class="s5-form" novalidate>
+        ${field("Business name",`<input name="name" type="text" value="${c?esc(c.name):""}" placeholder="Acme Inc" autocomplete="off">`,"s5-cust-name-err")}
+        ${field("Billing email",`<input name="email" type="email" value="${c?esc(c.email):""}" placeholder="billing@acme.example" autocomplete="off">`,"s5-cust-email-err")}
+        ${field("Plan",`<select name="plan">${planOptions(c?c.plan:"pro")}</select>`)}
+      </form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-cust-save">${isNew?"Add customer":"Save customer"}</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-cust-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-cust-form",root);
+      const name=f.name.value.trim(),email=f.email.value.trim();
+      let ok=true;
+      setErr("s5-cust-name-err",name?"":"Enter the business name."); if(!name)ok=false;
+      const emailOk=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      setErr("s5-cust-email-err",emailOk?"":"Enter a valid billing email."); if(!emailOk)ok=false;
+      if(!ok) return;
+      if(isNew){
+        state.customers.unshift({id:"cust_"+(++state.seq.cust),name,email,plan:f.plan.value,mrr:0,status:"Active",since:"Today",method:"No card on file",seats:1});
+        toast(name+" added. Create a subscription when they are ready.");
+      }else{Object.assign(c,{name,email,plan:f.plan.value});toast(name+" updated.");}
+      closeModal();show("customers");renderAll();
+    });
+  }
+  function customerDetail(id){
+    const c=cust(id); if(!c.name) return;
+    const subs=state.subs.filter(s=>s.customer===id);
+    const invs=state.invoices.filter(i=>i.customer===id);
+    const root=openModal(c.name,"Customer since "+c.since+" · "+c.email,
+      `<div class="s5-detail-grid">
+        <div><span>Status</span><strong>${esc(c.status)}</strong></div>
+        <div><span>MRR</span><strong>${fmt(c.mrr)}</strong></div>
+        <div><span>Plan</span><strong>${esc(plan(c.plan).name)}</strong></div>
+        <div><span>Seats</span><strong>${c.seats}</strong></div>
+      </div>
+      <h4 class="s5-modal-h">Payment method</h4>
+      <p class="s5-modal-copy">${esc(c.method)}</p>
+      <form id="s5-pm-form" class="s5-form" novalidate>
+        <div class="s5-form-2">
+        ${field("New card last 4",`<input name="last4" inputmode="numeric" maxlength="4" placeholder="4242" autocomplete="off">`,"s5-pm-err")}
+        ${field("Brand",`<select name="brand"><option>Visa</option><option>Mastercard</option><option>Amex</option><option>Debit</option></select>`)}
+        </div></form>
+      <h4 class="s5-modal-h">Subscriptions</h4>
+      ${subs.length?subs.map(s=>`<div class="payout-row"><p><strong>${esc(plan(s.plan).name)}</strong><small>${esc(s.status)} · next ${esc(s.next)}</small></p><strong>${fmt(s.mrr)}/mo</strong></div>`).join(""):`<p class="s5-modal-copy">No subscriptions yet.</p>`}
+      <h4 class="s5-modal-h">Invoices</h4>
+      ${invs.length?invs.map(i=>`<div class="payout-row"><p><strong>${i.id}</strong><small>${esc(i.desc)}</small></p><span class="status ${statusCls(i.status)}">${esc(i.status)}</span></div>`).join(""):`<p class="s5-modal-copy">No invoices yet.</p>`}`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-cust-edit">Edit customer</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-pm-save">Update payment method</button>`);
+    $5("#s5-cust-edit",root).addEventListener("click",()=>customerForm(c));
+    $5("#s5-pm-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-pm-form",root),last4=f.last4.value.trim();
+      if(!/^\d{4}$/.test(last4)){setErr("s5-pm-err","Enter the last 4 digits.");return;}
+      c.method=f.brand.value+" ···· "+last4;
+      closeModal();renderAll();toast("Payment method updated for "+c.name+": "+c.method+".");
+    });
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-s5-customer]"); if(b) customerDetail(b.dataset.s5Customer);
+    if(e.target.closest("[data-s5-new-customer]")) customerForm(null);
+  });
+
+  /* invoices */
+  function invoiceForm(){
+    const root=openModal("Create invoice","Sent by email with a pay link. RenPay and card accepted.",
+      `<form id="s5-inv-form" class="s5-form" novalidate>
+        ${field("Customer",`<select name="customer">${custOptions()}</select>`)}
+        ${field("Description",`<input name="desc" type="text" placeholder="Implementation fee" autocomplete="off">`,"s5-inv-desc-err")}
+        <div class="s5-form-2">
+        ${field("Amount (CAD)",`<input name="amount" type="number" min="1" step="0.01" placeholder="500">`,"s5-inv-amt-err")}
+        ${field("Due",`<select name="due"><option>On receipt</option><option>Net 14</option><option>Net 30</option></select>`)}
+        </div></form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-inv-save">Create and send</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-inv-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-inv-form",root);
+      const desc=f.desc.value.trim(),amount=Number(f.amount.value);
+      let ok=true;
+      setErr("s5-inv-desc-err",desc?"":"Describe what this invoice is for."); if(!desc)ok=false;
+      setErr("s5-inv-amt-err",amount>0?"":"Enter an amount above $0."); if(!(amount>0))ok=false;
+      if(!ok) return;
+      const inv={id:"INV-"+(++state.seq.inv),customer:f.customer.value,desc,amount,status:"Sent",due:f.due.value,issued:"Today"};
+      state.invoices.unshift(inv);
+      closeModal();show("invoices");renderAll();
+      toast(inv.id+" sent to "+cust(inv.customer).name+" for "+fmt2(amount)+".");
+    });
+  }
+  function download(name,text,type){
+    const blob=new Blob([text],{type:type||"text/plain"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }
+  function invoiceDetail(id){
+    const i=state.invoices.find(x=>x.id===id); if(!i) return;
+    const c=cust(i.customer);
+    const tax=i.amount*0.13,total=i.amount+tax;
+    const root=openModal(i.id,c.name+" · issued "+i.issued+" · due "+i.due,
+      `<div class="s5-detail-grid">
+        <div><span>Status</span><strong>${esc(i.status)}</strong></div>
+        <div><span>Customer</span><strong>${esc(c.name)}</strong></div>
+      </div>
+      <div class="s5-inv-lines">
+        <div><span>${esc(i.desc)}</span><strong>${fmt2(i.amount)}</strong></div>
+        <div><span>HST 13%</span><strong>${fmt2(tax)}</strong></div>
+        <div class="total"><span>Total due</span><strong>${fmt2(total)}</strong></div>
+      </div>
+      <p class="s5-modal-copy">Payment method on file: ${esc(c.method)}. Alfie watches this invoice and starts recovery automatically if a payment fails.</p>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-download">Download</button>
+       ${i.status==="Scheduled"||i.status==="Sent"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-send">Send now</button>`:""}
+       ${i.status!=="Paid"&&i.status!=="Void"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-void">Void</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-inv-paid">Mark paid</button>`:""}`);
+    $5("#s5-inv-download",root).addEventListener("click",()=>{
+      download(i.id+".txt","Loopwork AI invoice "+i.id+"\nCustomer: "+c.name+"\n"+i.desc+"\nSubtotal: "+fmt2(i.amount)+"\nHST 13%: "+fmt2(tax)+"\nTotal: "+fmt2(total)+"\nStatus: "+i.status+"\nDue: "+i.due+"\n");
+      toast(i.id+" downloaded.");
+    });
+    const send=$5("#s5-inv-send",root);
+    if(send) send.addEventListener("click",()=>{i.status="Sent";closeModal();renderAll();toast(i.id+" sent to "+c.email+".");});
+    const paid=$5("#s5-inv-paid",root);
+    if(paid) paid.addEventListener("click",()=>{
+      i.status="Paid";
+      const cs=state.cases.find(x=>x.invoice===i.id);
+      if(cs&&cs.status!=="Recovered"){cs.status="Recovered";state.recovered+=cs.amount;}
+      closeModal();renderAll();toast(i.id+" marked paid. Alfie reconciled it.");
+    });
+    const vd=$5("#s5-inv-void",root);
+    if(vd) vd.addEventListener("click",()=>{
+      closeModal();
+      confirmModal("Void "+i.id+"?","The customer can no longer pay this invoice. This cannot be undone.","Void invoice",()=>{
+        i.status="Void";renderAll();toast(i.id+" voided.");
+      },true);
+    });
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-s5-invoice]"); if(b) invoiceDetail(b.dataset.s5Invoice);
+    if(e.target.closest("[data-s5-new-invoice]")) invoiceForm();
+    if(e.target.closest("[data-s5-export-invoices]")){
+      const csv="Invoice,Customer,Description,Status,Due,Amount\n"+state.invoices.map(i=>[i.id,'"'+cust(i.customer).name+'"','"'+i.desc+'"',i.status,i.due,i.amount.toFixed(2)].join(",")).join("\n");
+      download("loopwork-invoices.csv",csv,"text/csv");
+      toast("Invoices exported as CSV.");
+    }
+  });
+
+  /* usage record */
+  function usageForm(){
+    const root=openModal("Record usage","Same path as omni.usage.record. Rated against the customer plan immediately.",
+      `<form id="s5-usage-form" class="s5-form" novalidate>
+        ${field("Customer",`<select name="customer">${custOptions()}</select>`)}
+        ${field("Metric",`<select name="metric"><option>API calls</option><option>AI tokens</option><option>Seats</option></select>`)}
+        ${field("Quantity",`<input name="qty" type="number" min="1" step="1" placeholder="50000">`,"s5-usage-qty-err")}
+      </form>`,
+      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-usage-save">Record event</button>`);
+    $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
+    $5("#s5-usage-save",root).addEventListener("click",()=>{
+      const f=$5("#s5-usage-form",root),qty=Number(f.qty.value);
+      if(!(qty>0)){setErr("s5-usage-qty-err","Enter a quantity above 0.");return;}
+      const metric=f.metric.value;
+      const rate=metric==="API calls"?0.00022:metric==="AI tokens"?0.000004:0;
+      const amount=Math.round(qty*rate*100)/100;
+      state.events.unshift({id:"evt_"+(++state.seq.evt),customer:f.customer.value,metric,qty:qty.toLocaleString(),amount,time:"Just now"});
+      state.usageTotal+=amount;
+      const meter=state.meters.find(m=>m.name===metric);
+      if(meter){meter.amount+=amount; if(metric==="API calls")meter.qty=Math.round((meter.qty+qty/1e6)*10)/10;
+        if(metric==="AI tokens")meter.qty=Math.round((meter.qty+qty/1e9)*10)/10;
+        if(metric==="Seats")meter.qty+=qty;}
+      closeModal();show("usage");renderAll();
+      toast("Usage recorded for "+cust(f.customer.value).name+": "+qty.toLocaleString()+" "+metric.toLowerCase()+", rated "+fmt2(amount)+".");
+    });
+  }
+  document.addEventListener("click",e=>{if(e.target.closest("[data-s5-record-usage]")) usageForm();});
+
+  /* dunning detail */
+  function caseDetail(id){
+    const cs=state.cases.find(x=>x.id===id); if(!cs) return;
+    const c=cust(cs.customer);
+    const root=openModal(c.name+" · "+fmt(cs.amount),cs.invoice+" · "+cs.reason,
+      `<div class="s5-detail-grid">
+        <div><span>Status</span><strong>${esc(cs.status)}</strong></div>
+        <div><span>Attempts</span><strong>${cs.attempts}</strong></div>
+        <div><span>Next retry</span><strong>${esc(cs.next)}</strong></div>
+        <div><span>Payment method</span><strong>${esc(c.method)}</strong></div>
+      </div>
+      <p class="s5-modal-copy"><strong>Alfie:</strong> ${esc(cs.alfie)} Retries use the newest card on file and avoid weekends, when declines spike.</p>
+      <form id="s5-case-form" class="s5-form">
+        ${field("Schedule retry",`<select name="when"><option>Tomorrow morning</option><option>Payday, Nov 28</option><option>Dec 1, with the invoice run</option></select>`)}
+      </form>`,
+      `${cs.status!=="Recovered"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-case-schedule">Schedule retry</button>
+       <button type="button" class="btn btn-dark btn-sm" id="s5-case-retry">Retry now</button>`
+       :`<span class="fc-done">Recovered ✓</span>`}`);
+    const retry=$5("#s5-case-retry",root);
+    if(retry) retry.addEventListener("click",()=>{closeModal();approveCase(cs.id,true);});
+    const sched=$5("#s5-case-schedule",root);
+    if(sched) sched.addEventListener("click",()=>{
+      const when=$5("#s5-case-form",root).when.value;
+      cs.status="Scheduled";cs.next=when.replace("Payday, ","").replace(", with the invoice run","");
+      closeModal();renderAll();toast("Retry scheduled for "+c.name+": "+when+".");
+    });
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-s5-case]"); if(b) caseDetail(b.dataset.s5Case);
+  });
+
+  /* settings + dunning settings saves */
+  $$5("[data-s5-save-settings]").forEach(btn=>btn.addEventListener("click",()=>{
+    toast("Billing settings saved. Alfie applies them from the next invoice run.");
+  }));
+  $$5("[data-s5-save-dunning]").forEach(btn=>btn.addEventListener("click",()=>{
+    toast("Recovery settings saved. Alfie follows them on every retry.");
+  }));
+
+  /* workspace switcher + side user */
+  const biz=$5("#s5-biz-switch");
+  if(biz) biz.addEventListener("click",()=>{
+    const root=openModal("Workspace","One login, every Omni surface.",
+      `<div class="s5-ws-list">
+        <button type="button" class="s5-ws-item active" data-s5-ws="Loopwork AI"><strong>Loopwork AI</strong><small>SAAS dashboard · current</small><span>✓</span></button>
+        <a class="s5-ws-item" href="sample-2.html"><strong>Maple &amp; Main Café</strong><small>Omni Dashboard (business)</small><span>→</span></a>
+        <a class="s5-ws-item" href="sample-6.html"><strong>Developer Console</strong><small>API keys, webhooks, logs</small><span>→</span></a>
+      </div>`);
+    $$5("[data-s5-ws]",root).forEach(b=>b.addEventListener("click",()=>{closeModal();toast("Already in the Loopwork AI workspace.");}));
+  });
+  const sideUser=$5("#s5-side-user");
+  if(sideUser) sideUser.addEventListener("click",()=>show("settings"));
+
+  /* global header search */
+  const gSearch=$5("#s5-global-search"),gResults=$5("#s5-global-results");
+  if(gSearch&&gResults){
+    function runGlobal(){
+      const q=gSearch.value.trim();
+      if(q.length<2){gResults.hidden=true;gResults.innerHTML="";return;}
+      const hits=[];
+      state.customers.filter(c=>matches(q,c.name,c.email)).forEach(c=>hits.push({label:c.name,sub:"Customer · "+plan(c.plan).name,act:()=>{show("customers");customerDetail(c.id);}}));
+      state.invoices.filter(i=>matches(q,i.id,cust(i.customer).name)).forEach(i=>hits.push({label:i.id+" · "+cust(i.customer).name,sub:"Invoice · "+i.status+" · "+fmt2(i.amount),act:()=>{show("invoices");invoiceDetail(i.id);}}));
+      state.plans.filter(p=>matches(q,p.name)).forEach(p=>hits.push({label:p.name,sub:"Plan · "+fmt(p.price)+"/mo",act:()=>show("plans")}));
+      state.subs.filter(s=>matches(q,cust(s.customer).name,s.id)).forEach(s=>hits.push({label:cust(s.customer).name,sub:"Subscription · "+plan(s.plan).name+" · "+s.status,act:()=>{show("subscriptions");subDetail(s.id);}}));
+      gResults.innerHTML=hits.length?hits.slice(0,8).map((h,i)=>`<button type="button" class="s5-global-hit" data-hit="${i}"><strong>${esc(h.label)}</strong><small>${esc(h.sub)}</small></button>`).join("")
+        :`<div class="s5-global-hit"><strong>No matches</strong><small>Try a customer, invoice or plan.</small></div>`;
+      gResults.hidden=false;
+      $$5("[data-hit]",gResults).forEach(btn=>btn.addEventListener("click",()=>{
+        const h=hits[Number(btn.dataset.hit)];
+        gResults.hidden=true;gSearch.value="";if(h)h.act();
+      }));
+    }
+    gSearch.addEventListener("input",runGlobal);
+    gSearch.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){const first=$5("[data-hit]",gResults);if(first)first.click();}
+      if(e.key==="Escape"){gResults.hidden=true;gSearch.blur();}
+    });
+    document.addEventListener("click",e=>{
+      if(!e.target.closest(".s5-global-search")) gResults.hidden=true;
+    });
+  }
+
+  /* Alfie rail legacy approve buttons map to cases */
+  const railBtns=$$5("#bill-alfie-rail [data-alfie-approve]");
+  railBtns.forEach((b,i)=>{b.dataset.s5CaseLink=i===0?"case_atlas":"case_beacon";});
+
+  renderAll();
+  show("overview");
 })();
 
 /* ---------- Sample 7 documentation (guarded: Sample 7 markup only) ---------- */

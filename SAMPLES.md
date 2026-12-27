@@ -139,3 +139,19 @@ Terminal is a long portrait handheld with printer slot and side
 card slot, seller and customer views. Tap is a portrait phone app
 beside the small screenless reader. Page column widened to 1456px.
 All sale/payment/reset flows unchanged. Assets ?v=71.
+
+SAAS DASHBOARD BUILD-OUT 2026-12-26: Developer Console + New plan
+moved from the page head to the top header top-right, like the
+business dashboard; New plan opens the create flow from any screen.
+Global header search (customers, invoices, plans, subscriptions)
+plus per-screen search + status/metric filters with empty states on
+Subscriptions, Usage events, Invoices, Customers, Dunning, Plans.
+All screens built out data-driven for Loopwork AI: subscription
+create/detail/pause/resume/cancel/change plan/quantity, usage
+meters + events + record usage, invoice create/detail/send/void/
+mark paid/download/export CSV, customer add/edit/detail/payment
+method, dunning cases with Alfie approve/retry now/schedule +
+recovery settings, plan create/edit/archive/restore, settings
+(billing, taxes, emails, recovery) with save. KPIs, MRR, dunning
+badge and Alfie rail sync with actions. Workspace switcher and
+side user wired. Bright/dark + mobile verified. Assets ?v=72.
