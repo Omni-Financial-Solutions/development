@@ -180,3 +180,19 @@ Flows: update card with validation, change plan with proration for
 17 days left in cycle, pause/resume, cancel with save offer
 (downgrade/pause) then reason, reactivate, sign out. Bright/dark via
 shared omni-theme. Assets ?v=74.
+
+MEMBERSHIPS 2026-12-29: business dashboard (sample-2) gains a
+Memberships screen under Grow, beside Loyalty and Campaigns, with a
+failed-payment badge. KPIs: active members, recurring revenue,
+paused or cancelled, failed payments. Plans Coffee Club $29, Beans
+at Home $39, All-Access Café $79 with create, edit, archive and
+restore. Members table with search plus status and plan filters, add
+member, detail drawer with billing history, freeze, resume, change
+plan, cancel, reactivate and retry. Alfie failed-payment recovery
+panel with retry all, per-member retry and portal-link send. Customer
+portal settings: on/off, allowed member actions (update card, change
+plan, pause, cancel, invoices), copyable portal link and preview to
+sample-8. KPIs, badge and recovery sync with every action. Same
+recurring engine as SAAS billing, member language for physical
+businesses (gyms, studios, clubs). Bright/dark and mobile. Assets
+?v=75.

@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=74">
+<link rel="stylesheet" href="assets/style.css?v=75">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -55,7 +55,7 @@
         <span class="nav-group">Manage</span>
         <a href="#" data-dash-link="items">Items &amp; inventory</a><a href="#" data-dash-link="customers">Customers</a><a href="#" data-dash-link="team">Team</a><a href="#" data-dash-link="devices">Devices</a><a href="#" data-dash-link="payouts">Payouts <span class="nav-badge">1</span></a>
         <span class="nav-group">Grow</span>
-        <a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><div class="s2-nav-reports">
+        <a href="#" data-dash-link="memberships">Memberships <span class="nav-badge" id="s2-mem-badge">2</span></a><a href="#" data-dash-link="loyalty">Loyalty</a><a href="#" data-dash-link="campaigns">Campaigns</a><div class="s2-nav-reports">
         <button class="s2-reports-toggle" type="button" aria-expanded="false" aria-controls="s2-reports-menu">Reports <span class="s2-chevron" aria-hidden="true">⌄</span></button>
         <div class="s2-reports-menu" id="s2-reports-menu" hidden>
           <a href="#" data-s2-report-link="summary">Summary</a>
@@ -466,6 +466,47 @@
       <div class="payout-row"><div><strong>$3,050.12</strong><small>Dec 15 · Sales of Dec 14</small></div><span class="status ok">Paid out</span></div>
       <div class="payout-row"><div><strong>$2,689.77</strong><small>Dec 14 · Sales of Dec 13</small></div><span class="status ok">Paid out</span></div>
       <div class="payout-row"><div><strong>$3,412.05</strong><small>Dec 13 · Sales of Dec 12</small></div><span class="status ok">Paid out</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="dash-screen" data-screen="memberships" hidden>
+  <div class="s2-screen-actions"><div><h3>Memberships</h3><small>Recurring plans for regulars, billed by Omni, watched by Alfie</small></div><div class="s2-mem-head-actions"><button class="btn btn-ghost-dark btn-sm" type="button" data-s2-mem-open-plan>Create plan</button><button class="btn btn-dark btn-sm" type="button" data-s2-mem-open-member>Add member</button></div></div>
+  <div class="kpi-row s2-mem-kpis">
+    <article class="kpi-card"><span>Active members</span><strong id="s2-mem-kpi-active">0</strong><small id="s2-mem-kpi-active-sub">Across all plans</small></article>
+    <article class="kpi-card"><span>Recurring revenue</span><strong id="s2-mem-kpi-mrr">$0</strong><small>Per month, before HST</small></article>
+    <article class="kpi-card"><span>Paused or cancelled</span><strong id="s2-mem-kpi-churn">0</strong><small id="s2-mem-kpi-churn-sub">Frozen members keep their plan</small></article>
+    <article class="kpi-card"><span>Failed payments</span><strong id="s2-mem-kpi-failed">0</strong><small id="s2-mem-kpi-failed-sub">Alfie is recovering these</small></article>
+  </div>
+  <article class="panel s2-mem-recovery" id="s2-mem-recovery" aria-label="Failed payment recovery"></article>
+  <div class="dash-grid">
+    <article class="panel span2">
+      <div class="panel-head"><div><h3>Plans</h3><small>What members can join, in store or through the customer portal</small></div><button class="btn btn-dark btn-sm" type="button" data-s2-mem-open-plan>Create plan</button></div>
+      <div class="s2-mem-plans" id="s2-mem-plans"></div>
+    </article>
+    <article class="panel span2">
+      <div class="panel-head"><div><h3>Members</h3><small id="s2-mem-members-sub">Search, filter and manage every membership</small></div><button class="btn btn-dark btn-sm" type="button" data-s2-mem-open-member>Add member</button></div>
+      <div class="s2-mem-filters">
+        <div class="field s2-mem-search"><label for="s2-mem-search">Search members</label><input id="s2-mem-search" type="search" placeholder="Name or email" autocomplete="off"></div>
+        <div class="field"><label for="s2-mem-filter-status">Status</label><select id="s2-mem-filter-status"><option value="all">All statuses</option><option value="active">Active</option><option value="paused">Paused</option><option value="failed">Payment failed</option><option value="cancelled">Cancelled</option></select></div>
+        <div class="field"><label for="s2-mem-filter-plan">Plan</label><select id="s2-mem-filter-plan"><option value="all">All plans</option></select></div>
+      </div>
+      <div class="s2-mem-table-wrap"><table class="tx-table s2-mem-table"><thead><tr><th>Member</th><th>Plan</th><th>Status</th><th>Next charge</th><th>Payment</th><th class="r">Monthly</th><th aria-label="Actions"></th></tr></thead><tbody id="s2-mem-members"></tbody></table></div>
+      <p class="panel-note s2-mem-empty" id="s2-mem-empty" hidden>No members match that search. Try a different name, status or plan.</p>
+    </article>
+    <article class="panel span2" id="s2-mem-portal-panel">
+      <div class="panel-head"><div><h3>Customer portal</h3><small>Optional hosted page for members, branded as Maple &amp; Main Café</small></div><span class="status ok" id="s2-mem-portal-status">On</span></div>
+      <p class="panel-note">Members sign in with a magic link, no password and no Omni account. If you already have your own account pages, turn this off and Omni still powers the recurring payment behind them.</p>
+      <div class="switch-row"><span>Customer portal enabled</span><span class="switch"><input type="checkbox" id="s2-mem-portal-on" role="switch" aria-checked="true" aria-label="Customer portal enabled" checked><i></i></span></div>
+      <div id="s2-mem-portal-options">
+        <div class="switch-row"><span>Members can update their card</span><span class="switch"><input type="checkbox" data-s2-mem-allow="card" role="switch" aria-label="Members can update their card" checked><i></i></span></div>
+        <div class="switch-row"><span>Members can change plan</span><span class="switch"><input type="checkbox" data-s2-mem-allow="plan" role="switch" aria-label="Members can change plan" checked><i></i></span></div>
+        <div class="switch-row"><span>Members can pause or freeze</span><span class="switch"><input type="checkbox" data-s2-mem-allow="pause" role="switch" aria-label="Members can pause or freeze" checked><i></i></span></div>
+        <div class="switch-row"><span>Members can cancel</span><span class="switch"><input type="checkbox" data-s2-mem-allow="cancel" role="switch" aria-label="Members can cancel" checked><i></i></span></div>
+        <div class="switch-row"><span>Members can download invoices</span><span class="switch"><input type="checkbox" data-s2-mem-allow="invoices" role="switch" aria-label="Members can download invoices" checked><i></i></span></div>
+      </div>
+      <div class="s2-mem-portal-link"><label for="s2-mem-portal-url">Portal link for your product, receipts and emails</label><div class="s2-mem-link-row"><input id="s2-mem-portal-url" type="text" readonly value="https://omni-financial-solutions.github.io/development/sample-8.html"><button class="btn btn-ghost-dark btn-sm" type="button" id="s2-mem-copy-link">Copy link</button><a class="btn btn-dark btn-sm" href="sample-8.html">Preview portal</a></div></div>
+      <p class="panel-note" id="s2-mem-portal-note" role="status">Portal is on. Members can update card, change plan, pause, cancel and download invoices.</p>
     </article>
   </div>
 </section>
@@ -894,8 +935,46 @@
     <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-cancel>Cancel</button><button class="btn btn-dark" type="submit">Pair device</button></div>
   </form>
 </div>
+<!-- Memberships flows -->
+<div class="s2-modal-scrim" id="s2-mem-scrim" hidden></div>
+<div class="s2-modal s2-mem-modal" id="s2-mem-modal" role="dialog" aria-modal="true" aria-labelledby="s2-mem-modal-title" hidden>
+  <div class="s2-modal-head"><div><h3 id="s2-mem-modal-title">Memberships</h3><p id="s2-mem-modal-sub"></p></div><button class="rail-btn" id="s2-mem-modal-close" aria-label="Close dialog">Close ×</button></div>
+  <form class="s2-setup-form" data-s2-mem-form="member" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-mem-m-name">Member name *</label><input id="s2-mem-m-name" type="text" placeholder="e.g. Sofia Reyes" required></div>
+      <div class="field"><label for="s2-mem-m-email">Email *</label><input id="s2-mem-m-email" type="email" placeholder="name@example.com" required></div>
+      <div class="field"><label for="s2-mem-m-plan">Plan *</label><select id="s2-mem-m-plan" required></select></div>
+      <div class="field"><label for="s2-mem-m-pay">Payment method *</label><select id="s2-mem-m-pay"><option>RenPay</option><option>Visa •• 4242</option><option>Mastercard •• 8810</option><option>Interac</option></select></div>
+      <div class="field"><label for="s2-mem-m-start">First charge *</label><input id="s2-mem-m-start" type="date" value="2026-12-18" required></div>
+    </div>
+    <p class="panel-note">Alfie emails the member a portal link so they can manage the membership themselves.</p>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-mem-cancel>Cancel</button><button class="btn btn-dark" type="submit">Add member</button></div>
+  </form>
+  <form class="s2-setup-form" data-s2-mem-form="plan" novalidate hidden>
+    <div class="s2-form-grid">
+      <div class="field s2-span2"><label for="s2-mem-p-name">Plan name *</label><input id="s2-mem-p-name" type="text" placeholder="e.g. Weekend Club" required></div>
+      <div class="field"><label for="s2-mem-p-price">Price per month ($) *</label><input id="s2-mem-p-price" type="number" min="1" step="0.01" placeholder="49.00" required></div>
+      <div class="field"><label for="s2-mem-p-cycle">Billing cycle *</label><select id="s2-mem-p-cycle"><option>Monthly</option><option>Every 2 weeks</option><option>Quarterly</option><option>Yearly</option></select></div>
+      <div class="field s2-span2"><label for="s2-mem-p-desc">What members get *</label><input id="s2-mem-p-desc" type="text" placeholder="e.g. One drink a day, 10% off beans" required></div>
+    </div>
+    <div class="switch-row"><span>Members can pause or freeze this plan</span><span class="switch"><input type="checkbox" id="s2-mem-p-pause" checked aria-label="Members can pause or freeze this plan"><i></i></span></div>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-mem-cancel>Cancel</button><button class="btn btn-dark" type="submit" id="s2-mem-p-submit">Create plan</button></div>
+  </form>
+  <form class="s2-setup-form" data-s2-mem-form="change" novalidate hidden>
+    <div class="field"><label for="s2-mem-c-plan">New plan *</label><select id="s2-mem-c-plan" required></select></div>
+    <p class="panel-note" id="s2-mem-c-note"></p>
+    <p class="s2-form-error" role="alert" hidden></p>
+    <div class="s2-modal-actions"><button class="btn btn-ghost-dark" type="button" data-s2-mem-cancel>Cancel</button><button class="btn btn-dark" type="submit">Change plan</button></div>
+  </form>
+</div>
+<aside class="s2-mem-drawer" id="s2-mem-drawer" aria-label="Member detail" aria-hidden="true" hidden>
+  <div class="s2-modal-head"><div><h3 id="s2-mem-d-name">Member</h3><p id="s2-mem-d-sub"></p></div><button class="rail-btn" id="s2-mem-drawer-close" aria-label="Close member detail">Close ×</button></div>
+  <div id="s2-mem-d-body"></div>
+</aside>
 <div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden><span id="s2-toast-msg"></span><button type="button" id="s2-toast-undo" hidden>Undo</button></div>
 
-<script src="assets/app.js?v=74"></script>
+<script src="assets/app.js?v=75"></script>
 </body>
 </html>

@@ -625,7 +625,7 @@ if(drawerAskInput) drawerAskInput.addEventListener("keydown", e => { if(e.key ==
 $$(".alfie-homehip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
-const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", disputes:"Disputes", settings:"Settings"};
+const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", memberships:"Memberships", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", disputes:"Disputes", settings:"Settings"};
 $$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
   e.preventDefault();
   const name = link.dataset.dashLink;
@@ -3275,4 +3275,228 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   });
 
   render();
+})();
+
+/* ---------- Memberships: business dashboard (2026-12-29) ---------- */
+(function(){
+  var screen = document.querySelector('[data-screen="memberships"]');
+  if(!screen) return;
+  function q(s,r){ return (r||document).querySelector(s); }
+  function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ var d=document.createElement("div"); d.textContent=String(s==null?"":s); return d.innerHTML; }
+  function money(n){ return "$"+Number(n).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  var toastTimer=null;
+  function toast(msg){
+    var t=q("#s2-toast"), m=q("#s2-toast-msg"), u=q("#s2-toast-undo");
+    if(!t) return; if(m) m.textContent=msg; if(u) u.hidden=true;
+    t.hidden=false; clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.hidden=true; },4200);
+  }
+  var plans=[
+    {id:"coffee",name:"Coffee Club",price:29,cycle:"Monthly",desc:"One drink a day, any size, plus 10% off beans.",pause:true,archived:false},
+    {id:"beans",name:"Beans at Home",price:39,cycle:"Monthly",desc:"Two 1 kg bags delivered monthly, roast of the month included.",pause:true,archived:false},
+    {id:"allaccess",name:"All-Access Café",price:79,cycle:"Monthly",desc:"Unlimited drinks, a pastry a day and guest passes.",pause:true,archived:false}
+  ];
+  var members=[
+    {id:1,name:"Amara Osei",email:"amara@example.com",plan:"coffee",status:"active",since:"Mar 2026",next:"Jan 3, 2027",pay:"RenPay",history:[["Dec 3, 2026","$29.00","Paid"],["Nov 3, 2026","$29.00","Paid"]]},
+    {id:2,name:"Priya Nair",email:"priya@example.com",plan:"beans",status:"active",since:"Jun 2026",next:"Jan 8, 2027",pay:"RenPay",history:[["Dec 8, 2026","$39.00","Paid"]]},
+    {id:3,name:"Devon Park",email:"devon@example.com",plan:"coffee",status:"failed",since:"Sep 2026",next:"Retry Dec 30",pay:"Mastercard •• 8810",history:[["Dec 29, 2026","$29.00","Failed, card declined"],["Nov 29, 2026","$29.00","Paid"]]},
+    {id:4,name:"Lena Park",email:"lena@example.com",plan:"allaccess",status:"active",since:"Jan 2026",next:"Jan 12, 2027",pay:"Visa •• 4242",history:[["Dec 12, 2026","$79.00","Paid"]]},
+    {id:5,name:"Sofia Reyes",email:"sofia@example.com",plan:"beans",status:"paused",since:"Apr 2026",next:"Paused until Feb 1",pay:"Visa •• 9014",history:[["Nov 15, 2026","$39.00","Paid"]]},
+    {id:6,name:"Marcus Lee",email:"marcus@example.com",plan:"coffee",status:"active",since:"Oct 2026",next:"Jan 5, 2027",pay:"Interac",history:[["Dec 5, 2026","$29.00","Paid"]]},
+    {id:7,name:"Nadia Rahman",email:"nadia@example.com",plan:"allaccess",status:"failed",since:"Feb 2026",next:"Retry Dec 30",pay:"Visa •• 3177",history:[["Dec 28, 2026","$79.00","Failed, card expired"],["Nov 28, 2026","$79.00","Paid"]]},
+    {id:8,name:"Tom Becker",email:"tom@example.com",plan:"beans",status:"cancelled",since:"May 2026",next:"Ended Dec 1",pay:"RenPay",history:[["Nov 1, 2026","$39.00","Paid"]]},
+    {id:9,name:"June Cho",email:"june@example.com",plan:"coffee",status:"active",since:"Nov 2026",next:"Jan 9, 2027",pay:"RenPay",history:[["Dec 9, 2026","$29.00","Paid"]]},
+    {id:10,name:"Omar Haddad",email:"omar@example.com",plan:"allaccess",status:"active",since:"Aug 2026",next:"Jan 15, 2027",pay:"RenPay",history:[["Dec 15, 2026","$79.00","Paid"]]}
+  ];
+  var nextMember=11, nextPlan=1, editingPlan=null, changingMember=null, drawerMember=null, lastFocus=null;
+  function planById(id){ return plans.filter(function(p){return p.id===id;})[0]; }
+  function memberById(id){ return members.filter(function(m){return m.id===Number(id);})[0]; }
+  function statusLabel(s){ return {active:"Active",paused:"Paused",failed:"Payment failed",cancelled:"Cancelled"}[s]||s; }
+  function statusClass(s){ return s==="active"?"ok":(s==="paused"?"pend":"warn"); }
+  function renderKPIs(){
+    var active=members.filter(function(m){return m.status==="active"||m.status==="failed";});
+    var mrr=active.reduce(function(sum,m){ var p=planById(m.plan); return sum+(p?p.price:0); },0);
+    var churn=members.filter(function(m){return m.status==="paused"||m.status==="cancelled";}).length;
+    var failed=members.filter(function(m){return m.status==="failed";});
+    q("#s2-mem-kpi-active").textContent=active.length;
+    q("#s2-mem-kpi-active-sub").textContent="Across "+plans.filter(function(p){return !p.archived;}).length+" live plans";
+    q("#s2-mem-kpi-mrr").textContent=money(mrr);
+    q("#s2-mem-kpi-churn").textContent=churn;
+    q("#s2-mem-kpi-failed").textContent=failed.length;
+    q("#s2-mem-kpi-failed-sub").textContent=failed.length?money(failed.reduce(function(s,m){return s+planById(m.plan).price;},0))+" to recover":"All payments collected";
+    var badge=q("#s2-mem-badge"); if(badge){ badge.textContent=failed.length; badge.hidden=!failed.length; }
+    q("#s2-mem-members-sub").textContent=members.length+" members · Search, filter and manage every membership";
+    renderRecovery(failed);
+  }
+  function renderRecovery(failed){
+    var box=q("#s2-mem-recovery");
+    if(!failed.length){
+      box.innerHTML='<div class="s2-mem-recovery-head"><div><h3>Failed payment recovery</h3><small>Alfie watches every recurring charge</small></div><span class="status ok">All collected</span></div><p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: no failed membership payments right now. If a card declines, I retry it and send the member a portal link to update their card.</p>';
+      return;
+    }
+    var total=failed.reduce(function(s,m){return s+planById(m.plan).price;},0);
+    box.innerHTML='<div class="s2-mem-recovery-head"><div><h3>Failed payment recovery</h3><small>Alfie prepared the retries and member messages</small></div><button class="chip-btn grad" type="button" data-s2-mem-retry-all>Retry all '+failed.length+'</button></div>'+
+      '<p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie: '+money(total)+' did not collect. I will retry at the time each card is most likely to succeed and email a portal link so members can update their card themselves.</p>'+
+      failed.map(function(m){ var p=planById(m.plan); return '<div class="dev-row"><div><strong>'+esc(m.name)+' · '+money(p.price)+'</strong><small>'+esc(p.name)+' · '+esc(m.pay)+' · '+esc(m.history[0][2])+'</small></div><div class="s2-mem-row-actions"><button class="chip-btn" type="button" data-s2-mem-portal-send="'+m.id+'">Send portal link</button><button class="chip-btn grad" type="button" data-s2-mem-retry="'+m.id+'">Retry now</button></div></div>'; }).join("");
+  }
+  function renderPlans(){
+    q("#s2-mem-plans").innerHTML=plans.map(function(p){
+      var count=members.filter(function(m){return m.plan===p.id&&(m.status==="active"||m.status==="failed");}).length;
+      return '<article class="s2-mem-plan'+(p.archived?" archived":"")+'"><div class="s2-mem-plan-head"><h4>'+esc(p.name)+'</h4><span class="status '+(p.archived?"pend":"ok")+'">'+(p.archived?"Archived":"Live")+'</span></div>'+
+      '<p class="s2-mem-price">'+money(p.price)+'<small> / month</small></p><p class="panel-note">'+esc(p.desc)+'</p>'+
+      '<div class="cash-row"><span>Active members</span><strong>'+count+'</strong></div><div class="cash-row"><span>Recurring</span><strong>'+money(count*p.price)+' / mo</strong></div>'+
+      '<div class="cash-row"><span>Pause or freeze</span><strong>'+(p.pause?"Allowed":"Not allowed")+'</strong></div>'+
+      '<div class="s2-mem-row-actions"><button class="chip-btn" type="button" data-s2-mem-edit-plan="'+p.id+'">Edit</button>'+
+      (p.archived?'<button class="chip-btn" type="button" data-s2-mem-restore-plan="'+p.id+'">Restore</button>':'<button class="chip-btn" type="button" data-s2-mem-archive-plan="'+p.id+'">Archive</button>')+'</div></article>';
+    }).join("");
+    var opts=plans.filter(function(p){return !p.archived;}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' · '+money(p.price)+'/mo</option>';}).join("");
+    q("#s2-mem-m-plan").innerHTML=opts; q("#s2-mem-c-plan").innerHTML=opts;
+    var filter=q("#s2-mem-filter-plan"), current=filter.value;
+    filter.innerHTML='<option value="all">All plans</option>'+plans.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>';}).join("");
+    filter.value=plans.some(function(p){return p.id===current;})?current:"all";
+  }
+  function renderMembers(){
+    var term=q("#s2-mem-search").value.trim().toLowerCase();
+    var status=q("#s2-mem-filter-status").value, plan=q("#s2-mem-filter-plan").value;
+    var rows=members.filter(function(m){
+      return (!term||m.name.toLowerCase().indexOf(term)>-1||m.email.toLowerCase().indexOf(term)>-1)&&
+        (status==="all"||m.status===status)&&(plan==="all"||m.plan===plan);
+    });
+    q("#s2-mem-members").innerHTML=rows.map(function(m){ var p=planById(m.plan);
+      return '<tr><td><button type="button" class="s2-item-name" data-s2-mem-detail="'+m.id+'">'+esc(m.name)+'</button><small class="s2-mem-email">'+esc(m.email)+'</small></td>'+
+      '<td>'+esc(p?p.name:"Plan removed")+'</td><td><span class="status '+statusClass(m.status)+'">'+statusLabel(m.status)+'</span></td>'+
+      '<td>'+esc(m.next)+'</td><td>'+esc(m.pay)+'</td><td class="r">'+money(p?p.price:0)+'</td>'+
+      '<td><div class="s2-mem-row-actions"><button class="s2-row-btn" type="button" data-s2-mem-detail="'+m.id+'">Manage</button>'+
+      (m.status==="failed"?'<button class="s2-row-btn" type="button" data-s2-mem-retry="'+m.id+'">Retry</button>':"")+'</div></td></tr>';
+    }).join("");
+    q("#s2-mem-empty").hidden=rows.length>0;
+  }
+  function render(){ renderKPIs(); renderPlans(); renderMembers(); if(drawerMember&&!q("#s2-mem-drawer").hidden) renderDrawer(drawerMember); }
+  function openModal(kind,title,sub){
+    lastFocus=document.activeElement;
+    qa("[data-s2-mem-form]").forEach(function(f){ f.hidden=f.dataset.s2MemForm!==kind; var e=q(".s2-form-error",f); if(e)e.hidden=true; });
+    q("#s2-mem-modal-title").textContent=title; q("#s2-mem-modal-sub").textContent=sub;
+    q("#s2-mem-scrim").hidden=false; q("#s2-mem-modal").hidden=false;
+    var first=q("[data-s2-mem-form=\""+kind+"\"] input,[data-s2-mem-form=\""+kind+"\"] select");
+    if(first) first.focus();
+  }
+  function closeModal(){ q("#s2-mem-modal").hidden=true; q("#s2-mem-scrim").hidden=true; if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+  function validate(form){
+    var err=q(".s2-form-error",form), bad=null,msg="";
+    qa("input,select",form).forEach(function(el){
+      el.removeAttribute("aria-invalid"); var v=(el.value||"").trim();
+      if(el.required&&!v){ bad=bad||el; msg=msg||"Please fill in the marked fields."; }
+      else if(el.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ bad=bad||el; msg="That email does not look complete."; }
+      else if(el.type==="number"&&v&&(isNaN(Number(v))||Number(v)<Number(el.min||0))){ bad=bad||el; msg="Enter a price of $1 or more."; }
+    });
+    if(form.dataset.s2MemForm==="member"){
+      var email=q("#s2-mem-m-email").value.trim().toLowerCase();
+      if(email&&members.some(function(m){return m.email.toLowerCase()===email&&m.status!=="cancelled";})){ bad=q("#s2-mem-m-email"); msg="That email already has a membership."; }
+    }
+    if(bad){ bad.setAttribute("aria-invalid","true"); err.textContent=msg; err.hidden=false; bad.focus(); return false; }
+    err.hidden=true; return true;
+  }
+  function fmtDate(v){ return new Date(v+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric",year:"numeric"}); }
+  qa("[data-s2-mem-open-member]").forEach(function(b){ b.addEventListener("click",function(){ q('[data-s2-mem-form="member"]').reset(); q("#s2-mem-m-start").value="2026-12-18"; openModal("member","Add member","They are billed automatically and emailed a portal link."); }); });
+  qa("[data-s2-mem-open-plan]").forEach(function(b){ b.addEventListener("click",function(){ editingPlan=null; q('[data-s2-mem-form="plan"]').reset(); q("#s2-mem-p-pause").checked=true; q("#s2-mem-p-submit").textContent="Create plan"; openModal("plan","Create plan","Live in store and in the customer portal right away."); }); });
+  q("#s2-mem-modal-close").addEventListener("click",closeModal);
+  q("#s2-mem-scrim").addEventListener("click",closeModal);
+  qa("[data-s2-mem-cancel]").forEach(function(b){ b.addEventListener("click",closeModal); });
+  qa("[data-s2-mem-form]").forEach(function(form){ form.addEventListener("submit",function(e){
+    e.preventDefault(); if(!validate(form)) return;
+    var kind=form.dataset.s2MemForm;
+    if(kind==="member"){
+      var m={id:nextMember++,name:q("#s2-mem-m-name").value.trim(),email:q("#s2-mem-m-email").value.trim(),plan:q("#s2-mem-m-plan").value,status:"active",since:"Dec 2026",next:fmtDate(q("#s2-mem-m-start").value),pay:q("#s2-mem-m-pay").value,history:[["Joined Dec 2026","No charge yet","Portal link sent"]]};
+      members.unshift(m); render(); toast(m.name+" added to "+planById(m.plan).name+" ✓ Portal link sent.");
+    }
+    if(kind==="plan"){
+      var data={name:q("#s2-mem-p-name").value.trim(),price:Number(q("#s2-mem-p-price").value),cycle:q("#s2-mem-p-cycle").value,desc:q("#s2-mem-p-desc").value.trim(),pause:q("#s2-mem-p-pause").checked};
+      if(editingPlan){ Object.assign(editingPlan,data); toast(data.name+" updated ✓"); editingPlan=null; }
+      else { data.id="plan"+(nextPlan++); data.archived=false; plans.push(data); toast(data.name+" created and live ✓"); }
+      render();
+    }
+    if(kind==="change"&&changingMember){
+      var old=planById(changingMember.plan), neu=planById(q("#s2-mem-c-plan").value);
+      changingMember.plan=neu.id; changingMember.history.unshift(["Dec 2026","Plan change","Moved from "+old.name+" to "+neu.name]);
+      render(); toast(changingMember.name+" moved to "+neu.name+" ✓"); changingMember=null;
+    }
+    closeModal();
+  }); });
+  function renderDrawer(m){
+    drawerMember=m; var p=planById(m.plan);
+    q("#s2-mem-d-name").textContent=m.name;
+    q("#s2-mem-d-sub").textContent=m.email+" · Member since "+m.since;
+    var actions="";
+    if(m.status==="failed") actions+='<button class="chip-btn grad" type="button" data-s2-mem-retry="'+m.id+'">Retry payment</button><button class="chip-btn" type="button" data-s2-mem-portal-send="'+m.id+'">Send portal link</button>';
+    if(m.status==="active"||m.status==="failed") actions+='<button class="chip-btn" type="button" data-s2-mem-change="'+m.id+'">Change plan</button>';
+    if(m.status==="active"&&p&&p.pause) actions+='<button class="chip-btn" type="button" data-s2-mem-pause="'+m.id+'">Freeze membership</button>';
+    if(m.status==="paused") actions+='<button class="chip-btn grad" type="button" data-s2-mem-resume="'+m.id+'">Resume membership</button>';
+    if(m.status!=="cancelled") actions+='<button class="chip-btn" type="button" data-s2-mem-cancel-member="'+m.id+'">Cancel membership</button>';
+    if(m.status==="cancelled") actions+='<button class="chip-btn grad" type="button" data-s2-mem-reactivate="'+m.id+'">Reactivate</button>';
+    q("#s2-mem-d-body").innerHTML=
+      '<div class="cash-row"><span>Plan</span><strong>'+esc(p?p.name:"")+' · '+money(p?p.price:0)+'/mo</strong></div>'+
+      '<div class="cash-row"><span>Status</span><strong>'+statusLabel(m.status)+'</strong></div>'+
+      '<div class="cash-row"><span>Next charge</span><strong>'+esc(m.next)+'</strong></div>'+
+      '<div class="cash-row"><span>Payment method</span><strong>'+esc(m.pay)+'</strong></div>'+
+      '<h4 class="s2-subhead">Actions</h4><div class="s2-mem-drawer-actions">'+actions+'</div>'+
+      '<h4 class="s2-subhead">Billing history</h4>'+m.history.map(function(h){return '<div class="dev-row"><div><strong>'+esc(h[0])+'</strong><small>'+esc(h[2])+'</small></div><strong>'+esc(h[1])+'</strong></div>';}).join("")+
+      '<p class="s2-alfie-line"><span class="s2-alfie-dot"></span>Alfie reconciles every membership charge and reserves the HST as it lands.</p>';
+  }
+  function openDrawer(m){ lastFocus=document.activeElement; renderDrawer(m); q("#s2-mem-drawer").hidden=false; q("#s2-mem-drawer").setAttribute("aria-hidden","false"); q("#s2-mem-drawer-close").focus(); }
+  function closeDrawer(){ q("#s2-mem-drawer").hidden=true; q("#s2-mem-drawer").setAttribute("aria-hidden","true"); drawerMember=null; if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+  q("#s2-mem-drawer-close").addEventListener("click",closeDrawer);
+  document.addEventListener("keydown",function(e){ if(e.key!=="Escape")return; if(!q("#s2-mem-modal").hidden)closeModal(); else if(!q("#s2-mem-drawer").hidden)closeDrawer(); });
+  function retryMember(m){
+    if(!m||m.status!=="failed")return;
+    m.status="active"; m.next="Jan 29, 2027";
+    m.history.unshift(["Dec 29, 2026",money(planById(m.plan).price),"Recovered by Alfie retry"]);
+    render(); toast(m.name+" payment recovered ✓ "+money(planById(m.plan).price)+" collected.");
+  }
+  screen.addEventListener("click",function(e){
+    var t=e.target, btn;
+    if(btn=t.closest("[data-s2-mem-detail]")){ openDrawer(memberById(btn.dataset.s2MemDetail)); return; }
+    if(btn=t.closest("[data-s2-mem-retry]")){ retryMember(memberById(btn.dataset.s2MemRetry)); return; }
+    if(t.closest("[data-s2-mem-retry-all]")){ members.filter(function(m){return m.status==="failed";}).slice().forEach(retryMember); return; }
+    if(btn=t.closest("[data-s2-mem-portal-send]")){ var mm=memberById(btn.dataset.s2MemPortalSend); toast("Portal link sent to "+mm.email+" ✓"); return; }
+    if(btn=t.closest("[data-s2-mem-edit-plan]")){ editingPlan=planById(btn.dataset.s2MemEditPlan); q("#s2-mem-p-name").value=editingPlan.name; q("#s2-mem-p-price").value=editingPlan.price; q("#s2-mem-p-cycle").value=editingPlan.cycle; q("#s2-mem-p-desc").value=editingPlan.desc; q("#s2-mem-p-pause").checked=editingPlan.pause; q("#s2-mem-p-submit").textContent="Save plan"; openModal("plan","Edit plan","Price changes apply from the next charge."); return; }
+    if(btn=t.closest("[data-s2-mem-archive-plan]")){ var ap=planById(btn.dataset.s2MemArchivePlan); if(window.confirm("Archive "+ap.name+"? Current members keep it, new members cannot join.")){ ap.archived=true; render(); toast(ap.name+" archived ✓"); } return; }
+    if(btn=t.closest("[data-s2-mem-restore-plan]")){ var rp=planById(btn.dataset.s2MemRestorePlan); rp.archived=false; render(); toast(rp.name+" is live again ✓"); return; }
+  });
+  q("#s2-mem-drawer").addEventListener("click",function(e){
+    var t=e.target,btn,m;
+    if(btn=t.closest("[data-s2-mem-retry]")){ retryMember(memberById(btn.dataset.s2MemRetry)); return; }
+    if(btn=t.closest("[data-s2-mem-portal-send]")){ m=memberById(btn.dataset.s2MemPortalSend); toast("Portal link sent to "+m.email+" ✓"); return; }
+    if(btn=t.closest("[data-s2-mem-change]")){ changingMember=memberById(btn.dataset.s2MemChange); q("#s2-mem-c-plan").value=changingMember.plan; q("#s2-mem-c-note").textContent="Currently on "+planById(changingMember.plan).name+" at "+money(planById(changingMember.plan).price)+" a month. The new price applies from the next charge, "+changingMember.next+"."; openModal("change","Change plan for "+changingMember.name,"No charge today."); return; }
+    if(btn=t.closest("[data-s2-mem-pause]")){ m=memberById(btn.dataset.s2MemPause); m.status="paused"; m.next="Paused until Feb 1"; m.history.unshift(["Dec 2026","Frozen","No charges while paused"]); render(); toast(m.name+" membership frozen ✓"); return; }
+    if(btn=t.closest("[data-s2-mem-resume]")){ m=memberById(btn.dataset.s2MemResume); m.status="active"; m.next="Jan 29, 2027"; m.history.unshift(["Dec 2026","Resumed","Billing restarted"]); render(); toast(m.name+" membership resumed ✓"); return; }
+    if(btn=t.closest("[data-s2-mem-cancel-member]")){ m=memberById(btn.dataset.s2MemCancelMember); if(window.confirm("Cancel "+m.name+" membership? They keep access until the end of the paid period.")){ m.status="cancelled"; m.next="Ends Jan 29, 2027"; m.history.unshift(["Dec 2026","Cancelled","Access until Jan 29, 2027"]); render(); toast(m.name+" membership cancelled ✓"); } return; }
+    if(btn=t.closest("[data-s2-mem-reactivate]")){ m=memberById(btn.dataset.s2MemReactivate); m.status="active"; m.next="Jan 29, 2027"; m.history.unshift(["Dec 2026","Reactivated","Billing restarted"]); render(); toast(m.name+" membership reactivated ✓"); return; }
+  });
+  ["s2-mem-search","s2-mem-filter-status","s2-mem-filter-plan"].forEach(function(id){
+    q("#"+id).addEventListener("input",renderMembers);
+    q("#"+id).addEventListener("change",renderMembers);
+  });
+  var portalOn=q("#s2-mem-portal-on");
+  function renderPortal(){
+    var on=portalOn.checked;
+    portalOn.setAttribute("aria-checked",String(on));
+    q("#s2-mem-portal-status").textContent=on?"On":"Off";
+    q("#s2-mem-portal-status").className="status "+(on?"ok":"warn");
+    q("#s2-mem-portal-options").hidden=!on;
+    q("#s2-mem-portal-url").disabled=!on; q("#s2-mem-copy-link").disabled=!on;
+    if(!on){ q("#s2-mem-portal-note").textContent="Portal is off. Members use your own account pages, Omni still powers the recurring payment."; return; }
+    var labels={card:"update card",plan:"change plan",pause:"pause",cancel:"cancel",invoices:"download invoices"};
+    var allowed=qa("[data-s2-mem-allow]").filter(function(c){return c.checked;}).map(function(c){return labels[c.dataset.s2MemAllow];});
+    q("#s2-mem-portal-note").textContent=allowed.length?"Portal is on. Members can "+allowed.join(", ")+".":"Portal is on, but every member action is off. Turn at least one on.";
+  }
+  portalOn.addEventListener("change",function(){ renderPortal(); toast(portalOn.checked?"Customer portal turned on ✓":"Customer portal turned off ✓"); });
+  qa("[data-s2-mem-allow]").forEach(function(c){ c.addEventListener("change",function(){ c.setAttribute("aria-checked",String(c.checked)); renderPortal(); toast("Portal settings saved ✓"); }); });
+  q("#s2-mem-copy-link").addEventListener("click",function(){
+    var input=q("#s2-mem-portal-url"); input.select();
+    function done(){ toast("Portal link copied ✓"); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(input.value).then(done,function(){ document.execCommand("copy"); done(); }); }
+    else { document.execCommand("copy"); done(); }
+  });
+  render(); renderPortal();
 })();
