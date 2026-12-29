@@ -20,6 +20,8 @@ no Renda account is assumed.
 - SAAS dashboard: `sample-5.html` (Loopwork AI billing; layout matches the business dashboard)
 - Developer Console: `sample-6.html`
 - Documentation: `sample-7.html` (page history: `SAMPLES.md`)
+- Customer portal: `sample-8.html` (hosted, business-branded portal
+  sample; Loopwork AI subscriber view)
 
 These pages are reached from the home footer and are the mains
 for their surfaces. Filenames keep their original sample-N form. Static frontend: `assets/style.css` and

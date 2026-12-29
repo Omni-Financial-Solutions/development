@@ -166,3 +166,17 @@ tools, Fieldset CRM). No switch-to-business-dashboard option; the
 old workspace modal is removed. Selecting updates profile, eyebrow
 and Showing context, toast notes demo data stays Loopwork AI's.
 Assets ?v=73.
+
+CUSTOMER PORTAL 2026-12-29: new footer sample page sample-8.html,
+"Customer portal", linked from home footer Company column, the
+business dashboard page-links row and the SAAS dashboard footer.
+Hosted portal Omni provides, branded as the business (Loopwork AI,
+small Powered by Omni line); demo note states businesses with their
+own account pages can keep them, portal is the optional alternative.
+Magic-link sign-in demo (no password, no Omni account), Sana Rao on
+Growth $149/month renewing Jan 15, 2027, usage meters, card on file,
+next invoice with HST, invoice downloads, billing details edit.
+Flows: update card with validation, change plan with proration for
+17 days left in cycle, pause/resume, cancel with save offer
+(downgrade/pause) then reason, reactivate, sign out. Bright/dark via
+shared omni-theme. Assets ?v=74.

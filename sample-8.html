@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer portal</title>
+<meta name="description" content="Omni customer portal sample: a hosted, business-branded page where subscribers manage their plan, card and invoices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=74">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .omni-wordmark.lg{font-size:47px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-8">
+<header class="topbar s8-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">Customer portal</span>
+  </a>
+  <div class="top-actions">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a>
+  </div>
+</header>
+
+<main class="s8-main" data-s8-portal>
+  <div class="s8-demo-note" role="note">
+    <strong>Demo note.</strong>
+    <span>This is the optional hosted portal Omni provides, branded as the business. Businesses with their own account pages can keep them and let Omni power the payment behind the scenes instead. Below is what a Loopwork AI subscriber would see.</span>
+  </div>
+
+  <!-- Sign in -->
+  <section class="s8-signin" id="s8-signin" aria-labelledby="s8-signin-title">
+    <div class="s8-signin-card">
+      <div class="s8-biz-brand"><span class="s8-biz-tile" aria-hidden="true">L</span><div><strong>Loopwork AI</strong><small>Developer tools</small></div></div>
+      <h1 id="s8-signin-title">Manage your subscription</h1>
+      <p>Enter the email on your Loopwork account and we will send you a sign-in link. No password, and no separate Omni account.</p>
+      <form id="s8-signin-form" novalidate>
+        <label class="s8-field"><span>Email</span>
+          <input id="s8-email" type="email" value="sana@fernway.example" autocomplete="email" inputmode="email">
+          <small class="s8-error" id="s8-email-error" hidden>Enter a valid email address.</small>
+        </label>
+        <button class="btn btn-dark full" type="submit">Email me a sign-in link</button>
+      </form>
+      <div class="s8-sent" id="s8-sent" hidden>
+        <p><strong>Check your inbox.</strong> A sign-in link is on its way to <span id="s8-sent-email"></span>. It expires in 15 minutes.</p>
+        <div class="s8-mail" aria-label="Simulated email">
+          <div class="s8-mail-head"><span>Loopwork AI</span><small>via Omni</small></div>
+          <p>Hi Sana, here is your link to manage your Loopwork subscription.</p>
+          <button type="button" class="btn btn-grad btn-sm" id="s8-open-link">Open sign-in link</button>
+          <small>Simulated email for this demo. In production the link arrives by email.</small>
+        </div>
+        <button type="button" class="s8-text-btn" id="s8-resend">Use a different email</button>
+      </div>
+      <p class="s8-powered">Powered by <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span></p>
+    </div>
+  </section>
+
+  <!-- Portal -->
+  <section class="s8-portal" id="s8-portal" hidden aria-labelledby="s8-portal-title">
+    <div class="s8-portal-head">
+      <div class="s8-biz-brand"><span class="s8-biz-tile" aria-hidden="true">L</span><div><strong>Loopwork AI</strong><small>Customer portal</small></div></div>
+      <div class="s8-user">
+        <span class="s8-avatar" aria-hidden="true">SR</span>
+        <span class="s8-user-text"><strong>Sana Rao</strong><small id="s8-user-email">sana@fernway.example</small></span>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="s8-signout">Sign out</button>
+      </div>
+    </div>
+
+    <h1 class="s8-title" id="s8-portal-title">Your subscription</h1>
+    <div class="s8-banner" id="s8-banner" hidden role="status"></div>
+
+    <div class="s8-grid">
+      <article class="s8-card s8-plan-card">
+        <div class="s8-card-head"><h2>Current plan</h2><span class="s8-badge" id="s8-status-badge">Active</span></div>
+        <p class="s8-plan-name"><span id="s8-plan-name">Growth</span> <strong id="s8-plan-price">$149<span>/month</span></strong></p>
+        <p class="s8-muted" id="s8-renew-line">Renews Jan 15, 2027. Next invoice $168.37 with HST.</p>
+        <ul class="s8-checks" id="s8-plan-features">
+          <li>Core API and team seats</li>
+          <li>Usage alerts and monthly invoicing</li>
+          <li>Email support</li>
+        </ul>
+        <div class="s8-actions">
+          <button type="button" class="btn btn-dark btn-sm" data-s8-open="plan">Change plan</button>
+          <button type="button" class="btn btn-ghost-dark btn-sm" id="s8-pause-btn">Pause subscription</button>
+          <button type="button" class="s8-text-btn s8-danger" id="s8-cancel-btn">Cancel subscription</button>
+        </div>
+      </article>
+
+      <article class="s8-card">
+        <div class="s8-card-head"><h2>Usage this cycle</h2><small>Dec 15 to Jan 14</small></div>
+        <div class="s8-meter"><div class="s8-meter-row"><span>API calls</span><strong>412,800 of 500,000</strong></div><div class="s8-bar"><i style="width:83%"></i></div></div>
+        <div class="s8-meter"><div class="s8-meter-row"><span>Tokens</span><strong>18.2M of 25M</strong></div><div class="s8-bar"><i style="width:73%"></i></div></div>
+        <div class="s8-meter"><div class="s8-meter-row"><span>Seats</span><strong>6 of 10</strong></div><div class="s8-bar"><i style="width:60%"></i></div></div>
+        <p class="s8-muted">Usage over your plan is billed on the next invoice. Alfie flags a spike before it becomes a surprise.</p>
+      </article>
+
+      <article class="s8-card">
+        <div class="s8-card-head"><h2>Payment method</h2></div>
+        <div class="s8-card-row">
+          <span class="s8-card-brand" id="s8-card-brand">Visa</span>
+          <div><strong id="s8-card-last4">···· 4242</strong><small id="s8-card-expiry">Expires 08/2028</small></div>
+        </div>
+        <p class="s8-muted">Card details are held by Omni's licensed processor, never by Loopwork.</p>
+        <div class="s8-actions"><button type="button" class="btn btn-ghost-dark btn-sm" data-s8-open="card">Update card</button></div>
+      </article>
+
+      <article class="s8-card">
+        <div class="s8-card-head"><h2>Next invoice</h2><small>Jan 15, 2027</small></div>
+        <dl class="s8-lines">
+          <div><dt id="s8-next-plan-line">Growth plan</dt><dd id="s8-next-plan-amt">$149.00</dd></div>
+          <div><dt>Usage overage so far</dt><dd>$0.00</dd></div>
+          <div><dt>HST (13%)</dt><dd id="s8-next-tax">$19.37</dd></div>
+          <div class="s8-lines-total"><dt>Total (CAD)</dt><dd id="s8-next-total">$168.37</dd></div>
+        </dl>
+        <p class="s8-muted" id="s8-next-note">Charged to your card on file. We email the receipt when it goes through.</p>
+      </article>
+
+      <article class="s8-card s8-wide">
+        <div class="s8-card-head"><h2>Invoices</h2><small>Receipts for your records</small></div>
+        <div class="s8-table-wrap">
+          <table class="s8-table">
+            <thead><tr><th>Invoice</th><th>Date</th><th>Description</th><th>Status</th><th class="r">Amount</th><th><span class="s8-sr">Download</span></th></tr></thead>
+            <tbody id="s8-invoices"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="s8-card s8-wide">
+        <div class="s8-card-head"><h2>Billing details</h2>
+          <button type="button" class="btn btn-ghost-dark btn-sm" data-s8-open="billing">Edit</button>
+        </div>
+        <dl class="s8-details">
+          <div><dt>Billing email</dt><dd id="s8-bill-email">sana@fernway.example</dd></div>
+          <div><dt>Name</dt><dd id="s8-bill-name">Sana Rao, Fernway Studio</dd></div>
+          <div><dt>Address</dt><dd id="s8-bill-address">214 Queen Street West, Toronto, ON M5V 1Z2</dd></div>
+          <div><dt>Tax ID</dt><dd id="s8-bill-tax">Not provided</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <p class="s8-powered">Billing powered by <span class="omni-wordmark sm" role="img" aria-label="OMNI">omni</span> · Questions? <a href="sample-5.html">Loopwork billing team</a></p>
+  </section>
+
+  <footer class="s8-footer">
+    <span>© 2026 Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+    <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+  </footer>
+</main>
+
+<!-- Update card -->
+<div class="modal-backdrop" id="s8-modal-card" hidden>
+  <div class="modal-card s8-modal" role="dialog" aria-modal="true" aria-labelledby="s8-card-title">
+    <button type="button" class="modal-close" data-s8-close aria-label="Close">×</button>
+    <h3 id="s8-card-title">Update payment card</h3>
+    <p>The new card is charged from your next invoice. Nothing is charged today.</p>
+    <form id="s8-card-form" novalidate>
+      <label class="s8-field"><span>Name on card</span><input id="s8-cc-name" type="text" value="Sana Rao" autocomplete="cc-name"><small class="s8-error" id="s8-cc-name-error" hidden>Enter the name on the card.</small></label>
+      <label class="s8-field"><span>Card number</span><input id="s8-cc-number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"><small class="s8-error" id="s8-cc-number-error" hidden>Enter a valid 15 or 16 digit card number.</small></label>
+      <div class="s8-field-row">
+        <label class="s8-field"><span>Expiry</span><input id="s8-cc-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY"><small class="s8-error" id="s8-cc-expiry-error" hidden>Use a future MM/YY date.</small></label>
+        <label class="s8-field"><span>CVC</span><input id="s8-cc-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123"><small class="s8-error" id="s8-cc-cvc-error" hidden>3 or 4 digits.</small></label>
+      </div>
+      <div class="s8-modal-actions"><button type="button" class="btn btn-ghost-dark" data-s8-close>Keep current card</button><button type="submit" class="btn btn-dark">Save card</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Change plan -->
+<div class="modal-backdrop" id="s8-modal-plan" hidden>
+  <div class="modal-card s8-modal" role="dialog" aria-modal="true" aria-labelledby="s8-plan-title">
+    <button type="button" class="modal-close" data-s8-close aria-label="Close">×</button>
+    <h3 id="s8-plan-title">Change plan</h3>
+    <p>Switches take effect today. We prorate the difference for the 17 days left in this cycle.</p>
+    <div class="s8-plan-options" id="s8-plan-options" role="radiogroup" aria-label="Plans"></div>
+    <p class="s8-proration" id="s8-proration" role="status"></p>
+    <div class="s8-modal-actions"><button type="button" class="btn btn-ghost-dark" data-s8-close>Keep current plan</button><button type="button" class="btn btn-dark" id="s8-plan-confirm" disabled>Confirm change</button></div>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="modal-backdrop" id="s8-modal-pause" hidden>
+  <div class="modal-card s8-modal" role="dialog" aria-modal="true" aria-labelledby="s8-pause-title">
+    <button type="button" class="modal-close" data-s8-close aria-label="Close">×</button>
+    <h3 id="s8-pause-title">Pause your subscription</h3>
+    <p>Pause for one month from Jan 15, 2027. You keep read access to your data, and billing resumes automatically on Feb 15, 2027 unless you resume sooner.</p>
+    <div class="s8-modal-actions"><button type="button" class="btn btn-ghost-dark" data-s8-close>Keep billing</button><button type="button" class="btn btn-dark" id="s8-pause-confirm">Pause for one month</button></div>
+  </div>
+</div>
+
+<!-- Cancel -->
+<div class="modal-backdrop" id="s8-modal-cancel" hidden>
+  <div class="modal-card s8-modal" role="dialog" aria-modal="true" aria-labelledby="s8-cancel-title">
+    <button type="button" class="modal-close" data-s8-close aria-label="Close">×</button>
+    <div id="s8-cancel-save">
+      <h3 id="s8-cancel-title">Before you cancel</h3>
+      <p>Your usage is well within the Starter plan. Downgrading keeps your data and seats for $49 a month, or pause for a month and pay nothing.</p>
+      <div class="s8-modal-actions s8-stack">
+        <button type="button" class="btn btn-dark" id="s8-cancel-downgrade">Downgrade to Starter, $49/month</button>
+        <button type="button" class="btn btn-ghost-dark" id="s8-cancel-pause">Pause for one month instead</button>
+        <button type="button" class="s8-text-btn s8-danger" id="s8-cancel-continue">No thanks, continue cancelling</button>
+      </div>
+    </div>
+    <div id="s8-cancel-reason" hidden>
+      <h3>Sorry to see you go</h3>
+      <p>Your plan stays active until Jan 15, 2027, and you will not be charged again. Mind telling Loopwork why?</p>
+      <form id="s8-cancel-form">
+        <label class="s8-radio"><input type="radio" name="s8-reason" value="Too expensive"> Too expensive</label>
+        <label class="s8-radio"><input type="radio" name="s8-reason" value="Not using it enough"> Not using it enough</label>
+        <label class="s8-radio"><input type="radio" name="s8-reason" value="Switching to another tool"> Switching to another tool</label>
+        <label class="s8-radio"><input type="radio" name="s8-reason" value="Missing a feature"> Missing a feature</label>
+        <div class="s8-modal-actions"><button type="button" class="btn btn-ghost-dark" data-s8-close>Keep subscription</button><button type="submit" class="btn btn-dark">Cancel subscription</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Billing details -->
+<div class="modal-backdrop" id="s8-modal-billing" hidden>
+  <div class="modal-card s8-modal" role="dialog" aria-modal="true" aria-labelledby="s8-billing-title">
+    <button type="button" class="modal-close" data-s8-close aria-label="Close">×</button>
+    <h3 id="s8-billing-title">Edit billing details</h3>
+    <p>These appear on your invoices and receipts.</p>
+    <form id="s8-billing-form" novalidate>
+      <label class="s8-field"><span>Billing email</span><input id="s8-b-email" type="email" autocomplete="email"><small class="s8-error" id="s8-b-email-error" hidden>Enter a valid email address.</small></label>
+      <label class="s8-field"><span>Name</span><input id="s8-b-name" type="text" autocomplete="organization"><small class="s8-error" id="s8-b-name-error" hidden>Enter a name for invoices.</small></label>
+      <label class="s8-field"><span>Address</span><input id="s8-b-address" type="text" autocomplete="street-address"><small class="s8-error" id="s8-b-address-error" hidden>Enter your billing address.</small></label>
+      <label class="s8-field"><span>Tax ID (optional)</span><input id="s8-b-tax" type="text" placeholder="GST/HST number"></label>
+      <div class="s8-modal-actions"><button type="button" class="btn btn-ghost-dark" data-s8-close>Cancel</button><button type="submit" class="btn btn-dark">Save details</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="s8-toast" id="s8-toast" hidden role="status"></div>
+
+<script src="assets/app.js?v=74"></script>
+</body>
+</html>

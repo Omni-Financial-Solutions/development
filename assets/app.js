@@ -2976,3 +2976,303 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     sync();
   });
 })();
+
+/* Customer portal sample (sample-8). Guarded by portal markup.
+   Loopwork-branded hosted portal demo: magic-link sign-in, plan,
+   card, pause, cancel, invoices and billing details. */
+(function(){
+  var root=document.querySelector("[data-s8-portal]");
+  if(!root) return;
+  function $(s){return root.querySelector(s)||document.querySelector(s);}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+  var plans={
+    starter:{name:"Starter",price:49,features:["Core API for first teams","Community support","Monthly invoicing"]},
+    growth:{name:"Growth",price:149,features:["Core API and team seats","Usage alerts and monthly invoicing","Email support"]},
+    scale:{name:"Scale",price:449,features:["Metered API and tokens included","Usage alerts and priority support","Dedicated success manager"]}
+  };
+  var state={plan:"growth",status:"active",cardBrand:"Visa",cardLast4:"4242",cardExpiry:"08/2028",
+    email:"sana@fernway.example",billName:"Sana Rao, Fernway Studio",
+    billAddress:"214 Queen Street West, Toronto, ON M5V 1Z2",billTax:""};
+  var invoices=[
+    {id:"INV-1042",date:"Dec 15, 2026",desc:"Growth plan",amount:168.37},
+    {id:"INV-1017",date:"Nov 15, 2026",desc:"Growth plan + usage",amount:181.20},
+    {id:"INV-0991",date:"Oct 15, 2026",desc:"Growth plan",amount:168.37},
+    {id:"INV-0964",date:"Sep 15, 2026",desc:"Starter plan",amount:55.37}
+  ];
+  function money(n){return "$"+n.toFixed(2);}
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("#s8-toast"); t.textContent=msg; t.hidden=false;
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.hidden=true;},4200);
+  }
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}
+  function showError(id,show){var e=document.getElementById(id); if(e) e.hidden=!show; return !show;}
+
+  /* Sign in */
+  $("#s8-signin-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=$("#s8-email").value;
+    if(!showError("s8-email-error",!validEmail(email))){$("#s8-email").focus();return;}
+    state.email=email.trim();
+    $("#s8-sent-email").textContent=state.email;
+    $("#s8-signin-form").hidden=true;
+    $("#s8-sent").hidden=false;
+    $("#s8-open-link").focus();
+  });
+  $("#s8-resend").addEventListener("click",function(){
+    $("#s8-sent").hidden=true; $("#s8-signin-form").hidden=false; $("#s8-email").focus();
+  });
+  $("#s8-open-link").addEventListener("click",function(){
+    $("#s8-signin").hidden=true;
+    $("#s8-portal").hidden=false;
+    $("#s8-user-email").textContent=state.email;
+    render();
+    toast("Signed in as Sana Rao. No password needed.");
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  $("#s8-signout").addEventListener("click",function(){
+    $("#s8-portal").hidden=true;
+    $("#s8-signin").hidden=false;
+    $("#s8-sent").hidden=true;
+    $("#s8-signin-form").hidden=false;
+    toast("Signed out. Your sign-in link has expired.");
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* Render */
+  function render(){
+    var p=plans[state.plan];
+    $("#s8-plan-name").textContent=p.name;
+    $("#s8-plan-price").innerHTML="$"+p.price+"<span>/month</span>";
+    $("#s8-plan-features").innerHTML=p.features.map(function(f){return "<li>"+f+"</li>";}).join("");
+    var badge=$("#s8-status-badge"), banner=$("#s8-banner");
+    var pauseBtn=$("#s8-pause-btn"), cancelBtn=$("#s8-cancel-btn");
+    badge.className="s8-badge"; banner.hidden=true; banner.innerHTML="";
+    pauseBtn.hidden=false; cancelBtn.hidden=false;
+    if(state.status==="active"){
+      badge.textContent="Active";
+      $("#s8-renew-line").textContent="Renews Jan 15, 2027. Next invoice "+money(p.price*1.13)+" with HST.";
+      pauseBtn.textContent="Pause subscription";
+    }else if(state.status==="paused"){
+      badge.textContent="Paused"; badge.className="s8-badge s8-badge-warn";
+      $("#s8-renew-line").textContent="Paused from Jan 15, 2027. Billing resumes Feb 15, 2027.";
+      pauseBtn.textContent="Resume subscription";
+      banner.hidden=false;
+      banner.innerHTML="<span><strong>Subscription paused.</strong> You keep read access, and nothing is charged until Feb 15, 2027.</span>";
+    }else{
+      badge.textContent="Cancels Jan 15"; badge.className="s8-badge s8-badge-warn";
+      $("#s8-renew-line").textContent="Active until Jan 15, 2027. You will not be charged again.";
+      pauseBtn.hidden=true; cancelBtn.hidden=true;
+      banner.hidden=false;
+      banner.innerHTML="<span><strong>Cancellation scheduled.</strong> Changed your mind? You can reactivate before Jan 15, 2027.</span><button type=\"button\" class=\"btn btn-dark btn-sm\" id=\"s8-reactivate\">Reactivate subscription</button>";
+      $("#s8-reactivate").addEventListener("click",function(){
+        state.status="active"; render(); toast("Subscription reactivated. Welcome back.");
+      });
+    }
+    $("#s8-card-brand").textContent=state.cardBrand;
+    $("#s8-card-last4").textContent="···· "+state.cardLast4;
+    $("#s8-card-expiry").textContent="Expires "+state.cardExpiry;
+    $("#s8-next-plan-line").textContent=p.name+" plan";
+    $("#s8-next-plan-amt").textContent=money(p.price);
+    $("#s8-next-tax").textContent=money(p.price*0.13);
+    $("#s8-next-total").textContent=money(p.price*1.13);
+    $("#s8-next-note").textContent=state.status==="active"
+      ?"Charged to your "+state.cardBrand+" ending "+state.cardLast4+". We email the receipt when it goes through."
+      :"No charge while your subscription is "+(state.status==="paused"?"paused":"cancelling")+".";
+    $("#s8-bill-email").textContent=state.email;
+    $("#s8-bill-name").textContent=state.billName;
+    $("#s8-bill-address").textContent=state.billAddress;
+    $("#s8-bill-tax").textContent=state.billTax||"Not provided";
+    $("#s8-invoices").innerHTML=invoices.map(function(inv,i){
+      return "<tr><td>"+inv.id+"</td><td>"+inv.date+"</td><td>"+inv.desc+"</td>"+
+        "<td><span class=\"s8-paid\">Paid</span></td><td class=\"r\">"+money(inv.amount)+"</td>"+
+        "<td class=\"r\"><button type=\"button\" class=\"s8-download\" data-s8-download=\""+i+"\">Download</button></td></tr>";
+    }).join("");
+    $$("[data-s8-download]").forEach(function(btn){
+      btn.addEventListener("click",function(){downloadInvoice(invoices[Number(btn.getAttribute("data-s8-download"))]);});
+    });
+  }
+  function downloadInvoice(inv){
+    var text="Loopwork AI invoice "+inv.id+"\nDate: "+inv.date+"\nBilled to: "+state.billName+" ("+state.email+")\n"+
+      state.billAddress+"\n\n"+inv.desc+": "+money(inv.amount)+" CAD (HST included)\nStatus: Paid\n\nBilling powered by Omni Payment Solution.";
+    var blob=new Blob([text],{type:"text/plain"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=inv.id+".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toast(inv.id+" downloaded.");
+  }
+
+  /* Modals */
+  var lastFocus=null;
+  function openModal(id){
+    lastFocus=document.activeElement;
+    var m=document.getElementById(id); m.hidden=false;
+    var first=m.querySelector("input,button:not(.modal-close)"); if(first) first.focus();
+  }
+  function closeModal(m){
+    m.hidden=true;
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  $$("[data-s8-open]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var kind=btn.getAttribute("data-s8-open");
+      if(kind==="plan") buildPlanOptions();
+      if(kind==="billing"){
+        $("#s8-b-email").value=state.email;
+        $("#s8-b-name").value=state.billName;
+        $("#s8-b-address").value=state.billAddress;
+        $("#s8-b-tax").value=state.billTax;
+      }
+      openModal("s8-modal-"+kind);
+    });
+  });
+  $$(".modal-backdrop").forEach(function(m){
+    m.addEventListener("click",function(e){if(e.target===m) closeModal(m);});
+    m.querySelectorAll("[data-s8-close]").forEach(function(btn){
+      btn.addEventListener("click",function(){closeModal(m);});
+    });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape") return;
+    $$(".modal-backdrop").forEach(function(m){if(!m.hidden) closeModal(m);});
+  });
+
+  /* Update card */
+  var ccNumber=$("#s8-cc-number"), ccExpiry=$("#s8-cc-expiry");
+  ccNumber.addEventListener("input",function(){
+    var digits=ccNumber.value.replace(/\D/g,"").slice(0,16);
+    ccNumber.value=digits.replace(/(\d{4})(?=\d)/g,"$1 ");
+  });
+  ccExpiry.addEventListener("input",function(){
+    var digits=ccExpiry.value.replace(/\D/g,"").slice(0,4);
+    ccExpiry.value=digits.length>2?digits.slice(0,2)+"/"+digits.slice(2):digits;
+  });
+  function luhn(digits){
+    var sum=0,alt=false;
+    for(var i=digits.length-1;i>=0;i--){
+      var d=Number(digits[i]);
+      if(alt){d*=2; if(d>9)d-=9;}
+      sum+=d; alt=!alt;
+    }
+    return digits.length>=15&&sum%10===0;
+  }
+  $("#s8-card-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var digits=ccNumber.value.replace(/\D/g,"");
+    var exp=ccExpiry.value.match(/^(\d{2})\/(\d{2})$/);
+    var expOk=false;
+    if(exp){
+      var month=Number(exp[1]),year=2000+Number(exp[2]),now=new Date();
+      expOk=month>=1&&month<=12&&(year>now.getFullYear()||(year===now.getFullYear()&&month>=now.getMonth()+1));
+    }
+    var ok=true;
+    ok=showError("s8-cc-name-error",!$("#s8-cc-name").value.trim())&&ok;
+    ok=showError("s8-cc-number-error",!luhn(digits))&&ok;
+    ok=showError("s8-cc-expiry-error",!expOk)&&ok;
+    ok=showError("s8-cc-cvc-error",!/^\d{3,4}$/.test($("#s8-cc-cvc").value.trim()))&&ok;
+    if(!ok) return;
+    state.cardBrand=digits[0]==="4"?"Visa":digits[0]==="5"?"Mastercard":digits[0]==="3"?"Amex":"Card";
+    state.cardLast4=digits.slice(-4);
+    state.cardExpiry=exp[1]+"/20"+exp[2];
+    closeModal(document.getElementById("s8-modal-card"));
+    render();
+    toast("Card updated. "+state.cardBrand+" ending "+state.cardLast4+" will be charged next cycle.");
+  });
+
+  /* Change plan */
+  var selectedPlan=null;
+  function buildPlanOptions(){
+    selectedPlan=null;
+    $("#s8-proration").textContent="";
+    $("#s8-plan-confirm").disabled=true;
+    $("#s8-plan-options").innerHTML=Object.keys(plans).map(function(id){
+      var p=plans[id],current=id===state.plan;
+      return "<button type=\"button\" class=\"s8-plan-option\" role=\"radio\" aria-checked=\"false\" data-s8-plan=\""+id+"\""+(current?" disabled":"")+">"+
+        "<span><strong>"+p.name+(current?" (current)":"")+"</strong><small>"+p.features[0]+"</small></span>"+
+        "<span class=\"s8-plan-amt\">$"+p.price+"<span>/month</span></span></button>";
+    }).join("");
+    $$("[data-s8-plan]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        selectedPlan=btn.getAttribute("data-s8-plan");
+        $$("[data-s8-plan]").forEach(function(b){
+          b.classList.toggle("selected",b===btn);
+          b.setAttribute("aria-checked",b===btn?"true":"false");
+        });
+        var diff=plans[selectedPlan].price-plans[state.plan].price;
+        var prorated=diff*17/31;
+        $("#s8-proration").textContent=diff>0
+          ?"Upgrade today: "+money(prorated)+" prorated for the 17 days left this cycle, charged to your card on file. Then $"+plans[selectedPlan].price+" a month from Jan 15, 2027."
+          :"Downgrade today: "+money(Math.abs(prorated))+" credit applied to your next invoice. Then $"+plans[selectedPlan].price+" a month from Jan 15, 2027.";
+        $("#s8-plan-confirm").disabled=false;
+      });
+    });
+  }
+  $("#s8-plan-confirm").addEventListener("click",function(){
+    if(!selectedPlan) return;
+    var diff=plans[selectedPlan].price-plans[state.plan].price;
+    state.plan=selectedPlan;
+    if(state.status==="cancelled") state.status="active";
+    closeModal(document.getElementById("s8-modal-plan"));
+    render();
+    toast("You are now on the "+plans[state.plan].name+" plan."+(diff>0?" Prorated charge "+money(diff*17/31)+".":" Credit on your next invoice."));
+  });
+
+  /* Pause and cancel */
+  $("#s8-pause-btn").addEventListener("click",function(){
+    if(state.status==="paused"){
+      state.status="active"; render();
+      toast("Subscription resumed. Billing continues Jan 15, 2027.");
+    }else openModal("s8-modal-pause");
+  });
+  $("#s8-pause-confirm").addEventListener("click",function(){
+    state.status="paused";
+    closeModal(document.getElementById("s8-modal-pause"));
+    render(); toast("Paused for one month from Jan 15, 2027.");
+  });
+  $("#s8-cancel-btn").addEventListener("click",function(){
+    $("#s8-cancel-save").hidden=false;
+    $("#s8-cancel-reason").hidden=true;
+    openModal("s8-modal-cancel");
+  });
+  $("#s8-cancel-downgrade").addEventListener("click",function(){
+    state.plan="starter"; state.status="active";
+    closeModal(document.getElementById("s8-modal-cancel"));
+    render(); toast("Downgraded to Starter at $49 a month. Credit applied to your next invoice.");
+  });
+  $("#s8-cancel-pause").addEventListener("click",function(){
+    state.status="paused";
+    closeModal(document.getElementById("s8-modal-cancel"));
+    render(); toast("Paused for one month from Jan 15, 2027.");
+  });
+  $("#s8-cancel-continue").addEventListener("click",function(){
+    $("#s8-cancel-save").hidden=true;
+    $("#s8-cancel-reason").hidden=false;
+  });
+  $("#s8-cancel-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    state.status="cancelled";
+    closeModal(document.getElementById("s8-modal-cancel"));
+    render();
+    toast("Subscription cancelled. Active until Jan 15, 2027, no further charges.");
+  });
+
+  /* Billing details */
+  $("#s8-billing-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true;
+    ok=showError("s8-b-email-error",!validEmail($("#s8-b-email").value))&&ok;
+    ok=showError("s8-b-name-error",!$("#s8-b-name").value.trim())&&ok;
+    ok=showError("s8-b-address-error",!$("#s8-b-address").value.trim())&&ok;
+    if(!ok) return;
+    state.email=$("#s8-b-email").value.trim();
+    state.billName=$("#s8-b-name").value.trim();
+    state.billAddress=$("#s8-b-address").value.trim();
+    state.billTax=$("#s8-b-tax").value.trim();
+    $("#s8-user-email").textContent=state.email;
+    closeModal(document.getElementById("s8-modal-billing"));
+    render(); toast("Billing details saved.");
+  });
+
+  render();
+})();
