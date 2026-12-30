@@ -626,14 +626,31 @@ $$(".alfie-homehip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
 const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", memberships:"Memberships", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", disputes:"Disputes", settings:"Settings"};
-$$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
-  e.preventDefault();
-  const name = link.dataset.dashLink;
-  $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.toggle("active", l === link));
+function openDashScreen(name){
+  $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.toggle("active", l.dataset.dashLink === name));
   $$("#view-dashboard .dash-screen").forEach(sc => { sc.hidden = sc.dataset.screen !== name; });
   const h2 = $("#view-dashboard .dash-head h2");
   if(h2 && DASH_TITLES[name]) h2.textContent = DASH_TITLES[name];
+}
+$$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
+  e.preventDefault();
+  const name = link.dataset.dashLink;
+  openDashScreen(name);
+  if(location.hash !== "#" + name) history.pushState(null, "", "#" + name);
 }));
+/* Deep links: sample-2.html#memberships opens that screen on load,
+   and hash/back navigation keeps the screen in sync. Report screens
+   (report-*) are handled by the Reports block below. */
+function dashFromHash(){
+  const name = location.hash.slice(1);
+  if(!name) openDashScreen("overview");
+  else if(DASH_TITLES[name]) openDashScreen(name);
+}
+if($("#view-dashboard")){
+  dashFromHash();
+  window.addEventListener("hashchange", dashFromHash);
+  window.addEventListener("popstate", dashFromHash);
+}
 const settingsSave = $("#settings-save");
 if(settingsSave) settingsSave.addEventListener("click", () => {
   const original = "Save changes";
@@ -1022,7 +1039,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.classList.toggle("open", open);
   }
-  function openReport(name){
+  function openReport(name, fromHash){
     $$("#view-dashboard .dash-screen").forEach(sc => { sc.hidden = sc.dataset.screen !== "report-" + name; });
     $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.remove("active"));
     reportLinks.forEach(l => {
@@ -1034,7 +1051,22 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     setMenu(true);
     const h2 = $("#view-dashboard .dash-head h2");
     if(h2) h2.textContent = "Reports";
+    if(!fromHash && location.hash !== "#report-" + name) history.pushState(null, "", "#report-" + name);
   }
+  /* Deep links: sample-2.html#report-loss opens that report; leaving
+     to a normal screen hash clears report state. */
+  function reportFromHash(){
+    const name = location.hash.slice(1);
+    if(name.indexOf("report-") === 0 && REPORT_TITLES[name.slice(7)]) openReport(name.slice(7), true);
+    else if(!name || DASH_TITLES[name]){
+      reportLinks.forEach(r => { r.classList.remove("active"); r.removeAttribute("aria-current"); });
+      toggle.classList.remove("active");
+      setMenu(false);
+    }
+  }
+  reportFromHash();
+  window.addEventListener("hashchange", reportFromHash);
+  window.addEventListener("popstate", reportFromHash);
   toggle.addEventListener("click", () => setMenu(menu.hidden));
   toggle.addEventListener("keydown", e => {
     if(e.key === "ArrowDown"){ e.preventDefault(); setMenu(true); if(reportLinks[0]) reportLinks[0].focus(); }

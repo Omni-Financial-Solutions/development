@@ -209,3 +209,15 @@ link, which records an event and increments links sent. Customers
 status badges fixed into a straight 112px column with consistent
 96px centered badges and aligned actions. Bright/dark and mobile.
 Assets ?v=76.
+
+
+FITNESS & MEMBERSHIPS ON HOME 2026-12-30: Business types panel gains
+an eighth kind after Beauty & wellness: Fitness & memberships,
+"Members pay themselves", plans billing on their own, portal
+freeze/change/cancel, Alfie recovering failed payments, proof line
+"Memberships, front desk payments and your app, one customer record",
+real gym photo, button into sample-2.html#memberships. Header
+Business types dropdown gains the kind too. Business dashboard gains
+hash deep links: every screen opens from its hash on load and stays
+in sync on hash/back navigation, reports included
+(sample-2.html#report-loss). Assets ?v=77.
