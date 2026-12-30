@@ -221,3 +221,10 @@ Business types dropdown gains the kind too. Business dashboard gains
 hash deep links: every screen opens from its hash on load and stays
 in sync on hash/back navigation, reports included
 (sample-2.html#report-loss). Assets ?v=77.
+
+BLACK GRADIENT TEST 2026-12-30: business dashboard (sample-2) bright
+theme only. Logo wordmark, primary and gradient buttons, active nav,
+badges, charts and progress move from silver to a black/dark gradient
+with the same angles and stop pattern, white text on gradient
+surfaces. Dark theme keeps silver, other pages unchanged, Alfie
+gradient unchanged. Test before any wider rollout. Assets ?v=79.

@@ -2411,3 +2411,38 @@ html[data-theme="dark"] body.sample-5 .s5-portal-preview-actions span{background
   body.sample-5 .s5-portal-link-row{align-items:stretch;flex-direction:column}
   body.sample-5 .s5-portal-buttons .btn{flex:1}
 }
+
+/* Black/dark gradient test, business dashboard bright theme only
+   (2026-12-30). Silver stays official on dark screens and every other
+   page. Same angles and stop pattern as the silver gradients:
+   surface 120deg at 0/28/52/76/100, wordmark 92deg at 0/30/55/78/100,
+   remapped to black/dark values. */
+html:not([data-theme="dark"]) body.sample-2{
+  --accent:#333B43; --accent-dark:#11161B; --accent-tint:#E8EAED;
+  --grad:linear-gradient(120deg,#59636E 0%,#2A3138 28%,#0B0E11 52%,#3A4149 76%,#171C20 100%);
+  --grad-text:linear-gradient(92deg,#3A4149,#6B7682 30%,#171C20 55%,#4A525B 78%,#0B0E11);
+}
+html:not([data-theme="dark"]) body.sample-2 .omni-wordmark{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not([data-theme="dark"]) body.sample-2 .btn-dark,
+html:not([data-theme="dark"]) body.sample-2 .btn-grad,
+html:not([data-theme="dark"]) body.sample-2 .chip-btn.grad,
+html:not([data-theme="dark"]) body.sample-2 .dash-nav a.active,
+html:not([data-theme="dark"]) body.sample-2 .s2-reports-toggle.active,
+html:not([data-theme="dark"]) body.sample-2 .alfie-msg.user{background:var(--grad);color:#fff}
+html:not([data-theme="dark"]) body.sample-2 .btn-dark:hover,
+html:not([data-theme="dark"]) body.sample-2 .btn-grad:hover{box-shadow:0 12px 30px -10px rgba(11,14,17,.55);filter:brightness(1.12)}
+html:not([data-theme="dark"]) body.sample-2 .chip-btn.grad:hover{filter:brightness(1.12)}
+html:not([data-theme="dark"]) body.sample-2 .nav-badge,
+html:not([data-theme="dark"]) body.sample-2 .done-ring{background:var(--grad);color:#fff}
+html:not([data-theme="dark"]) body.sample-2 .dash-nav a.active .nav-badge,
+html:not([data-theme="dark"]) body.sample-2 .s2-reports-toggle.active .nav-badge{background:#fff;color:#11161B}
+html:not([data-theme="dark"]) body.sample-2 .bar.hot,
+html:not([data-theme="dark"]) body.sample-2 .bar:hover,
+html:not([data-theme="dark"]) body.sample-2 .prog i,
+html:not([data-theme="dark"]) body.sample-2 .split-bar .ret,
+html:not([data-theme="dark"]) body.sample-2 .s2-pair .bar.s2-today,
+html:not([data-theme="dark"]) body.sample-2 .s2-sw.today{background:var(--grad)}
+html:not([data-theme="dark"]) body.sample-2 .s2-pair .bar:hover{background:var(--accent)}
+html:not([data-theme="dark"]) body.sample-2 .switch input:checked + i{background:var(--grad)}
+html:not([data-theme="dark"]) body.sample-2 ::selection{background:#11161B;color:#fff}
+
