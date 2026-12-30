@@ -196,3 +196,16 @@ sample-8. KPIs, badge and recovery sync with every action. Same
 recurring engine as SAAS billing, member language for physical
 businesses (gyms, studios, clubs). Bright/dark and mobile. Assets
 ?v=75.
+
+
+SAAS CUSTOMER PORTAL CONTROLS 2026-12-29: SAAS dashboard gains a
+Customer portal screen: enable/disable, branding (business name,
+logo text, accent), magic-link sign-in method, allowed customer
+actions (update card, change plan, pause, cancel, invoices, usage),
+copyable portal link, preview to sample-8, activity stats and recent
+portal events. Settings persist in localStorage; preview updates as
+controls change. Customers rows and customer detail gain Send portal
+link, which records an event and increments links sent. Customers
+status badges fixed into a straight 112px column with consistent
+96px centered badges and aligned actions. Bright/dark and mobile.
+Assets ?v=76.

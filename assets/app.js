@@ -1627,10 +1627,28 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       {id:"evt_9835",customer:"fernway",metric:"API calls",qty:"6,120",amount:1.35,time:"4 hrs ago"},
       {id:"evt_9834",customer:"beacon",metric:"AI tokens",qty:"1.2M",amount:4.80,time:"5 hrs ago"}
     ],
+    portal:{enabled:true,name:"Loopwork AI",logo:"L",accent:"silver",signin:"magic",
+      actions:{card:true,plan:true,pause:true,cancel:true,invoices:true,usage:true},
+      stats:{visits:842,cards:37,plans:58,saved:19,links:126},
+      events:[
+        {customer:"Northwind Labs",action:"Updated payment card",time:"18 min ago"},
+        {customer:"Helios Health",action:"Downloaded invoice INV-2211",time:"1 hr ago"},
+        {customer:"Juniper Finance",action:"Upgraded to Scale",time:"3 hrs ago"},
+        {customer:"Fernway Studio",action:"Opened magic sign-in link",time:"Yesterday"}
+      ]},
     seq:{sub:9000,inv:2216,cust:100,plan:100,evt:9842}
   };
   const cust = id=>state.customers.find(c=>c.id===id)||{name:id,email:"",method:"No card on file"};
   const plan = id=>state.plans.find(p=>p.id===id)||{name:id,price:0};
+  try{
+    const savedPortal=JSON.parse(localStorage.getItem("omni-s5-portal")||"null");
+    if(savedPortal&&typeof savedPortal==="object"){
+      state.portal={...state.portal,...savedPortal,
+        actions:{...state.portal.actions,...(savedPortal.actions||{})},
+        stats:{...state.portal.stats,...(savedPortal.stats||{})},
+        events:Array.isArray(savedPortal.events)?savedPortal.events:state.portal.events};
+    }
+  }catch(e){}
   const statusCls = s=>s==="Active"||s==="Paid"||s==="Recovered"?"ok":(s==="Past due"||s==="Failed"?"warn":"pend");
 
   /* toast */
@@ -1684,8 +1702,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   const planOptions=(sel)=>state.plans.filter(p=>p.status==="Active"||p.id===sel).map(p=>`<option value="${p.id}"${p.id===sel?" selected":""}>${esc(p.name)} · ${fmt(p.price)}/mo</option>`).join("");
 
   /* navigation */
-  const TITLES={overview:"Billing overview",subscriptions:"Subscriptions",usage:"Usage",invoices:"Invoices",customers:"Customers",dunning:"Dunning",plans:"Plans",settings:"Billing settings"};
-  const CONTEXT={overview:"November · next run Dec 1",subscriptions:"1,284 active · 96 on trial",usage:"November · billed Dec 1",invoices:"Next run Dec 1",customers:"Largest accounts first",dunning:"Alfie revenue recovery",plans:"Usage rated per plan",settings:"Loopwork AI"};
+  const TITLES={overview:"Billing overview",subscriptions:"Subscriptions",usage:"Usage",invoices:"Invoices",customers:"Customers",dunning:"Dunning",plans:"Plans",portal:"Customer portal",settings:"Billing settings"};
+  const CONTEXT={overview:"November · next run Dec 1",subscriptions:"1,284 active · 96 on trial",usage:"November · billed Dec 1",invoices:"Next run Dec 1",customers:"Largest accounts first",dunning:"Alfie revenue recovery",plans:"Usage rated per plan",portal:"Optional hosted portal",settings:"Loopwork AI"};
   function show(name){
     state.screen=name;
     $$5("[data-s5-link]").forEach(l=>l.classList.toggle("active",l.dataset.s5Link===name));
@@ -1806,10 +1824,10 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     const rows=state.customers.filter(c=>matches(q,c.name,c.email,plan(c.plan).name,c.status)&&(st==="All"||c.status===st));
     const el=$5("#s5-customers-list");
     if(el) el.innerHTML=rows.length?rows.map(c=>`
-      <div class="payout-row s5-cust-row"><p><button type="button" class="s5-link-btn" data-s5-customer="${c.id}">${esc(c.name)}</button>
+      <div class="payout-row s5-cust-row"><p class="s5-cust-main"><button type="button" class="s5-link-btn" data-s5-customer="${c.id}">${esc(c.name)}</button>
       <small>${esc(plan(c.plan).name)} · ${fmt(c.mrr)} MRR · ${esc(c.email)}</small></p>
-      <span class="status ${statusCls(c.status)}">${esc(c.status)}</span>
-      <button type="button" class="chip-btn ghost" data-s5-customer="${c.id}">Open</button></div>`).join("")
+      <span class="s5-cust-status"><span class="status ${statusCls(c.status)}">${esc(c.status)}</span></span>
+      <span class="s5-cust-actions"><button type="button" class="chip-btn ghost" data-s5-send-portal="${c.id}">Send portal link</button><button type="button" class="chip-btn ghost" data-s5-customer="${c.id}">Open</button></span></div>`).join("")
       :emptyRow("No customers match that search.");
   }
   function renderDunning(){
@@ -1848,7 +1866,102 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         </div></article>`).join("")
       :emptyRow("No plans match that search.");
   }
-  function renderAll(){renderKpis();renderOverview();renderSubs();renderUsage();renderInvoices();renderCustomers();renderDunning();renderPlans();}
+
+  const PORTAL_ACTION_LABELS={card:"Update card",plan:"Change plan",pause:"Pause",cancel:"Cancel",invoices:"Invoices",usage:"Usage"};
+  function portalDraft(){
+    const actions={};
+    $$5("[data-s5-portal-action]").forEach(input=>{actions[input.dataset.s5PortalAction]=input.checked;});
+    return {
+      enabled:!!($5("#s5-portal-enabled")||{}).checked,
+      name:($5("#s5-portal-name")||{}).value||state.portal.name,
+      logo:($5("#s5-portal-logo")||{}).value||state.portal.logo,
+      accent:($5("#s5-portal-accent")||{}).value||state.portal.accent,
+      signin:($5("#s5-portal-signin")||{}).value||state.portal.signin,
+      actions
+    };
+  }
+  function renderPortalPreview(draft){
+    const d=draft||state.portal;
+    const card=$5("#s5-portal-preview-card"); if(!card) return;
+    card.dataset.accent=d.accent;
+    card.classList.toggle("disabled",!d.enabled);
+    const name=$5("#s5-portal-preview-name"); if(name) name.textContent=d.name.trim()||"Your business";
+    const logo=$5("#s5-portal-preview-logo"); if(logo) logo.textContent=(d.logo.trim()||"O").slice(0,3);
+    const acts=$5("#s5-portal-preview-actions");
+    if(acts){
+      const enabled=Object.keys(PORTAL_ACTION_LABELS).filter(k=>d.actions[k]);
+      acts.innerHTML=enabled.length?enabled.map(k=>`<span>${PORTAL_ACTION_LABELS[k]}</span>`).join(""):`<span>No self-serve actions enabled</span>`;
+    }
+    const note=$5("#s5-portal-disabled-note"); if(note) note.hidden=d.enabled;
+    const stateEl=$5("#s5-portal-state");
+    if(stateEl){stateEl.textContent=d.enabled?"Live":"Off";stateEl.className="status "+(d.enabled?"ok":"pend");}
+  }
+  function renderPortal(){
+    const p=state.portal,set=(id,v)=>{const e=$5("#"+id);if(e)e.textContent=v;};
+    set("s5-portal-visits",p.stats.visits.toLocaleString());
+    set("s5-portal-cards",p.stats.cards.toLocaleString());
+    set("s5-portal-plans",p.stats.plans.toLocaleString());
+    set("s5-portal-saved",p.stats.saved.toLocaleString());
+    set("s5-portal-links-sent",p.stats.links.toLocaleString()+" portal links sent");
+    const slug=(p.name||"loopwork").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"loopwork";
+    const link=$5("#s5-portal-link"); if(link) link.value="https://portal.omni.example/"+slug;
+    const events=$5("#s5-portal-events");
+    if(events) events.innerHTML=p.events.slice(0,6).map(ev=>`<div class="payout-row s5-portal-event"><p><strong>${esc(ev.customer)}</strong><small>${esc(ev.action)}</small></p><small>${esc(ev.time)}</small></div>`).join("");
+    renderPortalPreview(portalDraft());
+  }
+  function applyPortalControls(){
+    const p=state.portal;
+    const setVal=(id,v)=>{const e=$5("#"+id);if(e)e.value=v;};
+    const enabled=$5("#s5-portal-enabled"); if(enabled) enabled.checked=p.enabled;
+    setVal("s5-portal-name",p.name); setVal("s5-portal-logo",p.logo);
+    setVal("s5-portal-accent",p.accent); setVal("s5-portal-signin",p.signin);
+    $$5("[data-s5-portal-action]").forEach(input=>{input.checked=!!p.actions[input.dataset.s5PortalAction];});
+  }
+  function persistPortal(){
+    try{localStorage.setItem("omni-s5-portal",JSON.stringify(state.portal));}catch(e){}
+  }
+  function sendPortalLink(id){
+    const c=cust(id);
+    if(!state.portal.enabled){
+      toast("Customer portal is off. Turn it on in Customer portal before sending a link.");
+      show("portal"); return;
+    }
+    state.portal.stats.links+=1;
+    state.portal.events.unshift({customer:c.name,action:"Portal magic link sent to "+c.email,time:"Just now"});
+    persistPortal(); renderPortal();
+    toast("Portal magic link sent to "+c.name+" at "+c.email+".");
+  }
+  function initPortal(){
+    applyPortalControls();
+    const form=$5("#s5-portal-form");
+    if(form) form.addEventListener("input",()=>renderPortalPreview(portalDraft()));
+    const enabled=$5("#s5-portal-enabled");
+    if(enabled) enabled.addEventListener("change",()=>renderPortalPreview(portalDraft()));
+    $$5("[data-s5-portal-action]").forEach(input=>input.addEventListener("change",()=>renderPortalPreview(portalDraft())));
+    const save=$5("#s5-portal-save");
+    if(save) save.addEventListener("click",()=>{
+      const d=portalDraft();
+      let ok=true;
+      setErr("s5-portal-name-err",d.name.trim()?"":"Enter the business name customers will see."); if(!d.name.trim())ok=false;
+      setErr("s5-portal-logo-err",d.logo.trim()?"":"Enter logo text, up to 3 characters."); if(!d.logo.trim())ok=false;
+      if(!ok) return;
+      Object.assign(state.portal,d);
+      persistPortal(); renderPortal();
+      toast(state.portal.enabled?"Customer portal settings saved. Portal is live for "+state.portal.name+".":"Customer portal saved and turned off.");
+    });
+    const copy=$5("#s5-portal-copy");
+    if(copy) copy.addEventListener("click",async()=>{
+      const link=$5("#s5-portal-link"); if(!link) return;
+      try{await navigator.clipboard.writeText(link.value);}
+      catch(e){link.select();document.execCommand("copy");}
+      toast("Portal link copied: "+link.value);
+    });
+    document.addEventListener("click",e=>{
+      const send=e.target.closest("[data-s5-send-portal]");
+      if(send) sendPortalLink(send.dataset.s5SendPortal);
+    });
+  }
+  function renderAll(){renderKpis();renderOverview();renderSubs();renderUsage();renderInvoices();renderCustomers();renderDunning();renderPlans();renderPortal();}
 
   /* ---------- actions ---------- */
   function approveCase(id,viaRetry){
@@ -2054,6 +2167,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <h4 class="s5-modal-h">Invoices</h4>
       ${invs.length?invs.map(i=>`<div class="payout-row"><p><strong>${i.id}</strong><small>${esc(i.desc)}</small></p><span class="status ${statusCls(i.status)}">${esc(i.status)}</span></div>`).join(""):`<p class="s5-modal-copy">No invoices yet.</p>`}`,
       `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-cust-edit">Edit customer</button>
+       <button type="button" class="btn btn-ghost-dark btn-sm" data-s5-send-portal="${c.id}">Send portal link</button>
        <button type="button" class="btn btn-dark btn-sm" id="s5-pm-save">Update payment method</button>`);
     $5("#s5-cust-edit",root).addEventListener("click",()=>customerForm(c));
     $5("#s5-pm-save",root).addEventListener("click",()=>{
@@ -2277,6 +2391,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       state.customers.filter(c=>matches(q,c.name,c.email)).forEach(c=>hits.push({label:c.name,sub:"Customer · "+plan(c.plan).name,act:()=>{show("customers");customerDetail(c.id);}}));
       state.invoices.filter(i=>matches(q,i.id,cust(i.customer).name)).forEach(i=>hits.push({label:i.id+" · "+cust(i.customer).name,sub:"Invoice · "+i.status+" · "+fmt2(i.amount),act:()=>{show("invoices");invoiceDetail(i.id);}}));
       state.plans.filter(p=>matches(q,p.name)).forEach(p=>hits.push({label:p.name,sub:"Plan · "+fmt(p.price)+"/mo",act:()=>show("plans")}));
+      if(matches(q,"customer portal","portal settings")) hits.push({label:"Customer portal",sub:"Portal settings · branding and allowed actions",act:()=>show("portal")});
       state.subs.filter(s=>matches(q,cust(s.customer).name,s.id)).forEach(s=>hits.push({label:cust(s.customer).name,sub:"Subscription · "+plan(s.plan).name+" · "+s.status,act:()=>{show("subscriptions");subDetail(s.id);}}));
       gResults.innerHTML=hits.length?hits.slice(0,8).map((h,i)=>`<button type="button" class="s5-global-hit" data-hit="${i}"><strong>${esc(h.label)}</strong><small>${esc(h.sub)}</small></button>`).join("")
         :`<div class="s5-global-hit"><strong>No matches</strong><small>Try a customer, invoice or plan.</small></div>`;
@@ -2300,6 +2415,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   const railBtns=$$5("#bill-alfie-rail [data-alfie-approve]");
   railBtns.forEach((b,i)=>{b.dataset.s5CaseLink=i===0?"case_atlas":"case_beacon";});
 
+  initPortal();
   renderAll();
   show("overview");
 })();

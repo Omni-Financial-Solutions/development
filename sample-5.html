@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=75">
+<link rel="stylesheet" href="assets/style.css?v=76">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -52,7 +52,7 @@
         <span class="nav-group">Billing</span>
         <a class="active" href="#" data-s5-link="overview">Overview</a><a href="#" data-s5-link="subscriptions">Subscriptions</a><a href="#" data-s5-link="usage">Usage</a><a href="#" data-s5-link="invoices">Invoices</a>
         <span class="nav-group">Manage</span>
-        <a href="#" data-s5-link="customers">Customers</a><a href="#" data-s5-link="dunning">Dunning <span class="nav-badge" id="s5-dunning-badge">3</span></a><a href="#" data-s5-link="plans">Plans</a><a href="#" data-s5-link="settings">Settings</a>
+        <a href="#" data-s5-link="customers">Customers</a><a href="#" data-s5-link="dunning">Dunning <span class="nav-badge" id="s5-dunning-badge">3</span></a><a href="#" data-s5-link="plans">Plans</a><a href="#" data-s5-link="portal">Customer portal</a><a href="#" data-s5-link="settings">Settings</a>
       </nav>
       <div class="side-alfie"><div><strong>Alfie is recovering revenue</strong><small>Retrying failed payments and updating expired cards as you bill.</small></div></div>
       <button type="button" class="side-user s5-side-user" id="s5-side-user" aria-label="Sana Rao, open billing settings"><span class="avatar">SR</span><div><strong>Sana Rao</strong><small>Founder</small></div></button>
@@ -124,6 +124,7 @@
       <div class="s5-screen" data-s5-screen="customers" hidden>
         <div class="panel"><div class="panel-head"><h3>Customers</h3><span class="mono-note">Largest accounts first</span></div>
 <div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-customers">Search</label><input id="s5-search-customers" type="search" placeholder="Search name, email or plan" data-s5-search="customers" autocomplete="off"></div><label class="s5-sr" for="s5-filter-customersStatus">Filter</label><select id="s5-filter-customersStatus" data-s5-filter="customersStatus"><option>All</option><option>Active</option><option>Trialing</option><option>Past due</option></select><button type="button" class="btn btn-dark btn-sm" data-s5-new-customer>Add customer</button></div>
+<div class="s5-cust-head" aria-hidden="true"><span>Customer</span><span>Status</span><span>Actions</span></div>
 <div class="s5-rows" id="s5-customers-list"></div></div>
       </div>
       <div class="s5-screen" data-s5-screen="dunning" hidden>
@@ -146,6 +147,57 @@
 <div class="s5-toolbar"><div class="s5-search"><label class="s5-sr" for="s5-search-plans">Search</label><input id="s5-search-plans" type="search" placeholder="Search plan or feature" data-s5-search="plans" autocomplete="off"></div><button type="button" class="btn btn-dark btn-sm" data-s5-new-plan>New plan</button></div>
 <div class="s5-plans-grid" id="s5-plans-grid"></div>
 <p class="panel-note">Existing subscribers keep their current pricing until you move them. Archived plans stay on current subscriptions.</p></div>
+      </div>
+
+      <div class="s5-screen" data-s5-screen="portal" hidden>
+        <div class="kpi-row s5-portal-kpis">
+          <article class="kpi-card"><span>Portal visits, November</span><strong id="s5-portal-visits">842</strong><small>Across 611 customers</small></article>
+          <article class="kpi-card"><span>Cards updated</span><strong id="s5-portal-cards">37</strong><small>Without a support ticket</small></article>
+          <article class="kpi-card"><span>Plan changes</span><strong id="s5-portal-plans">58</strong><small>41 upgrades, 17 downgrades</small></article>
+          <article class="kpi-card"><span>Cancellations saved</span><strong id="s5-portal-saved">19</strong><small id="s5-portal-links-sent">126 portal links sent</small></article>
+        </div>
+        <div class="s5-portal-grid">
+          <section class="panel">
+            <div class="panel-head"><div><h3>Customer portal</h3><small>Hosted by Omni, branded as your business</small></div><span class="status ok" id="s5-portal-state">Live</span></div>
+            <p class="panel-note s5-portal-intro">Optional for businesses without their own account pages. Customers sign in with a magic link, no password and no Omni account.</p>
+            <div class="switch-row"><span><strong>Enable customer portal</strong><small class="s5-switch-sub">Turn off if customers use your own account pages</small></span><label class="switch"><input type="checkbox" id="s5-portal-enabled" checked aria-label="Enable customer portal"><i></i></label></div>
+            <form class="s5-form" id="s5-portal-form" novalidate>
+              <div class="s5-form-2">
+                <label class="s5-field"><span>Business name</span><input id="s5-portal-name" type="text" value="Loopwork AI" maxlength="40" autocomplete="off"><small class="s5-error" id="s5-portal-name-err" hidden></small></label>
+                <label class="s5-field"><span>Logo text</span><input id="s5-portal-logo" type="text" value="L" maxlength="3" autocomplete="off"><small class="s5-error" id="s5-portal-logo-err" hidden></small></label>
+              </div>
+              <label class="s5-field"><span>Accent</span><select id="s5-portal-accent"><option value="silver">Silver</option><option value="charcoal">Charcoal</option><option value="slate">Slate blue</option></select></label>
+              <label class="s5-field"><span>Sign-in method</span><select id="s5-portal-signin"><option value="magic">Magic link by email</option><option value="magic-sms">Magic link by email or SMS</option></select></label>
+            </form>
+            <h4 class="s5-modal-h">What customers can do</h4>
+            <div id="s5-portal-actions">
+              <div class="switch-row"><span><strong>Update payment card</strong><small class="s5-switch-sub">Fix a failed or expired card</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="card" checked aria-label="Allow update payment card"><i></i></label></div>
+              <div class="switch-row"><span><strong>Change plan</strong><small class="s5-switch-sub">Upgrade or downgrade with proration</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="plan" checked aria-label="Allow change plan"><i></i></label></div>
+              <div class="switch-row"><span><strong>Pause subscription</strong><small class="s5-switch-sub">Freeze billing for a period</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="pause" checked aria-label="Allow pause subscription"><i></i></label></div>
+              <div class="switch-row"><span><strong>Cancel subscription</strong><small class="s5-switch-sub">With a save offer first</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="cancel" checked aria-label="Allow cancel subscription"><i></i></label></div>
+              <div class="switch-row"><span><strong>Download invoices</strong><small class="s5-switch-sub">Receipts and tax invoices</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="invoices" checked aria-label="Allow download invoices"><i></i></label></div>
+              <div class="switch-row"><span><strong>View usage</strong><small class="s5-switch-sub">Meters for the current cycle</small></span><label class="switch"><input type="checkbox" data-s5-portal-action="usage" checked aria-label="Allow view usage"><i></i></label></div>
+            </div>
+            <label class="s5-field s5-field-gap"><span>Portal link</span><span class="s5-portal-link-row"><input id="s5-portal-link" type="text" readonly value="https://portal.omni.example/loopwork"><button type="button" class="btn btn-ghost-dark btn-sm" id="s5-portal-copy">Copy link</button></span></label>
+            <div class="s5-portal-buttons"><a class="btn btn-ghost-dark btn-sm" id="s5-portal-preview" href="sample-8.html">Preview portal</a><button type="button" class="btn btn-dark btn-sm" id="s5-portal-save">Save portal settings</button></div>
+          </section>
+          <div class="s5-portal-side">
+            <section class="panel">
+              <div class="panel-head"><div><h3>Preview</h3><small>What your customer sees</small></div></div>
+              <div class="s5-portal-preview" id="s5-portal-preview-card" data-accent="silver">
+                <div class="s5-portal-brand"><span class="s5-portal-logo" id="s5-portal-preview-logo">L</span><span><strong id="s5-portal-preview-name">Loopwork AI</strong><small>Manage your subscription</small></span></div>
+                <p>Sign in with a magic link sent to your billing email.</p>
+                <div class="s5-portal-preview-actions" id="s5-portal-preview-actions"></div>
+                <small class="s5-portal-powered">Powered by omni</small>
+              </div>
+              <p class="panel-note" id="s5-portal-disabled-note" hidden>Portal is off. Customers use your own account pages while Omni still powers the recurring payment.</p>
+            </section>
+            <section class="panel s5-panel-gap">
+              <div class="panel-head"><div><h3>Recent portal activity</h3><small>Latest first</small></div></div>
+              <div class="s5-portal-events" id="s5-portal-events"></div>
+            </section>
+          </div>
+        </div>
       </div>
       <div class="s5-screen" data-s5-screen="settings" hidden>
         <div class="s5-settings-grid">
@@ -234,6 +286,6 @@
 
 <div id="s5-modal-root" hidden></div>
 <div class="s5-toast" id="s5-toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/app.js?v=75"></script>
+<script src="assets/app.js?v=76"></script>
 </body>
 </html>
