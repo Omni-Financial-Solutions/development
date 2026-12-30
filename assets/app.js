@@ -3648,3 +3648,6 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   });
   render(); renderPortal();
 })();
+
+/* Copyright year rolls over automatically */
+(function(){ var y=String(new Date().getFullYear()); document.querySelectorAll(".copyright-year").forEach(function(el){ el.textContent=y; }); })();
