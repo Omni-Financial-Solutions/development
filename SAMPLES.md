@@ -248,3 +248,19 @@ and SAMPLE1.md; Jan 2 spacing decision still open), dead subpage wrapper rules, 
 .dash-brand, .dash-head-actions, .s2-sr, .s5-per removed, unused
 assets/omni-wordmark.svg deleted, invalid dark meters media query
 fixed. Assets ?v=81. Second cleanup pass from full audit: orphan selectors (.resp, .bars.mini, .omni-wordmark.lg, .eyebrow.light, .hero-ctas.center, foot-cols button, .mkt-footer .fineprint, .biz-switch>div), unused --amber-tint, duplicate rules, dead .insight-dismiss JS handler, dead logo template and data-s2-panel attributes removed.
+
+API REFERENCE 2026-12-30: new footer sample page sample-9.html, linked
+from home footer Developers and Company columns; Documentation side
+card and Developer Console endpoint link now point here, guides stay
+in Documentation. Dark screen by default on first visit, bright
+optional via toggle; choice stored page-specifically in localStorage
+"omni-api-theme" so other pages keep the shared bright default.
+Black gradient logo/buttons on bright, silver on dark. 17 sections
+(Authentication, Errors, Idempotency, Pagination, Rate limits,
+Payments, Checkout Sessions, Payment Links, Customers, Subscriptions,
+Memberships, Invoices, Usage, Payouts, Disputes, Webhooks, Terminals),
+each with endpoint table, parameters table, curl/Node/Python tabs with
+copy, JSON response with copy, and a Try it panel (editable JSON body,
+simulated response, invalid JSON returns a simulated 400). Left nav
+search, hash routing. Endpoints consistent with Console/Documentation
+(omni_test_/omni_live_, RenPay, no Renda account assumed). Assets ?v=82.

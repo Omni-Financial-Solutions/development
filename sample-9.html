@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni API reference</title>
+<meta name="description" content="Omni API reference: authentication, payments, checkout, subscriptions, memberships, payouts, disputes, webhooks and terminals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("omni-api-theme")!=="bright"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<link rel="stylesheet" href="assets/style.css?v=82">
+<link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
+<style id="omni-logo-styles">
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark.sm{font-size:25px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body class="sample-9">
+<header class="topbar s9-topbar">
+  <a class="brand" href="index.html" aria-label="OMNI home">
+    <span class="omni-wordmark" role="img" aria-label="OMNI">omni</span>
+    <span class="brand-name">OMNI</span>
+    <span class="brand-sub">API reference</span>
+  </a>
+  <div class="top-actions"><button type="button" class="theme-toggle" data-s9-theme-toggle aria-pressed="true" aria-label="Switch to bright theme" title="Switch theme"><svg class="theme-ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme-ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="btn btn-ghost-dark btn-sm s9-nav-toggle" id="s9-nav-toggle" aria-expanded="false" aria-controls="s9-nav">Sections</button>
+    <a class="btn btn-ghost-dark btn-sm" href="sample-7.html">Documentation</a>
+    <a class="btn btn-ghost-dark btn-sm" href="sample-6.html">Developer Console</a>
+    <a class="btn btn-ghost-dark btn-sm" href="index.html">Back to main</a>
+  </div>
+</header>
+<main class="s9-main">
+  <div class="s9-shell">
+    <aside class="s9-side" id="s9-nav">
+      <label class="s9-search-label" for="s9-search">Search the API reference</label>
+      <input class="s9-search" id="s9-search" type="search" placeholder="Search payments, memberships, webhooks" autocomplete="off">
+      <p class="s9-search-note" id="s9-search-note" aria-live="polite"></p>
+      <nav class="s9-nav" aria-label="API reference sections">
+<span class="s9-nav-group">Core</span>
+<button class="s9-nav-item active" data-s9-nav="authentication" data-s9-search="authentication authenticate every request with a secret api key as a bearer token. publishable keys (omni_test_pk_ and omni_live_pk_) identify your business in browser and mobile checkout. secret keys (omni_test_sk_ and omni_live_sk_) stay on your server and are never shipped to a client. keys are created, rolled and revoked in the developer console, with a 24-hour grace window when you roll a live key. test keys only work in test mode, live keys only in live mode. /v1/balance /v1/keys/roll /v1/keys/:id">Authentication</button>
+<button class="s9-nav-item" data-s9-nav="errors" data-s9-search="errors errors use standard http status codes and one consistent json shape: a machine-readable code, a human message, the parameter at fault where relevant, and a request id you can quote to support or find in the developer console logs. alfie also surfaces payment failures in the dashboard exceptions strip, so owners see declines without reading logs. /v1/payments/:id">Errors</button>
+<button class="s9-nav-item" data-s9-nav="idempotency" data-s9-search="idempotency send an idempotency-key header on post requests so a retry after a network timeout never creates a second payment, refund or subscription. omni stores the first response for 24 hours and replays it for the same key and same parameters. reusing a key with different parameters returns a 409. /v1/payments">Idempotency</button>
+<button class="s9-nav-item" data-s9-nav="pagination" data-s9-search="pagination list endpoints return a page of objects with has_more and a cursor. pass starting_after with the last id you received to get the next page. lists are ordered newest first and are stable while you page, so new records never shift a page you are reading. /v1/payments /v1/customers /v1/invoices">Pagination</button>
+<button class="s9-nav-item" data-s9-nav="rate-limits" data-s9-search="rate limits test mode allows 100 requests per second and live mode 1,000 requests per second per account, with short bursts allowed above that. every response carries x-ratelimit-limit, x-ratelimit-remaining and x-ratelimit-reset headers. a 429 includes retry-after in seconds. /v1/balance">Rate limits</button>
+<span class="s9-nav-group">Accept payments</span>
+<button class="s9-nav-item" data-s9-nav="payments" data-s9-search="payments create and confirm a payment in one call, or authorize now and capture later. cards, interac debit, apple pay, google pay and renpay are all payment methods on the same object. processing and pci compliance are handled by licensed, certified partners, so card numbers never touch your servers. alfie reconciles every payment and sets tax aside. /v1/payments /v1/payments/:id /v1/payments /v1/payments/:id/capture /v1/payments/:id/refunds">Payments</button>
+<button class="s9-nav-item" data-s9-nav="checkout-sessions" data-s9-search="checkout sessions omni checkout is a hosted payment page for your website or app. create a session with line items, redirect the customer, and omni handles cards, wallets, renpay, tax display and receipts. you never handle card data, and alfie reconciles the session against your orders automatically. /v1/checkout/sessions /v1/checkout/sessions/:id /v1/checkout/sessions/:id/expire">Checkout Sessions</button>
+<button class="s9-nav-item" data-s9-nav="payment-links" data-s9-search="payment links create a shareable link for a fixed amount or a product, then send it by text, email or qr code. the customer pays on a hosted omni page with card, wallet or renpay. links can be single-use, reusable or set to expire, which makes them ideal for invoices, deposits and phone orders without keying in a card. /v1/payment_links /v1/payment_links/:id /v1/payment_links/:id/deactivate">Payment Links</button>
+<span class="s9-nav-group">Billing</span>
+<button class="s9-nav-item" data-s9-nav="customers" data-s9-search="customers customers hold payment methods, billing details, membership and history across in-person and online sales. a customer who pays by renpay in store and checks out online is one record, so alfie can recognise regulars and report new versus returning revenue accurately. the same customer record powers subscriptions and memberships. /v1/customers /v1/customers/:id /v1/customers/:id /v1/customers/:id/payment_methods /v1/customers">Customers</button>
+<button class="s9-nav-item" data-s9-nav="subscriptions" data-s9-search="subscriptions subscriptions bill a customer on a plan at a set interval, with trials, proration and metered usage as api objects. alfie retries failed payments intelligently, recovers revenue, and explains churn and expansion in plain language in the saas dashboard. /v1/subscriptions /v1/subscriptions/:id /v1/subscriptions/:id /v1/subscriptions/:id /v1/subscriptions/:id/pause /v1/subscriptions/:id/resume">Subscriptions</button>
+<button class="s9-nav-item" data-s9-nav="memberships" data-s9-search="memberships memberships are the same billing engine as subscriptions, in the language of physical businesses: members, plans, freezes. gyms, studios, clubs and subscription boxes create plans, members join at the counter, online or in the portal, and omni charges automatically each cycle. a business with both a location and an app runs memberships and subscriptions on one account, one customer record, one payout. /v1/membership_plans /v1/memberships /v1/memberships/:id /v1/memberships/:id/freeze /v1/memberships/:id/resume /v1/memberships/:id">Memberships</button>
+<button class="s9-nav-item" data-s9-nav="invoices" data-s9-search="invoices invoices collect one-off or recurring amounts with line items, tax and a hosted payment page. subscription and membership renewals create invoices automatically. send an invoice and omni emails it, chases it politely, and marks it paid when the money lands. /v1/invoices /v1/invoices/:id/send /v1/invoices/:id/pay /v1/invoices/:id/void /v1/invoices">Invoices</button>
+<button class="s9-nav-item" data-s9-nav="usage" data-s9-search="usage record metered usage, api calls, tokens, seats, minutes, and omni rates it against the customer&#x27;s plan at the end of the cycle. usage above the included amount lands on the next invoice automatically, and alfie flags accounts trending over their plan before the bill surprises them. /v1/usage /v1/usage">Usage</button>
+<span class="s9-nav-group">Money</span>
+<button class="s9-nav-item" data-s9-nav="payouts" data-s9-search="payouts sales settle to your linked bank account on a next-day schedule, with renpay qr sales available instantly. every payout is itemised: gross sales, refunds, discounts and fees, so the amount that lands matches the dashboard bridge to the cent. no renda account is assumed. alfie reserves hst and flags any payout that will not cover upcoming bills. /v1/payouts /v1/payouts/:id /v1/balance">Payouts</button>
+<button class="s9-nav-item" data-s9-nav="disputes" data-s9-search="disputes when a cardholder asks their bank to reverse a payment, the funds are pulled back and a deadline starts, usually 7 to 21 days. omni puts the dispute in your exceptions strip and alfie assembles the evidence: receipt, payment record, fulfilment log, customer history and your policy. you review and submit in one tap, or through this api. /v1/disputes /v1/disputes/:id /v1/disputes/:id/evidence /v1/disputes/:id/accept">Disputes</button>
+<span class="s9-nav-group">Build</span>
+<button class="s9-nav-item" data-s9-nav="webhooks" data-s9-search="webhooks webhooks notify your server when payments complete, subscriptions change, memberships freeze, payouts land and disputes open. every delivery is signed with your endpoint secret. verify the signature, respond 200 quickly, and process asynchronously. failed deliveries retry for 72 hours with backoff, and alfie flags endpoints that keep failing. /v1/webhook_endpoints /v1/webhook_endpoints /v1/webhook_endpoints/:id/test /v1/webhook_endpoints/:id">Webhooks</button>
+<button class="s9-nav-item" data-s9-nav="terminals" data-s9-search="terminals omni terminals, registers, stands and readers are certified devices running omni software, one pos app that adapts to each device. pair a device to a location, push an amount to it from your pos, and the customer taps, inserts or scans renpay qr on the customer screen. offline mode keeps selling when the connection drops and settles when it returns. /v1/terminals /v1/terminals/:id/pair /v1/terminals/:id/payments /v1/renpay/qr_codes /v1/renpay/qr_codes/:id/cancel">Terminals</button>
+      </nav>
+      <div class="s9-side-card">
+        <strong>Base URL and keys</strong>
+        <p class="mono s9-base">https://api.omni.example</p>
+        <p>Test keys start omni_test_, live keys omni_live_. Guides live in Documentation. Keys, logs and test requests live in the Developer Console.</p>
+        <a class="btn btn-dark btn-sm" href="sample-6.html">Open Developer Console</a>
+        <a class="btn btn-ghost-dark btn-sm" href="sample-7.html">Read the guides</a>
+      </div>
+    </aside>
+    <section class="s9-content" id="s9-content">
+<article class="s9-panel" data-s9-panel="authentication">
+<p class="s9-crumb">API reference / Core</p><h2>Authentication</h2><p class="s9-lede">Authenticate every request with a secret API key as a Bearer token. Publishable keys (omni_test_pk_ and omni_live_pk_) identify your business in browser and mobile checkout. Secret keys (omni_test_sk_ and omni_live_sk_) stay on your server and are never shipped to a client. Keys are created, rolled and revoked in the Developer Console, with a 24-hour grace window when you roll a live key. Test keys only work in test mode, live keys only in live mode.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/balance</td><td>Verify a key and read available and pending balance</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/keys/roll</td><td>Roll a secret key, old key valid for 24 hours</td></tr><tr><td><span class="s9-method m-delete">DELETE</span></td><td class="mono">/v1/keys/:id</td><td>Revoke a key immediately</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">Authorization</td><td>header</td><td>required</td><td>Bearer token with your secret key, for example Bearer $OMNI_SECRET_KEY</td></tr><tr><td class="mono">Omni-Version</td><td>header</td><td>optional</td><td>Pin an API version, for example 2026-12-01. Defaults to your account version</td></tr><tr><td class="mono">description</td><td>string</td><td>optional</td><td>Label for a rolled key, shown in the Developer Console</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/balance \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;description&quot;:&quot;Production server, Toronto&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/balance&quot;, {&quot;description&quot;: &quot;Production server, Toronto&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/balance&quot;, {&quot;description&quot;: &quot;Production server, Toronto&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;key_51h8d2&quot;,
+  &quot;object&quot;: &quot;api_key&quot;,
+  &quot;livemode&quot;: false,
+  &quot;prefix&quot;: &quot;omni_test_sk_&quot;,
+  &quot;created&quot;: 1798668000,
+  &quot;grace_until&quot;: 1798754400
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/balance">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/balance</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-authentication">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-authentication" rows="6" spellcheck="false">{
+  &quot;description&quot;: &quot;Production server, Toronto&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Never expose a secret key in browser code, mobile apps or public repos.</li><li>Roll keys on a schedule and immediately if one leaks. Revocation is instant.</li><li>No Renda account is required to use the API. Payouts go to the bank account you link.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="errors" hidden>
+<p class="s9-crumb">API reference / Core</p><h2>Errors</h2><p class="s9-lede">Errors use standard HTTP status codes and one consistent JSON shape: a machine-readable code, a human message, the parameter at fault where relevant, and a request id you can quote to support or find in the Developer Console logs. Alfie also surfaces payment failures in the dashboard exceptions strip, so owners see declines without reading logs.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payments/:id</td><td>Example of a 404 when the id does not exist in this mode</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">error.code</td><td>string</td><td>always</td><td>Machine-readable code, for example card_declined or parameter_missing</td></tr><tr><td class="mono">error.message</td><td>string</td><td>always</td><td>Human-readable explanation, safe to show staff, not always to customers</td></tr><tr><td class="mono">error.param</td><td>string</td><td>sometimes</td><td>The request parameter at fault</td></tr><tr><td class="mono">error.request_id</td><td>string</td><td>always</td><td>Unique id for this request, also in Console logs</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payments/pay_8f42c1 \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/payments/:id&quot;, {});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/payments/:id&quot;, {})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;card_declined&quot;,
+    &quot;message&quot;: &quot;The card was declined by the issuer.&quot;,
+    &quot;param&quot;: &quot;payment_method&quot;,
+    &quot;request_id&quot;: &quot;req_9d21ab&quot;,
+    &quot;decline_code&quot;: &quot;insufficient_funds&quot;
+  }
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/payments/:id">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/payments/:id</span><span class="s9-try-mode">Test mode</span></div>
+<p class="s9-try-note">No request body. Parameters go in the query string.</p>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>400 invalid request, 401 bad or revoked key, 402 payment failed, 404 not found in this mode, 409 conflict, 429 rate limited, 500 on us, safe to retry with the same idempotency key.</li><li>A test-mode id returns 404 in live mode and the other way around. That is deliberate.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="idempotency" hidden>
+<p class="s9-crumb">API reference / Core</p><h2>Idempotency</h2><p class="s9-lede">Send an Idempotency-Key header on POST requests so a retry after a network timeout never creates a second payment, refund or subscription. Omni stores the first response for 24 hours and replays it for the same key and same parameters. Reusing a key with different parameters returns a 409.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payments</td><td>Create a payment, safe to retry with the same key</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">Idempotency-Key</td><td>header</td><td>recommended</td><td>Unique string per operation, for example order_1043. Up to 255 characters</td></tr><tr><td class="mono">amount</td><td>integer</td><td>required</td><td>Amount in cents. 4850 means $48.50 CAD</td></tr><tr><td class="mono">currency</td><td>string</td><td>required</td><td>Three-letter code, cad or usd</td></tr><tr><td class="mono">payment_method</td><td>string</td><td>required</td><td>Payment method id, or renpay_qr to generate a RenPay QR code</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payments \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;amount&quot;:4850,&quot;currency&quot;:&quot;cad&quot;,&quot;payment_method&quot;:&quot;pm_card_visa&quot;,&quot;description&quot;:&quot;Order 1043&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/payments&quot;, {&quot;amount&quot;: 4850, &quot;currency&quot;: &quot;cad&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;, &quot;description&quot;: &quot;Order 1043&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/payments&quot;, {&quot;amount&quot;: 4850, &quot;currency&quot;: &quot;cad&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;, &quot;description&quot;: &quot;Order 1043&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;pay_8f42c1&quot;,
+  &quot;object&quot;: &quot;payment&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;amount&quot;: 4850,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;fee&quot;: 131,
+  &quot;net&quot;: 4719,
+  &quot;livemode&quot;: false,
+  &quot;idempotent_replayed&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/payments">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/payments</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-idempotency">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-idempotency" rows="6" spellcheck="false">{
+  &quot;amount&quot;: 4850,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;payment_method&quot;: &quot;pm_card_visa&quot;,
+  &quot;description&quot;: &quot;Order 1043&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Use your order or invoice id as the key so retries line up with your own records.</li><li>Keys are scoped to your account and mode, and expire after 24 hours.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="pagination" hidden>
+<p class="s9-crumb">API reference / Core</p><h2>Pagination</h2><p class="s9-lede">List endpoints return a page of objects with has_more and a cursor. Pass starting_after with the last id you received to get the next page. Lists are ordered newest first and are stable while you page, so new records never shift a page you are reading.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payments</td><td>List payments, newest first</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/customers</td><td>List customers</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/invoices</td><td>List invoices</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">limit</td><td>integer</td><td>optional</td><td>Page size, 1 to 100. Default 20</td></tr><tr><td class="mono">starting_after</td><td>string</td><td>optional</td><td>Cursor: the last object id from the previous page</td></tr><tr><td class="mono">created[gte]</td><td>integer</td><td>optional</td><td>Only objects created at or after this Unix timestamp</td></tr><tr><td class="mono">status</td><td>string</td><td>optional</td><td>Filter by status where the object has one</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payments \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/payments&quot;, {});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/payments&quot;, {})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;object&quot;: &quot;list&quot;,
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;pay_8f42c1&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;amount&quot;: 4850,
+      &quot;currency&quot;: &quot;cad&quot;
+    }
+  ],
+  &quot;has_more&quot;: true,
+  &quot;next_cursor&quot;: &quot;pay_8f42c1&quot;
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/payments">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/payments</span><span class="s9-try-mode">Test mode</span></div>
+<p class="s9-try-note">No request body. Parameters go in the query string.</p>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Do not build page numbers on top of cursors. Walk forward with starting_after instead.</li><li>For a full export, filter by created range and page through it, or use the dashboard CSV export.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="rate-limits" hidden>
+<p class="s9-crumb">API reference / Core</p><h2>Rate limits</h2><p class="s9-lede">Test mode allows 100 requests per second and live mode 1,000 requests per second per account, with short bursts allowed above that. Every response carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. A 429 includes Retry-After in seconds.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/balance</td><td>Any endpoint counts toward the limit</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">X-RateLimit-Limit</td><td>header</td><td>response</td><td>Requests per second allowed in this mode</td></tr><tr><td class="mono">X-RateLimit-Remaining</td><td>header</td><td>response</td><td>Requests left in the current second</td></tr><tr><td class="mono">Retry-After</td><td>header</td><td>on 429</td><td>Seconds to wait before retrying</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/balance \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/balance&quot;, {});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/balance&quot;, {})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;object&quot;: &quot;balance&quot;,
+  &quot;available&quot;: [
+    {
+      &quot;amount&quot;: 361158,
+      &quot;currency&quot;: &quot;cad&quot;
+    }
+  ],
+  &quot;pending&quot;: [
+    {
+      &quot;amount&quot;: 41266,
+      &quot;currency&quot;: &quot;cad&quot;
+    }
+  ],
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/balance">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/balance</span><span class="s9-try-mode">Test mode</span></div>
+<p class="s9-try-note">No request body. Parameters go in the query string.</p>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Back off exponentially on 429 and 500, and reuse the same idempotency key on POST retries.</li><li>Need more in live mode? Limits can be raised per account from the Developer Console.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="payments" hidden>
+<p class="s9-crumb">API reference / Accept payments</p><h2>Payments</h2><p class="s9-lede">Create and confirm a payment in one call, or authorize now and capture later. Cards, Interac debit, Apple Pay, Google Pay and RenPay are all payment methods on the same object. Processing and PCI compliance are handled by licensed, certified partners, so card numbers never touch your servers. Alfie reconciles every payment and sets tax aside.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payments</td><td>Create and confirm a payment</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payments/:id</td><td>Retrieve a payment</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payments</td><td>List payments</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payments/:id/capture</td><td>Capture an authorized payment</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payments/:id/refunds</td><td>Refund all or part of a payment</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">amount</td><td>integer</td><td>required</td><td>Amount in cents</td></tr><tr><td class="mono">currency</td><td>string</td><td>required</td><td>cad or usd</td></tr><tr><td class="mono">payment_method</td><td>string</td><td>required</td><td>pm_ id, or renpay_qr for a RenPay QR code</td></tr><tr><td class="mono">capture_method</td><td>string</td><td>optional</td><td>automatic (default) or manual to authorize first</td></tr><tr><td class="mono">customer</td><td>string</td><td>optional</td><td>cus_ id to attach the payment to a customer</td></tr><tr><td class="mono">description</td><td>string</td><td>optional</td><td>Shown on receipts and in the dashboard</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payments \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;amount&quot;:4850,&quot;currency&quot;:&quot;cad&quot;,&quot;payment_method&quot;:&quot;pm_card_visa&quot;,&quot;customer&quot;:&quot;cus_7h2k9&quot;,&quot;description&quot;:&quot;Order 1043&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/payments&quot;, {&quot;amount&quot;: 4850, &quot;currency&quot;: &quot;cad&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;, &quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;description&quot;: &quot;Order 1043&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/payments&quot;, {&quot;amount&quot;: 4850, &quot;currency&quot;: &quot;cad&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;, &quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;description&quot;: &quot;Order 1043&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;pay_8f42c1&quot;,
+  &quot;object&quot;: &quot;payment&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;amount&quot;: 4850,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;fee&quot;: 131,
+  &quot;net&quot;: 4719,
+  &quot;payment_method&quot;: {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;brand&quot;: &quot;visa&quot;,
+    &quot;last4&quot;: &quot;4242&quot;
+  },
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/payments">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/payments</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-payments">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-payments" rows="6" spellcheck="false">{
+  &quot;amount&quot;: 4850,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;payment_method&quot;: &quot;pm_card_visa&quot;,
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;description&quot;: &quot;Order 1043&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>RenPay QR payments settle instantly at a flat 1.5% with no per-sale fee.</li><li>Refunds return to the original payment method. A refunded payment can never be re-captured.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="checkout-sessions" hidden>
+<p class="s9-crumb">API reference / Accept payments</p><h2>Checkout Sessions</h2><p class="s9-lede">Omni Checkout is a hosted payment page for your website or app. Create a session with line items, redirect the customer, and Omni handles cards, wallets, RenPay, tax display and receipts. You never handle card data, and Alfie reconciles the session against your orders automatically.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/checkout/sessions</td><td>Create a checkout session</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/checkout/sessions/:id</td><td>Retrieve a session and its payment</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/checkout/sessions/:id/expire</td><td>Expire an open session</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">line_items</td><td>array</td><td>required</td><td>Items with name, amount in cents and quantity</td></tr><tr><td class="mono">success_url</td><td>string</td><td>required</td><td>Where the customer lands after paying</td></tr><tr><td class="mono">cancel_url</td><td>string</td><td>required</td><td>Where the customer lands if they back out</td></tr><tr><td class="mono">customer_email</td><td>string</td><td>optional</td><td>Prefills the receipt email</td></tr><tr><td class="mono">expires_in</td><td>integer</td><td>optional</td><td>Seconds until the session expires. Default 86400</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/checkout/sessions \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;line_items&quot;:[{&quot;name&quot;:&quot;Growth plan&quot;,&quot;amount&quot;:14900,&quot;quantity&quot;:1}],&quot;success_url&quot;:&quot;https://example.com/welcome&quot;,&quot;cancel_url&quot;:&quot;https://example.com/pricing&quot;,&quot;customer_email&quot;:&quot;sana@fernway.example&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/checkout/sessions&quot;, {&quot;line_items&quot;: [{&quot;name&quot;: &quot;Growth plan&quot;, &quot;amount&quot;: 14900, &quot;quantity&quot;: 1}], &quot;success_url&quot;: &quot;https://example.com/welcome&quot;, &quot;cancel_url&quot;: &quot;https://example.com/pricing&quot;, &quot;customer_email&quot;: &quot;sana@fernway.example&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/checkout/sessions&quot;, {&quot;line_items&quot;: [{&quot;name&quot;: &quot;Growth plan&quot;, &quot;amount&quot;: 14900, &quot;quantity&quot;: 1}], &quot;success_url&quot;: &quot;https://example.com/welcome&quot;, &quot;cancel_url&quot;: &quot;https://example.com/pricing&quot;, &quot;customer_email&quot;: &quot;sana@fernway.example&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;cs_3m8x1&quot;,
+  &quot;object&quot;: &quot;checkout_session&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;url&quot;: &quot;https://checkout.omni.example/cs_3m8x1&quot;,
+  &quot;amount_total&quot;: 14900,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/checkout/sessions">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/checkout/sessions</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-checkout-sessions">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-checkout-sessions" rows="6" spellcheck="false">{
+  &quot;line_items&quot;: [
+    {
+      &quot;name&quot;: &quot;Growth plan&quot;,
+      &quot;amount&quot;: 14900,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;success_url&quot;: &quot;https://example.com/welcome&quot;,
+  &quot;cancel_url&quot;: &quot;https://example.com/pricing&quot;,
+  &quot;customer_email&quot;: &quot;sana@fernway.example&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Confirm fulfilment from the checkout.session.completed webhook, not from the success page alone.</li><li>Sessions expire on their own. Expired sessions cannot be paid.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="payment-links" hidden>
+<p class="s9-crumb">API reference / Accept payments</p><h2>Payment Links</h2><p class="s9-lede">Create a shareable link for a fixed amount or a product, then send it by text, email or QR code. The customer pays on a hosted Omni page with card, wallet or RenPay. Links can be single-use, reusable or set to expire, which makes them ideal for invoices, deposits and phone orders without keying in a card.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payment_links</td><td>Create a payment link</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payment_links/:id</td><td>Retrieve a link and its payments</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/payment_links/:id/deactivate</td><td>Deactivate a link</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">amount</td><td>integer</td><td>required</td><td>Amount in cents, or use line_items for several items</td></tr><tr><td class="mono">name</td><td>string</td><td>required</td><td>What the customer sees on the payment page</td></tr><tr><td class="mono">single_use</td><td>boolean</td><td>optional</td><td>Deactivate after the first successful payment</td></tr><tr><td class="mono">expires_at</td><td>integer</td><td>optional</td><td>Unix timestamp when the link stops working</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payment_links \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;amount&quot;:25000,&quot;name&quot;:&quot;Catering deposit&quot;,&quot;single_use&quot;:true}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/payment_links&quot;, {&quot;amount&quot;: 25000, &quot;name&quot;: &quot;Catering deposit&quot;, &quot;single_use&quot;: true});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/payment_links&quot;, {&quot;amount&quot;: 25000, &quot;name&quot;: &quot;Catering deposit&quot;, &quot;single_use&quot;: true})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;plink_6r4t8&quot;,
+  &quot;object&quot;: &quot;payment_link&quot;,
+  &quot;url&quot;: &quot;https://pay.omni.example/plink_6r4t8&quot;,
+  &quot;active&quot;: true,
+  &quot;amount&quot;: 25000,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/payment_links">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/payment_links</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-payment-links">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-payment-links" rows="6" spellcheck="false">{
+  &quot;amount&quot;: 25000,
+  &quot;name&quot;: &quot;Catering deposit&quot;,
+  &quot;single_use&quot;: true
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>A deactivated link shows a friendly closed page. It never charges anyone.</li><li>Payment link payments appear in the dashboard and payouts like any other sale.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="customers" hidden>
+<p class="s9-crumb">API reference / Billing</p><h2>Customers</h2><p class="s9-lede">Customers hold payment methods, billing details, membership and history across in-person and online sales. A customer who pays by RenPay in store and checks out online is one record, so Alfie can recognise regulars and report new versus returning revenue accurately. The same customer record powers subscriptions and memberships.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/customers</td><td>Create a customer</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/customers/:id</td><td>Retrieve a customer</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/customers/:id</td><td>Update billing details</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/customers/:id/payment_methods</td><td>Attach a payment method</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/customers</td><td>List customers</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">email</td><td>string</td><td>required</td><td>Used for receipts, invoices and portal sign-in</td></tr><tr><td class="mono">name</td><td>string</td><td>optional</td><td>Display name</td></tr><tr><td class="mono">payment_method</td><td>string</td><td>optional</td><td>pm_ id to attach and set as default</td></tr><tr><td class="mono">invoice_settings</td><td>object</td><td>optional</td><td>Default payment method and days until due</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/customers \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;email&quot;:&quot;sana@fernway.example&quot;,&quot;name&quot;:&quot;Sana Rao&quot;,&quot;payment_method&quot;:&quot;pm_card_visa&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/customers&quot;, {&quot;email&quot;: &quot;sana@fernway.example&quot;, &quot;name&quot;: &quot;Sana Rao&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/customers&quot;, {&quot;email&quot;: &quot;sana@fernway.example&quot;, &quot;name&quot;: &quot;Sana Rao&quot;, &quot;payment_method&quot;: &quot;pm_card_visa&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;cus_7h2k9&quot;,
+  &quot;object&quot;: &quot;customer&quot;,
+  &quot;email&quot;: &quot;sana@fernway.example&quot;,
+  &quot;name&quot;: &quot;Sana Rao&quot;,
+  &quot;default_payment_method&quot;: &quot;pm_card_visa&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/customers">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/customers</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-customers">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-customers" rows="6" spellcheck="false">{
+  &quot;email&quot;: &quot;sana@fernway.example&quot;,
+  &quot;name&quot;: &quot;Sana Rao&quot;,
+  &quot;payment_method&quot;: &quot;pm_card_visa&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Customers can update their own card and details in the optional hosted customer portal, or through your own account pages using this API.</li><li>Deleting a customer cancels their subscriptions and memberships first. Omni asks you to confirm.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="subscriptions" hidden>
+<p class="s9-crumb">API reference / Billing</p><h2>Subscriptions</h2><p class="s9-lede">Subscriptions bill a customer on a plan at a set interval, with trials, proration and metered usage as API objects. Alfie retries failed payments intelligently, recovers revenue, and explains churn and expansion in plain language in the SAAS dashboard.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/subscriptions</td><td>Create a subscription</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/subscriptions/:id</td><td>Retrieve a subscription</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/subscriptions/:id</td><td>Change plan or quantity, prorated</td></tr><tr><td><span class="s9-method m-delete">DELETE</span></td><td class="mono">/v1/subscriptions/:id</td><td>Cancel at period end, or immediately</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/subscriptions/:id/pause</td><td>Pause billing</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/subscriptions/:id/resume</td><td>Resume billing</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">customer</td><td>string</td><td>required</td><td>cus_ id</td></tr><tr><td class="mono">plan</td><td>string</td><td>required</td><td>plan_ id, for example Growth at $149 a month</td></tr><tr><td class="mono">quantity</td><td>integer</td><td>optional</td><td>Seats or units. Default 1</td></tr><tr><td class="mono">trial_days</td><td>integer</td><td>optional</td><td>Free trial before the first charge</td></tr><tr><td class="mono">proration</td><td>string</td><td>optional</td><td>create_prorations (default) or none on plan changes</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/subscriptions \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;customer&quot;:&quot;cus_7h2k9&quot;,&quot;plan&quot;:&quot;plan_growth&quot;,&quot;quantity&quot;:1,&quot;trial_days&quot;:14}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/subscriptions&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;plan&quot;: &quot;plan_growth&quot;, &quot;quantity&quot;: 1, &quot;trial_days&quot;: 14});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/subscriptions&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;plan&quot;: &quot;plan_growth&quot;, &quot;quantity&quot;: 1, &quot;trial_days&quot;: 14})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;sub_2p9w4&quot;,
+  &quot;object&quot;: &quot;subscription&quot;,
+  &quot;status&quot;: &quot;trialing&quot;,
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;plan&quot;: &quot;plan_growth&quot;,
+  &quot;current_period_end&quot;: 1799875200,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/subscriptions">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/subscriptions</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-subscriptions">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-subscriptions" rows="6" spellcheck="false">{
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;plan&quot;: &quot;plan_growth&quot;,
+  &quot;quantity&quot;: 1,
+  &quot;trial_days&quot;: 14
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Failed renewals enter dunning: Alfie retries, emails the customer a portal link to fix their card, and reports recovery.</li><li>Cancelling at period end keeps access until the paid period runs out.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="memberships" hidden>
+<p class="s9-crumb">API reference / Billing</p><h2>Memberships</h2><p class="s9-lede">Memberships are the same billing engine as subscriptions, in the language of physical businesses: members, plans, freezes. Gyms, studios, clubs and subscription boxes create plans, members join at the counter, online or in the portal, and Omni charges automatically each cycle. A business with both a location and an app runs memberships and subscriptions on one account, one customer record, one payout.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/membership_plans</td><td>Create a membership plan</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/memberships</td><td>Add a member to a plan</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/memberships/:id</td><td>Retrieve a membership</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/memberships/:id/freeze</td><td>Freeze a membership</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/memberships/:id/resume</td><td>Resume a frozen membership</td></tr><tr><td><span class="s9-method m-delete">DELETE</span></td><td class="mono">/v1/memberships/:id</td><td>Cancel a membership</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">name</td><td>string</td><td>required</td><td>Plan name members see, for example All-Access</td></tr><tr><td class="mono">amount</td><td>integer</td><td>required</td><td>Plan price in cents per interval</td></tr><tr><td class="mono">interval</td><td>string</td><td>required</td><td>month or year</td></tr><tr><td class="mono">customer</td><td>string</td><td>required</td><td>cus_ id of the member</td></tr><tr><td class="mono">freeze_policy</td><td>object</td><td>optional</td><td>Max freeze days and whether freezes are self-serve in the portal</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/membership_plans \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;name&quot;:&quot;All-Access&quot;,&quot;amount&quot;:7900,&quot;interval&quot;:&quot;month&quot;,&quot;freeze_policy&quot;:{&quot;max_days&quot;:60,&quot;self_serve&quot;:true}}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/membership_plans&quot;, {&quot;name&quot;: &quot;All-Access&quot;, &quot;amount&quot;: 7900, &quot;interval&quot;: &quot;month&quot;, &quot;freeze_policy&quot;: {&quot;max_days&quot;: 60, &quot;self_serve&quot;: true}});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/membership_plans&quot;, {&quot;name&quot;: &quot;All-Access&quot;, &quot;amount&quot;: 7900, &quot;interval&quot;: &quot;month&quot;, &quot;freeze_policy&quot;: {&quot;max_days&quot;: 60, &quot;self_serve&quot;: true}})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;mplan_8k3d1&quot;,
+  &quot;object&quot;: &quot;membership_plan&quot;,
+  &quot;name&quot;: &quot;All-Access&quot;,
+  &quot;amount&quot;: 7900,
+  &quot;interval&quot;: &quot;month&quot;,
+  &quot;active_members&quot;: 128,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/membership_plans">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/membership_plans</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-memberships">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-memberships" rows="6" spellcheck="false">{
+  &quot;name&quot;: &quot;All-Access&quot;,
+  &quot;amount&quot;: 7900,
+  &quot;interval&quot;: &quot;month&quot;,
+  &quot;freeze_policy&quot;: {
+    &quot;max_days&quot;: 60,
+    &quot;self_serve&quot;: true
+  }
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Members freeze, change plan and update cards themselves in the hosted portal if you enable it. Businesses with their own pages use this API instead.</li><li>Failed membership payments get the same Alfie recovery as subscription dunning.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="invoices" hidden>
+<p class="s9-crumb">API reference / Billing</p><h2>Invoices</h2><p class="s9-lede">Invoices collect one-off or recurring amounts with line items, tax and a hosted payment page. Subscription and membership renewals create invoices automatically. Send an invoice and Omni emails it, chases it politely, and marks it paid when the money lands.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/invoices</td><td>Create a draft invoice</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/invoices/:id/send</td><td>Finalize and email the invoice</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/invoices/:id/pay</td><td>Charge the customer&#x27;s default payment method</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/invoices/:id/void</td><td>Void an open invoice</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/invoices</td><td>List invoices</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">customer</td><td>string</td><td>required</td><td>cus_ id</td></tr><tr><td class="mono">line_items</td><td>array</td><td>required</td><td>Description, amount in cents and quantity</td></tr><tr><td class="mono">days_until_due</td><td>integer</td><td>optional</td><td>Payment terms. Default 30</td></tr><tr><td class="mono">tax_rate</td><td>string</td><td>optional</td><td>Tax rate id, for example HST 13% in Ontario</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/invoices \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;customer&quot;:&quot;cus_7h2k9&quot;,&quot;line_items&quot;:[{&quot;description&quot;:&quot;Growth plan&quot;,&quot;amount&quot;:14900,&quot;quantity&quot;:1}],&quot;tax_rate&quot;:&quot;tax_hst_on&quot;,&quot;days_until_due&quot;:14}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/invoices&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;line_items&quot;: [{&quot;description&quot;: &quot;Growth plan&quot;, &quot;amount&quot;: 14900, &quot;quantity&quot;: 1}], &quot;tax_rate&quot;: &quot;tax_hst_on&quot;, &quot;days_until_due&quot;: 14});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/invoices&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;line_items&quot;: [{&quot;description&quot;: &quot;Growth plan&quot;, &quot;amount&quot;: 14900, &quot;quantity&quot;: 1}], &quot;tax_rate&quot;: &quot;tax_hst_on&quot;, &quot;days_until_due&quot;: 14})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;inv_2214&quot;,
+  &quot;object&quot;: &quot;invoice&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;subtotal&quot;: 14900,
+  &quot;tax&quot;: 1937,
+  &quot;total&quot;: 16837,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/invoices">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/invoices</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-invoices">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-invoices" rows="6" spellcheck="false">{
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;line_items&quot;: [
+    {
+      &quot;description&quot;: &quot;Growth plan&quot;,
+      &quot;amount&quot;: 14900,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;tax_rate&quot;: &quot;tax_hst_on&quot;,
+  &quot;days_until_due&quot;: 14
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Amounts are cents. Tax is calculated per line and shown separately on the invoice.</li><li>Paid invoices are immutable. Issue a credit note instead of editing one.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="usage" hidden>
+<p class="s9-crumb">API reference / Billing</p><h2>Usage</h2><p class="s9-lede">Record metered usage, API calls, tokens, seats, minutes, and Omni rates it against the customer&#x27;s plan at the end of the cycle. Usage above the included amount lands on the next invoice automatically, and Alfie flags accounts trending over their plan before the bill surprises them.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/usage</td><td>Record a usage event</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/usage</td><td>Usage summary for a customer and period</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">customer</td><td>string</td><td>required</td><td>cus_ id</td></tr><tr><td class="mono">meter</td><td>string</td><td>required</td><td>Meter name, for example api_calls or tokens</td></tr><tr><td class="mono">quantity</td><td>integer</td><td>required</td><td>Units used in this event</td></tr><tr><td class="mono">timestamp</td><td>integer</td><td>optional</td><td>When the usage happened. Defaults to now</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/usage \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;customer&quot;:&quot;cus_7h2k9&quot;,&quot;meter&quot;:&quot;api_calls&quot;,&quot;quantity&quot;:1250}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/usage&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;meter&quot;: &quot;api_calls&quot;, &quot;quantity&quot;: 1250});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/usage&quot;, {&quot;customer&quot;: &quot;cus_7h2k9&quot;, &quot;meter&quot;: &quot;api_calls&quot;, &quot;quantity&quot;: 1250})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;use_5n7b3&quot;,
+  &quot;object&quot;: &quot;usage_event&quot;,
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;meter&quot;: &quot;api_calls&quot;,
+  &quot;quantity&quot;: 1250,
+  &quot;period_total&quot;: 48210,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/usage">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/usage</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-usage">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-usage" rows="6" spellcheck="false">{
+  &quot;customer&quot;: &quot;cus_7h2k9&quot;,
+  &quot;meter&quot;: &quot;api_calls&quot;,
+  &quot;quantity&quot;: 1250
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Send usage in batches as often as you like. Events are idempotent with an Idempotency-Key.</li><li>Late events inside the current period still rate correctly. Closed periods never change.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="payouts" hidden>
+<p class="s9-crumb">API reference / Money</p><h2>Payouts</h2><p class="s9-lede">Sales settle to your linked bank account on a next-day schedule, with RenPay QR sales available instantly. Every payout is itemised: gross sales, refunds, discounts and fees, so the amount that lands matches the dashboard bridge to the cent. No Renda account is assumed. Alfie reserves HST and flags any payout that will not cover upcoming bills.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payouts</td><td>List payouts</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/payouts/:id</td><td>Retrieve a payout with its breakdown</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/balance</td><td>Available and pending balance</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">status</td><td>string</td><td>optional</td><td>Filter: pending, in_transit, paid or failed</td></tr><tr><td class="mono">arrival_date[gte]</td><td>integer</td><td>optional</td><td>Payouts arriving at or after this timestamp</td></tr><tr><td class="mono">limit</td><td>integer</td><td>optional</td><td>Page size, 1 to 100</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/payouts \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/payouts&quot;, {});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/payouts&quot;, {})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;po_4d6f2&quot;,
+  &quot;object&quot;: &quot;payout&quot;,
+  &quot;status&quot;: &quot;paid&quot;,
+  &quot;amount&quot;: 361158,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;arrival_date&quot;: 1798752000,
+  &quot;breakdown&quot;: {
+    &quot;gross&quot;: 384216,
+    &quot;refunds&quot;: -9650,
+    &quot;discounts&quot;: -6840,
+    &quot;fees&quot;: -6568
+  },
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/payouts">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/payouts</span><span class="s9-try-mode">Test mode</span></div>
+<p class="s9-try-note">No request body. Parameters go in the query string.</p>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>A Renda Business account can be linked as the payout account instead of another bank. It is an option, never a requirement.</li><li>Failed payouts retry automatically and Alfie explains why in the dashboard.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="disputes" hidden>
+<p class="s9-crumb">API reference / Money</p><h2>Disputes</h2><p class="s9-lede">When a cardholder asks their bank to reverse a payment, the funds are pulled back and a deadline starts, usually 7 to 21 days. Omni puts the dispute in your exceptions strip and Alfie assembles the evidence: receipt, payment record, fulfilment log, customer history and your policy. You review and submit in one tap, or through this API.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/disputes</td><td>List disputes</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/disputes/:id</td><td>Retrieve a dispute and its deadline</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/disputes/:id/evidence</td><td>Submit evidence</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/disputes/:id/accept</td><td>Accept the dispute and close it</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">status</td><td>string</td><td>optional</td><td>Filter: needs_response, under_review, won or lost</td></tr><tr><td class="mono">evidence</td><td>object</td><td>optional</td><td>Receipt, fulfilment log and policy text or file ids</td></tr><tr><td class="mono">submit</td><td>boolean</td><td>optional</td><td>Submit immediately, or save as draft to review</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/disputes \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;evidence&quot;:{&quot;receipt&quot;:&quot;file_9a1&quot;,&quot;fulfilment_log&quot;:&quot;Picked up Dec 28, 9:41 am, order 1043&quot;,&quot;policy&quot;:&quot;Refunds within 14 days with receipt&quot;},&quot;submit&quot;:true}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/disputes&quot;, {&quot;evidence&quot;: {&quot;receipt&quot;: &quot;file_9a1&quot;, &quot;fulfilment_log&quot;: &quot;Picked up Dec 28, 9:41 am, order 1043&quot;, &quot;policy&quot;: &quot;Refunds within 14 days with receipt&quot;}, &quot;submit&quot;: true});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/disputes&quot;, {&quot;evidence&quot;: {&quot;receipt&quot;: &quot;file_9a1&quot;, &quot;fulfilment_log&quot;: &quot;Picked up Dec 28, 9:41 am, order 1043&quot;, &quot;policy&quot;: &quot;Refunds within 14 days with receipt&quot;}, &quot;submit&quot;: true})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;dp_7c2e9&quot;,
+  &quot;object&quot;: &quot;dispute&quot;,
+  &quot;status&quot;: &quot;under_review&quot;,
+  &quot;amount&quot;: 8620,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;reason&quot;: &quot;product_not_received&quot;,
+  &quot;evidence_due_by&quot;: 1799270400,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/disputes">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/disputes</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-disputes">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-disputes" rows="6" spellcheck="false">{
+  &quot;evidence&quot;: {
+    &quot;receipt&quot;: &quot;file_9a1&quot;,
+    &quot;fulfilment_log&quot;: &quot;Picked up Dec 28, 9:41 am, order 1043&quot;,
+    &quot;policy&quot;: &quot;Refunds within 14 days with receipt&quot;
+  },
+  &quot;submit&quot;: true
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Evidence deadlines are hard. Alfie warns you well before one is close.</li><li>Accepting a dispute closes it and the funds stay with the cardholder.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="webhooks" hidden>
+<p class="s9-crumb">API reference / Build</p><h2>Webhooks</h2><p class="s9-lede">Webhooks notify your server when payments complete, subscriptions change, memberships freeze, payouts land and disputes open. Every delivery is signed with your endpoint secret. Verify the signature, respond 200 quickly, and process asynchronously. Failed deliveries retry for 72 hours with backoff, and Alfie flags endpoints that keep failing.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/webhook_endpoints</td><td>Create an endpoint</td></tr><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/webhook_endpoints</td><td>List endpoints</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/webhook_endpoints/:id/test</td><td>Send a test event</td></tr><tr><td><span class="s9-method m-delete">DELETE</span></td><td class="mono">/v1/webhook_endpoints/:id</td><td>Delete an endpoint</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">url</td><td>string</td><td>required</td><td>HTTPS URL that receives events</td></tr><tr><td class="mono">events</td><td>array</td><td>required</td><td>Event types, for example payment.completed, payout.paid, dispute.opened</td></tr><tr><td class="mono">description</td><td>string</td><td>optional</td><td>Label shown in the Developer Console</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/webhook_endpoints \
+  -X POST \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;url&quot;:&quot;https://example.com/omni/webhooks&quot;,&quot;events&quot;:[&quot;payment.completed&quot;,&quot;payout.paid&quot;,&quot;dispute.opened&quot;]}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;POST&quot;, &quot;/v1/webhook_endpoints&quot;, {&quot;url&quot;: &quot;https://example.com/omni/webhooks&quot;, &quot;events&quot;: [&quot;payment.completed&quot;, &quot;payout.paid&quot;, &quot;dispute.opened&quot;]});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;POST&quot;, &quot;/v1/webhook_endpoints&quot;, {&quot;url&quot;: &quot;https://example.com/omni/webhooks&quot;, &quot;events&quot;: [&quot;payment.completed&quot;, &quot;payout.paid&quot;, &quot;dispute.opened&quot;]})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;we_1x5m7&quot;,
+  &quot;object&quot;: &quot;webhook_endpoint&quot;,
+  &quot;url&quot;: &quot;https://example.com/omni/webhooks&quot;,
+  &quot;events&quot;: [
+    &quot;payment.completed&quot;,
+    &quot;payout.paid&quot;,
+    &quot;dispute.opened&quot;
+  ],
+  &quot;secret_prefix&quot;: &quot;whsec_&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="POST" data-path="/v1/webhook_endpoints">
+<div class="s9-try-head"><span class="s9-method m-post">POST</span><span class="mono s9-try-path">https://api.omni.example/v1/webhook_endpoints</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-webhooks">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-webhooks" rows="6" spellcheck="false">{
+  &quot;url&quot;: &quot;https://example.com/omni/webhooks&quot;,
+  &quot;events&quot;: [
+    &quot;payment.completed&quot;,
+    &quot;payout.paid&quot;,
+    &quot;dispute.opened&quot;
+  ]
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Verify the Omni-Signature header with your endpoint secret before trusting a delivery.</li><li>Events can arrive out of order. Use the object status and created time, not arrival order.</li></ul>
+</article>
+<article class="s9-panel" data-s9-panel="terminals" hidden>
+<p class="s9-crumb">API reference / Build</p><h2>Terminals</h2><p class="s9-lede">Omni terminals, registers, stands and readers are certified devices running Omni software, one POS app that adapts to each device. Pair a device to a location, push an amount to it from your POS, and the customer taps, inserts or scans RenPay QR on the customer screen. Offline mode keeps selling when the connection drops and settles when it returns.</p>
+<h3>Endpoints</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><span class="s9-method m-get">GET</span></td><td class="mono">/v1/terminals</td><td>List devices and their status</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/terminals/:id/pair</td><td>Pair a device to a location</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/terminals/:id/payments</td><td>Push a payment to a device</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/renpay/qr_codes</td><td>Create a RenPay QR code for the counter</td></tr><tr><td><span class="s9-method m-post">POST</span></td><td class="mono">/v1/renpay/qr_codes/:id/cancel</td><td>Cancel an unpaid QR code</td></tr></tbody></table></div>
+<h3>Parameters</h3><div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead><tbody><tr><td class="mono">amount</td><td>integer</td><td>required</td><td>Amount in cents to collect on the device</td></tr><tr><td class="mono">location</td><td>string</td><td>required</td><td>loc_ id the device is paired to</td></tr><tr><td class="mono">payment_method_types</td><td>array</td><td>optional</td><td>card, interac and renpay_qr. Default all three</td></tr><tr><td class="mono">description</td><td>string</td><td>optional</td><td>Shown on the customer screen and receipt</td></tr></tbody></table></div>
+<h3>Example request</h3><div class="s9-code-card"><div class="s9-code-head"><div class="s9-tabs" role="tablist" aria-label="Code language"><button class="s9-tab active" data-s9-tab="curl">curl</button><button class="s9-tab" data-s9-tab="node">node</button><button class="s9-tab" data-s9-tab="python">python</button></div><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="curl"><code>curl https://api.omni.example/v1/terminals \
+  -X GET \
+  -H &quot;Authorization: Bearer $OMNI_SECRET_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;amount&quot;:1840,&quot;payment_method_types&quot;:[&quot;card&quot;,&quot;interac&quot;,&quot;renpay_qr&quot;],&quot;description&quot;:&quot;Maple and Main, order 1043&quot;}&#x27;</code></pre><pre class="s9-code" data-s9-code="node" hidden><code>import Omni from &quot;@omni/node&quot;;
+const omni = new Omni(process.env.OMNI_SECRET_KEY);
+
+const result = await omni.request(&quot;GET&quot;, &quot;/v1/terminals&quot;, {&quot;amount&quot;: 1840, &quot;payment_method_types&quot;: [&quot;card&quot;, &quot;interac&quot;, &quot;renpay_qr&quot;], &quot;description&quot;: &quot;Maple and Main, order 1043&quot;});
+console.log(result.id, result.status);</code></pre><pre class="s9-code" data-s9-code="python" hidden><code>import os, omni
+omni.api_key = os.environ[&quot;OMNI_SECRET_KEY&quot;]
+
+result = omni.request(&quot;GET&quot;, &quot;/v1/terminals&quot;, {&quot;amount&quot;: 1840, &quot;payment_method_types&quot;: [&quot;card&quot;, &quot;interac&quot;, &quot;renpay_qr&quot;], &quot;description&quot;: &quot;Maple and Main, order 1043&quot;})
+print(result.id, result.status)</code></pre></div>
+<h3>Example response</h3><div class="s9-code-card"><div class="s9-code-head"><span class="s9-resp-label">200 OK · JSON</span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code" data-s9-code="json"><code>{
+  &quot;id&quot;: &quot;pay_9t3r6&quot;,
+  &quot;object&quot;: &quot;payment&quot;,
+  &quot;status&quot;: &quot;requires_payment_method&quot;,
+  &quot;amount&quot;: 1840,
+  &quot;currency&quot;: &quot;cad&quot;,
+  &quot;terminal&quot;: &quot;term_register_1&quot;,
+  &quot;livemode&quot;: false
+}</code></pre></div>
+<h3>Try it</h3><div class="s9-try" data-s9-try data-method="GET" data-path="/v1/terminals">
+<div class="s9-try-head"><span class="s9-method m-get">GET</span><span class="mono s9-try-path">https://api.omni.example/v1/terminals</span><span class="s9-try-mode">Test mode</span></div>
+<label class="s9-try-label" for="s9-try-body-terminals">Request body, JSON</label><textarea class="s9-try-body" id="s9-try-body-terminals" rows="6" spellcheck="false">{
+  &quot;amount&quot;: 1840,
+  &quot;payment_method_types&quot;: [
+    &quot;card&quot;,
+    &quot;interac&quot;,
+    &quot;renpay_qr&quot;
+  ],
+  &quot;description&quot;: &quot;Maple and Main, order 1043&quot;
+}</textarea>
+<div class="s9-try-actions"><button class="btn btn-dark btn-sm" data-s9-send>Send test request</button><span class="s9-try-hint">Simulated response. No real money moves, no key needed.</span></div>
+<div class="s9-try-out" data-s9-out hidden><div class="s9-code-head"><span class="s9-resp-label" data-s9-out-label></span><button class="s9-copy" data-s9-copy>Copy</button></div><pre class="s9-code"><code data-s9-out-code></code></pre></div>
+</div>
+<h3>Good to know</h3><ul class="check-list"><li>Terminal payments are ordinary payment objects. They reconcile, refund and pay out the same way.</li><li>RenPay QR at the counter settles instantly at 1.5% flat, no per-sale fee.</li></ul>
+</article>
+    </section>
+  </div>
+  <footer class="s9-footer">
+    <span>© <span class="copyright-year">2026</span> Omni Payment Solution · A subsidiary of Renda Financial Technologies, Inc.</span>
+    <span>Payments processed by licensed partners. PCI compliance handled by certified processors.</span>
+  </footer>
+</main>
+<script src="assets/app.js?v=82"></script>
+</body>
+</html>
