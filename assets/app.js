@@ -1699,13 +1699,13 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
     root.innerHTML=`<div class="s5-modal-backdrop" data-s5-close></div>
       <div class="s5-modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
         <div class="s5-modal-head"><div><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div>
-        <button type="button" class="s5-icon-btn" data-s5-close aria-label="Close">×</button></div>
+        <button type="button" class="rail-btn" data-s5-close aria-label="Close">Close ×</button></div>
         <div class="s5-modal-body">${bodyHtml}</div>
         ${actions?`<div class="s5-modal-actions">${actions}</div>`:""}
       </div>`;
     root.hidden=false;
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
-    const first=$5("input,select,textarea,button:not(.s5-icon-btn)",root);
+    const first=$5("input,select,textarea,button:not([data-s5-close])",root);
     if(first) first.focus();
     return root;
   }
@@ -1718,8 +1718,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   });
   function confirmModal(title,body,confirmLabel,onConfirm,danger){
     const root=openModal(title,"",`<p class="s5-modal-copy">${esc(body)}</p>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn ${danger?"btn-dark":"btn-dark"} btn-sm" id="s5-confirm">${esc(confirmLabel)}</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn ${danger?"btn-dark":"btn-dark"}" id="s5-confirm">${esc(confirmLabel)}</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-confirm",root).addEventListener("click",()=>{closeModal();onConfirm();});
   }
@@ -1787,7 +1787,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <td>${esc(p.name)}${s.qty>1?" × "+s.qty:""}</td>
       <td><span class="status ${statusCls(s.status)}">${esc(s.status)}</span></td>
       <td>${esc(s.next)}</td><td class="r">${fmt(s.mrr)}</td>
-      ${actions?`<td class="r"><button type="button" class="chip-btn ghost" data-s5-sub="${s.id}">Manage</button></td>`:""}
+      ${actions?`<td class="r"><button type="button" class="s5-row-btn" data-s5-sub="${s.id}">Manage</button></td>`:""}
     </tr>`;
   }
   function renderOverview(){
@@ -1816,7 +1816,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <small>${esc(cs.reason)}. ${esc(cs.alfie)}</small></p>
       <div class="fc-actions">${done?`<span class="fc-done">Recovered ✓</span>`:
         cs.status==="Scheduled"?`<span class="fc-done">Retry set for ${esc(cs.next)} ✓</span>
-        <button type="button" class="chip-btn ghost" data-s5-case="${cs.id}">Details</button>`:
+        <button type="button" class="s5-row-btn" data-s5-case="${cs.id}">Details</button>`:
         `<button type="button" class="chip-btn grad" data-s5-approve="${cs.id}">${esc(cs.action)}</button>`}
       </div></div>`;
   }
@@ -1848,7 +1848,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <td><button type="button" class="s5-link-btn" data-s5-invoice="${i.id}">${i.id}</button><small class="s5-sub-note">${esc(i.desc)}</small></td>
       <td>${esc(cust(i.customer).name)}</td><td><span class="status ${statusCls(i.status)}">${esc(i.status)}</span></td>
       <td>${esc(i.due)}</td><td class="r">${fmt2(i.amount)}</td>
-      <td class="r"><button type="button" class="chip-btn ghost" data-s5-invoice="${i.id}">Open</button></td></tr>`).join("")
+      <td class="r"><button type="button" class="s5-row-btn" data-s5-invoice="${i.id}">Open</button></td></tr>`).join("")
       :`<tr><td colspan="6">${emptyRow("No invoices match that search.")}</td></tr>`;
   }
   function renderCustomers(){
@@ -1859,7 +1859,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <div class="payout-row s5-cust-row"><p class="s5-cust-main"><button type="button" class="s5-link-btn" data-s5-customer="${c.id}">${esc(c.name)}</button>
       <small>${esc(plan(c.plan).name)} · ${fmt(c.mrr)} MRR · ${esc(c.email)}</small></p>
       <span class="s5-cust-status"><span class="status ${statusCls(c.status)}">${esc(c.status)}</span></span>
-      <span class="s5-cust-actions"><button type="button" class="chip-btn ghost" data-s5-send-portal="${c.id}">Send portal link</button><button type="button" class="chip-btn ghost" data-s5-customer="${c.id}">Open</button></span></div>`).join("")
+      <span class="s5-cust-actions"><button type="button" class="s5-row-btn" data-s5-send-portal="${c.id}">Send portal link</button><button type="button" class="s5-row-btn" data-s5-customer="${c.id}">Open</button></span></div>`).join("")
       :emptyRow("No customers match that search.");
   }
   function renderDunning(){
@@ -1873,7 +1873,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <span class="status ${statusCls(cs.status)}">${esc(cs.status)}</span>
       <div class="fc-actions">${cs.status==="Recovered"?`<span class="fc-done">Recovered ✓</span>`:
         `<button type="button" class="chip-btn grad" data-s5-retry="${cs.id}">Retry now</button>
-         <button type="button" class="chip-btn ghost" data-s5-case="${cs.id}">Details</button>`}</div></div>`).join("")
+         <button type="button" class="s5-row-btn" data-s5-case="${cs.id}">Details</button>`}</div></div>`).join("")
       :emptyRow("No dunning cases match that search.");
     const open=state.cases.filter(c=>c.status!=="Recovered");
     const set=(id,v)=>{const e=$5("#"+id);if(e)e.textContent=v;};
@@ -1892,9 +1892,9 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         <p class="s5-plan-price">${fmt(p.price)}<small>/${esc(p.interval)}</small></p>
         <p>${esc(p.features)}</p><small>${p.subs.toLocaleString()} subscribers</small>
         <div class="s5-card-actions">
-          <button type="button" class="chip-btn ghost" data-s5-edit-plan="${p.id}">Edit plan</button>
-          ${p.status==="Active"?`<button type="button" class="chip-btn ghost" data-s5-archive-plan="${p.id}">Archive</button>`
-            :`<button type="button" class="chip-btn ghost" data-s5-restore-plan="${p.id}">Restore</button>`}
+          <button type="button" class="s5-row-btn" data-s5-edit-plan="${p.id}">Edit plan</button>
+          ${p.status==="Active"?`<button type="button" class="s5-row-btn" data-s5-archive-plan="${p.id}">Archive</button>`
+            :`<button type="button" class="s5-row-btn" data-s5-restore-plan="${p.id}">Restore</button>`}
         </div></article>`).join("")
       :emptyRow("No plans match that search.");
   }
@@ -2032,8 +2032,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         </div>
         ${field("Features",`<textarea name="features" rows="3" placeholder="Metered API included, usage alerts, email support">${p?esc(p.features):""}</textarea>`,"s5-plan-feat-err")}
       </form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-plan-save">${isNew?"Create plan":"Save plan"}</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark" id="s5-plan-save">${isNew?"Create plan":"Save plan"}</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-plan-save",root).addEventListener("click",()=>{
       const f=$5("#s5-plan-form",root);
@@ -2074,8 +2074,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         ${field("Quantity",`<input name="qty" type="number" min="1" max="999" value="1">`,"s5-sub-qty-err")}
         ${field("Trial days",`<input name="trial" type="number" min="0" max="90" value="0">`,"s5-sub-trial-err")}
         </div></form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-sub-save">Create subscription</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark" id="s5-sub-save">Create subscription</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-sub-save",root).addEventListener("click",()=>{
       const f=$5("#s5-sub-form",root);
@@ -2108,10 +2108,10 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         ${field("Change plan",`<select name="plan">${planOptions(s.plan)}</select>`)}
         ${field("Quantity",`<input name="qty" type="number" min="1" max="999" value="${s.qty}">`,"s5-subedit-qty-err")}
       </form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-cancel">Cancel subscription</button>
-       ${s.status==="Paused"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-resume">Resume</button>`
-         :s.status!=="Cancelled"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-sub-pause">Pause</button>`:""}
-       <button type="button" class="btn btn-dark btn-sm" id="s5-sub-apply">Save changes</button>`);
+      `<button type="button" class="btn btn-ghost-dark" id="s5-sub-cancel">Cancel subscription</button>
+       ${s.status==="Paused"?`<button type="button" class="btn btn-ghost-dark" id="s5-sub-resume">Resume</button>`
+         :s.status!=="Cancelled"?`<button type="button" class="btn btn-ghost-dark" id="s5-sub-pause">Pause</button>`:""}
+       <button type="button" class="btn btn-dark" id="s5-sub-apply">Save changes</button>`);
     const applyBtn=$5("#s5-sub-apply",root);
     if(applyBtn) applyBtn.addEventListener("click",()=>{
       const f=$5("#s5-sub-edit",root),qty=Number(f.qty.value);
@@ -2158,8 +2158,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         ${field("Billing email",`<input name="email" type="email" value="${c?esc(c.email):""}" placeholder="billing@acme.example" autocomplete="off">`,"s5-cust-email-err")}
         ${field("Plan",`<select name="plan">${planOptions(c?c.plan:"pro")}</select>`)}
       </form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-cust-save">${isNew?"Add customer":"Save customer"}</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark" id="s5-cust-save">${isNew?"Add customer":"Save customer"}</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-cust-save",root).addEventListener("click",()=>{
       const f=$5("#s5-cust-form",root);
@@ -2198,9 +2198,9 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       ${subs.length?subs.map(s=>`<div class="payout-row"><p><strong>${esc(plan(s.plan).name)}</strong><small>${esc(s.status)} · next ${esc(s.next)}</small></p><strong>${fmt(s.mrr)}/mo</strong></div>`).join(""):`<p class="s5-modal-copy">No subscriptions yet.</p>`}
       <h4 class="s5-modal-h">Invoices</h4>
       ${invs.length?invs.map(i=>`<div class="payout-row"><p><strong>${i.id}</strong><small>${esc(i.desc)}</small></p><span class="status ${statusCls(i.status)}">${esc(i.status)}</span></div>`).join(""):`<p class="s5-modal-copy">No invoices yet.</p>`}`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-cust-edit">Edit customer</button>
+      `<button type="button" class="btn btn-ghost-dark" id="s5-cust-edit">Edit customer</button>
        <button type="button" class="btn btn-ghost-dark btn-sm" data-s5-send-portal="${c.id}">Send portal link</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-pm-save">Update payment method</button>`);
+       <button type="button" class="btn btn-dark" id="s5-pm-save">Update payment method</button>`);
     $5("#s5-cust-edit",root).addEventListener("click",()=>customerForm(c));
     $5("#s5-pm-save",root).addEventListener("click",()=>{
       const f=$5("#s5-pm-form",root),last4=f.last4.value.trim();
@@ -2224,8 +2224,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         ${field("Amount (CAD)",`<input name="amount" type="number" min="1" step="0.01" placeholder="500">`,"s5-inv-amt-err")}
         ${field("Due",`<select name="due"><option>On receipt</option><option>Net 14</option><option>Net 30</option></select>`)}
         </div></form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-inv-save">Create and send</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark" id="s5-inv-save">Create and send</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-inv-save",root).addEventListener("click",()=>{
       const f=$5("#s5-inv-form",root);
@@ -2262,10 +2262,10 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         <div class="total"><span>Total due</span><strong>${fmt2(total)}</strong></div>
       </div>
       <p class="s5-modal-copy">Payment method on file: ${esc(c.method)}. Alfie watches this invoice and starts recovery automatically if a payment fails.</p>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-download">Download</button>
-       ${i.status==="Scheduled"||i.status==="Sent"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-send">Send now</button>`:""}
-       ${i.status!=="Paid"&&i.status!=="Void"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-inv-void">Void</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-inv-paid">Mark paid</button>`:""}`);
+      `<button type="button" class="btn btn-ghost-dark" id="s5-inv-download">Download</button>
+       ${i.status==="Scheduled"||i.status==="Sent"?`<button type="button" class="btn btn-ghost-dark" id="s5-inv-send">Send now</button>`:""}
+       ${i.status!=="Paid"&&i.status!=="Void"?`<button type="button" class="btn btn-ghost-dark" id="s5-inv-void">Void</button>
+       <button type="button" class="btn btn-dark" id="s5-inv-paid">Mark paid</button>`:""}`);
     $5("#s5-inv-download",root).addEventListener("click",()=>{
       download(i.id+".txt","Loopwork AI invoice "+i.id+"\nCustomer: "+c.name+"\n"+i.desc+"\nSubtotal: "+fmt2(i.amount)+"\nHST 13%: "+fmt2(tax)+"\nTotal: "+fmt2(total)+"\nStatus: "+i.status+"\nDue: "+i.due+"\n");
       toast(i.id+" downloaded.");
@@ -2305,8 +2305,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         ${field("Metric",`<select name="metric"><option>API calls</option><option>AI tokens</option><option>Seats</option></select>`)}
         ${field("Quantity",`<input name="qty" type="number" min="1" step="1" placeholder="50000">`,"s5-usage-qty-err")}
       </form>`,
-      `<button type="button" class="btn btn-ghost-dark btn-sm" data-s5-close>Cancel</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-usage-save">Record event</button>`);
+      `<button type="button" class="btn btn-ghost-dark" data-s5-close>Cancel</button>
+       <button type="button" class="btn btn-dark" id="s5-usage-save">Record event</button>`);
     $$5("[data-s5-close]",root).forEach(el=>el.addEventListener("click",closeModal));
     $5("#s5-usage-save",root).addEventListener("click",()=>{
       const f=$5("#s5-usage-form",root),qty=Number(f.qty.value);
@@ -2341,8 +2341,8 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       <form id="s5-case-form" class="s5-form">
         ${field("Schedule retry",`<select name="when"><option>Tomorrow morning</option><option>Payday, Nov 28</option><option>Dec 1, with the invoice run</option></select>`)}
       </form>`,
-      `${cs.status!=="Recovered"?`<button type="button" class="btn btn-ghost-dark btn-sm" id="s5-case-schedule">Schedule retry</button>
-       <button type="button" class="btn btn-dark btn-sm" id="s5-case-retry">Retry now</button>`
+      `${cs.status!=="Recovered"?`<button type="button" class="btn btn-ghost-dark" id="s5-case-schedule">Schedule retry</button>
+       <button type="button" class="btn btn-dark" id="s5-case-retry">Retry now</button>`
        :`<span class="fc-done">Recovered ✓</span>`}`);
     const retry=$5("#s5-case-retry",root);
     if(retry) retry.addEventListener("click",()=>{closeModal();approveCase(cs.id,true);});

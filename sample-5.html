@@ -10,12 +10,12 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=79">
+<link rel="stylesheet" href="assets/style.css?v=80">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
      letters set tight so they touch and flow into each other, in the brand gradient. */
-  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:linear-gradient(92deg,#767E88,#C6CCD3 30%,#5F6771 55%,#B7BFC8 78%,#4E565F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
   .omni-wordmark.sm{font-size:25px}
   .omni-wordmark.lg{font-size:47px}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
@@ -166,7 +166,7 @@
                 <label class="s5-field"><span>Business name</span><input id="s5-portal-name" type="text" value="Loopwork AI" maxlength="40" autocomplete="off"><small class="s5-error" id="s5-portal-name-err" hidden></small></label>
                 <label class="s5-field"><span>Logo text</span><input id="s5-portal-logo" type="text" value="L" maxlength="3" autocomplete="off"><small class="s5-error" id="s5-portal-logo-err" hidden></small></label>
               </div>
-              <label class="s5-field"><span>Accent</span><select id="s5-portal-accent"><option value="silver">Silver</option><option value="charcoal">Charcoal</option><option value="slate">Slate blue</option></select></label>
+              <label class="s5-field"><span>Accent</span><select id="s5-portal-accent"><option value="silver">Black gradient</option><option value="charcoal">Charcoal</option><option value="slate">Slate blue</option></select></label>
               <label class="s5-field"><span>Sign-in method</span><select id="s5-portal-signin"><option value="magic">Magic link by email</option><option value="magic-sms">Magic link by email or SMS</option></select></label>
             </form>
             <h4 class="s5-modal-h">What customers can do</h4>
@@ -286,6 +286,6 @@
 
 <div id="s5-modal-root" hidden></div>
 <div class="s5-toast" id="s5-toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/app.js?v=79"></script>
+<script src="assets/app.js?v=80"></script>
 </body>
 </html>

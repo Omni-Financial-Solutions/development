@@ -228,3 +228,23 @@ badges, charts and progress move from silver to a black/dark gradient
 with the same angles and stop pattern, white text on gradient
 surfaces. Dark theme keeps silver, other pages unchanged, Alfie
 gradient unchanged. Test before any wider rollout. Assets ?v=79.
+
+
+BLACK GRADIENT ROLLOUT + SAAS PARITY + CLEANUP 2026-12-30: black/dark
+gradient is now official on every bright screen (home incl. footer
+wordmark, POS, checkout, SAAS dashboard, Customer portal; Developer
+Console and Documentation logo and buttons only, layout untouched).
+Dark themes keep silver, Alfie gradient unchanged, favicon mark now
+black gradient. SAAS dashboard aligned to the business dashboard as
+the root UI: breakpoint tiers (1600/2200 scale, 860 shell, 1080 rail
+and KPI, 1500/1750 grid, 861 drawer push, 700 mobile), pinned 64px
+topbar with search at button metrics, dropdown, toolbar and form
+values, modal scrim/head/actions/close, toast, row buttons, inner
+cards (plans, meters, dunning cases), customers head, KPI margins,
+dark input and inner-card backgrounds, invalid-field state; shared
+input focus outline added to the business dashboard. Cleanup: dead
+#view-marketing Shopify-spacing block removed (values in git history
+and SAMPLE1.md; Jan 2 spacing decision still open), dead subpage wrapper rules, dead classes
+.dash-brand, .dash-head-actions, .s2-sr, .s5-per removed, unused
+assets/omni-wordmark.svg deleted, invalid dark meters media query
+fixed. Assets ?v=80.
