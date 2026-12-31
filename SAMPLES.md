@@ -247,4 +247,4 @@ input focus outline added to the business dashboard. Cleanup: dead
 and SAMPLE1.md; Jan 2 spacing decision still open), dead subpage wrapper rules, dead classes
 .dash-brand, .dash-head-actions, .s2-sr, .s5-per removed, unused
 assets/omni-wordmark.svg deleted, invalid dark meters media query
-fixed. Assets ?v=80.
+fixed. Assets ?v=81. Second cleanup pass from full audit: orphan selectors (.resp, .bars.mini, .omni-wordmark.lg, .eyebrow.light, .hero-ctas.center, foot-cols button, .mkt-footer .fineprint, .biz-switch>div), unused --amber-tint, duplicate rules, dead .insight-dismiss JS handler, dead logo template and data-s2-panel attributes removed.

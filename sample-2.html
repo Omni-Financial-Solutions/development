@@ -10,14 +10,13 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=80">
+<link rel="stylesheet" href="assets/style.css?v=81">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
      letters set tight so they touch and flow into each other, in the brand gradient. */
   .omni-wordmark{font-family:'Lobster Two',cursive;font-weight:700;font-style:italic;font-size:33px;line-height:1.15;letter-spacing:0;padding:0 .1em .14em 0;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
   .omni-wordmark.sm{font-size:25px}
-  .omni-wordmark.lg{font-size:47px}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
   .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -432,7 +431,7 @@
       <div class="dev-row"><div><strong>Omni Stand</strong><small>Pickup counter · Mains power · Last sale 6:18 pm</small></div><span class="status ok">Connected</span></div>
       <div class="dev-row"><div><strong>Omni Reader</strong><small>Market stall · Battery 24% · Last sale 5:41 pm</small></div><span class="status warn">Charge soon</span></div></div>
     </article>
-    <article class="panel span2 s2-export-panel" data-s2-panel="drawer">
+    <article class="panel span2 s2-export-panel">
         <div class="panel-head"><div><h3>Cash drawer</h3><small>Operations · Register 1 · Opened by Jordan at 7:02 am</small></div><button class="chip-btn" data-s2-export="omni-cash-drawer.csv">Export CSV</button></div>
         <table class="tx-table"><thead><tr><th>Line</th><th>Detail</th><th class="r">Amount</th></tr></thead><tbody>
           <tr><td>Opening float</td><td>Counted at open</td><td class="r">$150.00</td></tr>
@@ -556,7 +555,7 @@
     <button class="chip-btn" data-s2-export="omni-sales-summary.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Sales summary date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Location</span><select class="s2-prop-select" aria-label="Sales summary location"><option>All locations</option><option>Danforth</option><option>Market stall</option></select></label><label class="s2-prop"><span>Compare</span><select class="s2-prop-select" aria-label="Sales summary compare"><option>Vs last Thursday</option><option>Vs previous period</option><option>No comparison</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="summary">
+  <article class="panel s2-report-panel">
         <div class="s2-stat-grid">
           <div><strong>$3,842.16</strong><small>Gross sales · Up 18%</small></div>
           <div><strong>96</strong><small>Payments · $40.02 average</small></div>
@@ -581,7 +580,7 @@
     <button class="chip-btn" data-s2-export="omni-payment-methods.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Payment methods date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Method</span><select class="s2-prop-select" aria-label="Payment methods method"><option>All methods</option><option>Card</option><option>RenPay QR</option><option>Interac</option><option>Cash</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="methods">
+  <article class="panel s2-report-panel">
         <table class="tx-table"><thead><tr><th>Method</th><th>Payments</th><th>Share</th><th>Fees</th><th class="r">Sales</th></tr></thead><tbody>
           <tr><td>Card</td><td>48</td><td>50%</td><td>$58.44</td><td class="r">$1,903.76</td></tr>
           <tr><td><span class="pay-tag renpay">RenPay QR</span></td><td>30</td><td>31%</td><td>$0.00</td><td class="r">$1,191.07</td></tr>
@@ -600,7 +599,7 @@
     <button class="chip-btn" data-s2-export="omni-item-sales.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Item sales date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Category</span><select class="s2-prop-select" aria-label="Item sales category"><option>All categories</option><option>Retail</option><option>Food</option><option>Drinks</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="items">
+  <article class="panel s2-report-panel">
         <table class="tx-table"><thead><tr><th>Item</th><th>Category</th><th>Units</th><th class="r">Revenue</th></tr></thead><tbody>
           <tr><td>House beans 1 kg</td><td>Retail</td><td>14</td><td class="r">$448.00</td></tr>
           <tr><td>Turkey sandwich</td><td>Food</td><td>21</td><td class="r">$267.75</td></tr>
@@ -620,7 +619,7 @@
     <button class="chip-btn" data-s2-export="omni-team-sales.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Team sales date range"><option>Today, Dec 17</option><option>This week</option><option>Last week</option></select></label><label class="s2-prop"><span>Station</span><select class="s2-prop-select" aria-label="Team sales station"><option>All stations</option><option>Register 1</option><option>Counter</option><option>Terminal</option><option>Orders</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="team">
+  <article class="panel s2-report-panel">
         <table class="tx-table"><thead><tr><th>Team member</th><th>Station</th><th>Hours</th><th class="r">Sales</th></tr></thead><tbody>
           <tr><td>Jordan Kim</td><td>Register 1</td><td>8</td><td class="r">$1,284.40</td></tr>
           <tr><td>Amara S.</td><td>Counter</td><td>8</td><td class="r">$1,106.25</td></tr>
@@ -639,7 +638,7 @@
     <button class="chip-btn" data-s2-export="omni-hst-report.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Period</span><select class="s2-prop-select" aria-label="Taxes period"><option>December 2026</option><option>November 2026</option><option>Q4 2026</option></select></label><label class="s2-prop"><span>Tax</span><select class="s2-prop-select" aria-label="Taxes tax"><option>HST 13%</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="taxes">
+  <article class="panel s2-report-panel">
         <table class="tx-table"><thead><tr><th>Line</th><th>Period</th><th class="r">Amount</th></tr></thead><tbody>
           <tr><td>HST collected</td><td>Today, Dec 17</td><td class="r">$412.66</td></tr>
           <tr><td>HST collected</td><td>December to date</td><td class="r">$3,904.18</td></tr>
@@ -658,7 +657,7 @@
     <button class="chip-btn" data-s2-export="omni-transactions.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Transaction status date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Status</span><select class="s2-prop-select" aria-label="Transaction status status"><option>All statuses</option><option>Paid</option><option>Refunded</option><option>Declined</option><option>Disputed</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="transactions">
+  <article class="panel s2-report-panel">
         <table class="tx-table"><thead><tr><th>Status</th><th>Count</th><th class="r">Amount</th></tr></thead><tbody>
           <tr><td><span class="status ok">Paid</span></td><td>93</td><td class="r">$3,745.66</td></tr>
           <tr><td><span class="status warn">Refund review</span></td><td>1</td><td class="r">$18.50</td></tr>
@@ -677,7 +676,7 @@
     <button class="chip-btn" data-s2-export="omni-loss.csv">Export CSV</button>
   </div>
   <div class="s2-report-props"><label class="s2-prop"><span>Date range</span><select class="s2-prop-select" aria-label="Loss date range"><option>Today, Dec 17</option><option>Last 7 days</option><option>Last 30 days</option></select></label><label class="s2-prop"><span>Type</span><select class="s2-prop-select" aria-label="Loss type"><option>All types</option><option>Discounts</option><option>Comps</option><option>Voids</option></select></label><span class="s2-prop-note">Reconciled by Alfie · Ready to export</span></div>
-  <article class="panel s2-report-panel" data-s2-panel="loss">
+  <article class="panel s2-report-panel">
         <div class="s2-stat-grid">
           <div><strong>$167.40</strong><small>Total loss today</small></div>
           <div><strong>Up 26%</strong><small>Vs $132.90 last Thursday</small></div>
@@ -975,6 +974,6 @@
 </aside>
 <div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden><span id="s2-toast-msg"></span><button type="button" id="s2-toast-undo" hidden>Undo</button></div>
 
-<script src="assets/app.js?v=80"></script>
+<script src="assets/app.js?v=81"></script>
 </body>
 </html>

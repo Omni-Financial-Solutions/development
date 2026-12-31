@@ -479,10 +479,7 @@ document.addEventListener("click", e => { if(!e.target.closest(".mkt-dd")) close
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeDropdowns(); });
 $$(".mkt-dd-panel .dd-item").forEach(item => item.addEventListener("click", closeDropdowns));
 
-/* ---------- (n) Dashboard Alfie: insight dismiss, collapsible rail, Ask Alfie ---------- */
-$$(".insight-dismiss").forEach(btn => btn.addEventListener("click", () => {
-  const card = btn.closest(".insight-card"); if(card) card.hidden = true;
-}));
+/* ---------- (n) Dashboard Alfie: collapsible rail, Ask Alfie ---------- */
 
 /* Collapsible Alfie rails: one generic, class-based wiring that covers every rail
    (café dashboard, billing, and any future one). The collapse button and the strip
