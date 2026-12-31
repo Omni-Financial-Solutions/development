@@ -42,6 +42,8 @@ h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.02em;line-height:1.08}
 .btn-dark:hover{box-shadow:0 12px 30px -10px rgba(11,14,17,.55);filter:brightness(1.12)}
 .btn-grad{background:var(--grad);color:#fff}
 .btn-grad:hover{box-shadow:0 12px 30px -10px rgba(11,14,17,.55);filter:brightness(1.12)}
+.btn-silver{background:linear-gradient(120deg,#F2F3F5 0%,#C9CED6 28%,#98A1AB 52%,#DFE3E8 76%,#AEB6BF 100%);color:#14181C}
+.btn-silver:hover{box-shadow:0 12px 30px -10px rgba(11,14,17,.55);filter:brightness(1.06)}
 .btn-ghost-light{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--line-light)}
 .btn-ghost-light:hover{background:rgba(255,255,255,.18)}
 .btn-ghost-dark{background:#fff;color:var(--ink);border:1px solid var(--line)}
@@ -2421,3 +2423,23 @@ html[data-theme="dark"] body.sample-9 .check-list li{color:var(--ink-soft)}
   body.sample-9 .s9-topbar .btn{padding:8px 11px;font-size:12.5px}
   body.sample-9 .s9-panel{border-radius:22px}
 }
+
+/* Dark active surfaces: hover/touch/focus must never flip text white on
+   the silver gradient (or dark text onto a dark hover background).
+   Generic nav/button hover rules later in the file otherwise win on
+   equal specificity over the dark active rules above. */
+html[data-theme="dark"] body.sample-2 .dash-nav a.active:hover,html[data-theme="dark"] body.sample-2 .dash-nav a.active:active,html[data-theme="dark"] body.sample-2 .dash-nav a.active:focus-visible,
+html[data-theme="dark"] body.sample-5 .dash-nav a.active:hover,html[data-theme="dark"] body.sample-5 .dash-nav a.active:active,html[data-theme="dark"] body.sample-5 .dash-nav a.active:focus-visible,
+html[data-theme="dark"] body.sample-2 .s2-reports-toggle.active:hover,html[data-theme="dark"] body.sample-2 .s2-reports-toggle.active:active,html[data-theme="dark"] body.sample-2 .s2-reports-toggle.active:focus-visible,
+html[data-theme="dark"] body.sample-6 .s6-nav-item.active:hover,html[data-theme="dark"] body.sample-6 .s6-nav-item.active:active,html[data-theme="dark"] body.sample-6 .s6-nav-item.active:focus-visible,
+html[data-theme="dark"] body.sample-6 .s6-env-btn.active:hover,html[data-theme="dark"] body.sample-6 .s6-env-btn.active:active,html[data-theme="dark"] body.sample-6 .s6-env-btn.active:focus-visible,
+html[data-theme="dark"] body.sample-7 .s7-nav-item.active:hover,html[data-theme="dark"] body.sample-7 .s7-nav-item.active:active,html[data-theme="dark"] body.sample-7 .s7-nav-item.active:focus-visible,
+html[data-theme="dark"] body.sample-9 .s9-nav-item.active:hover,html[data-theme="dark"] body.sample-9 .s9-nav-item.active:active,html[data-theme="dark"] body.sample-9 .s9-nav-item.active:focus-visible,
+html[data-theme="dark"] body.sample-2 .btn-dark:hover,html[data-theme="dark"] body.sample-2 .btn-grad:hover,html[data-theme="dark"] body.sample-2 .chip-btn.grad:hover,
+html[data-theme="dark"] body.sample-5 .btn-dark:hover,html[data-theme="dark"] body.sample-5 .btn-grad:hover,html[data-theme="dark"] body.sample-5 .chip-btn.grad:hover,
+html[data-theme="dark"] body.sample-6 .btn-dark:hover,html[data-theme="dark"] body.sample-6 .btn-grad:hover,
+html[data-theme="dark"] body.sample-7 .btn-dark:hover,html[data-theme="dark"] body.sample-7 .btn-grad:hover,
+html[data-theme="dark"] body.sample-8 .btn-dark:hover,html[data-theme="dark"] body.sample-8 .btn-grad:hover,
+html[data-theme="dark"] body.sample-9 .btn-dark:hover,html[data-theme="dark"] body.sample-9 .btn-grad:hover{background:var(--grad);color:#14181C}
+html[data-theme="dark"] body.sample-7 .s7-tab.active:hover,html[data-theme="dark"] body.sample-7 .s7-tab.active:active{background:#EDF1F4;color:#14181C}
+html[data-theme="dark"] body.sample-2 .seg-btn.active:hover,html[data-theme="dark"] body.sample-5 .seg-btn.active:hover{background:#39424B;color:#EDF1F4}

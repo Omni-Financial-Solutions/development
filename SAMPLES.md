@@ -264,3 +264,13 @@ copy, JSON response with copy, and a Try it panel (editable JSON body,
 simulated response, invalid JSON returns a simulated 400). Left nav
 search, hash routing. Endpoints consistent with Console/Documentation
 (omni_test_/omni_live_, RenPay, no Renda account assumed). Assets ?v=82.
+
+SILVER EXCEPTIONS + DARK HOVER FIX 2026-12-30: home hero "See it in
+action" back to silver gradient (btn-silver, dark text) and favicon
+back to previous silver tile with white rounded O; black gradient
+official elsewhere on bright screens unchanged. Dark-state bug fixed:
+hover/touch on active silver-gradient items (API reference nav and
+same pattern in Dashboard, SAAS, Console, Documentation, Portal)
+flipped text white and unreadable because generic hover rules won on
+equal specificity; explicit dark active hover/active/focus guard at
+end of style.css keeps silver background and dark text. Assets ?v=83.
