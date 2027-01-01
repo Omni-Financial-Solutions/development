@@ -308,3 +308,17 @@ shadow, no hover lift); search and fields use setup-input tokens
 (12px radius, 11/13px padding); breadcrumb is reports breadcrumb
 text, not a pill; save bar is a panel surface, not glass. Spacing,
 grouping, Alfie-closed and functionality unchanged. Assets ?v=86.
+
+## SAAS + Console Settings pages (2027-01-01)
+Settings design thesis applied to SAAS dashboard (sample-5) and
+Developer Console (sample-6) settings pages only; other screens
+untouched. Grouped landing (SAAS: Personal/Account/Product/Alfie,
+11 areas incl. Customer portal entry into the portal screen;
+Console: Developer/Account/Security, 6 areas), section .panel
+cards, inner-card entries, setup-input search, tabbed subpages
+with plain breadcrumb and panel save bar, root tokens panel 24 /
+inner 20 / input 12 shared via generalized s2-set CSS scope.
+SAAS preserves billing/tax/email/recovery forms and save toast;
+Alfie closed by default on entering Settings. Console preserves
+account/API version/webhook retry/alerts form, saved note, and
+danger rotate/reset modals. Assets ?v=87.

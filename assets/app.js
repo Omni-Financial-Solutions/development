@@ -2064,7 +2064,13 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
   const TITLES={overview:"Billing overview",subscriptions:"Subscriptions",usage:"Usage",invoices:"Invoices",customers:"Customers",dunning:"Dunning",plans:"Plans",portal:"Customer portal",settings:"Billing settings"};
   const CONTEXT={overview:"November · next run Dec 1",subscriptions:"1,284 active · 96 on trial",usage:"November · billed Dec 1",invoices:"Next run Dec 1",customers:"Largest accounts first",dunning:"Alfie revenue recovery",plans:"Usage rated per plan",portal:"Optional hosted portal",settings:"Loopwork AI"};
   function show(name){
+    const enteringSettings=name==="settings"&&state.screen!=="settings";
     state.screen=name;
+    if(enteringSettings){
+      const bb=$5("#bill-body"); if(bb)bb.classList.add("alfie-homeollapsed");
+      if(typeof closeAlfieDrawer==="function")closeAlfieDrawer();
+    }
+    if(name==="settings")document.dispatchEvent(new CustomEvent("omni-settings-home"));
     $$5("[data-s5-link]").forEach(l=>l.classList.toggle("active",l.dataset.s5Link===name));
     $$5("[data-s5-screen]").forEach(sc=>{sc.hidden=sc.dataset.s5Screen!==name;});
     const h2=$5("#view-billing .dash-head h2"); if(h2) h2.textContent=TITLES[name]||name;
@@ -2901,6 +2907,7 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
       s.classList.toggle("active", on);
     });
     $$6("[data-s6-nav]").forEach(b => b.classList.toggle("active", b.dataset.s6Nav === name));
+    if(name==="settings")document.dispatchEvent(new CustomEvent("omni-settings-home"));
     const side = $6("#s6-side");
     if(window.innerWidth <= 960){ side.classList.remove("open"); $6("#s6-nav-toggle").setAttribute("aria-expanded","false"); }
     window.scrollTo({top:0, behavior:"smooth"});
@@ -4070,5 +4077,69 @@ $$(".s2-exc-btn").forEach(btn => btn.addEventListener("click", () => {
         send.disabled=false;send.textContent="Send test request";
       },420);
     });
+  });
+})();
+
+
+/* ---------- Settings pages (SAAS + Console): grouped landing,
+   tabbed subpages, root card tokens shared with business Settings ---------- */
+(function(){
+  document.querySelectorAll("[data-set-root]").forEach(function(root){
+    var home=root.querySelector("[data-set-home]");
+    var search=root.querySelector("[data-set-search]");
+    var count=root.querySelector("[data-set-count]");
+    var empty=root.querySelector("[data-set-empty]");
+    var entries=[].slice.call(root.querySelectorAll(".s2-set-entry"));
+    function toast(msg){
+      var t=document.querySelector(".s5-toast,.s6-toast");
+      if(!t)return;
+      t.textContent=msg;t.hidden=false;
+      clearTimeout(t._setTimer);t._setTimer=setTimeout(function(){t.hidden=true;},2600);
+    }
+    function showPage(id){
+      home.hidden=!!id;
+      root.querySelectorAll("[data-set-page]").forEach(function(p){p.hidden=p.dataset.setPage!==id;});
+      if(id){
+        var title=root.querySelector('[data-set-page="'+id+'"] .s2-set-title');
+        if(title)title.focus({preventScroll:true});
+        root.scrollIntoView({block:"start"});
+      }
+    }
+    root.addEventListener("click",function(e){
+      var open=e.target.closest("[data-set-open]");
+      if(open){showPage(open.dataset.setOpen);return;}
+      if(e.target.closest("[data-set-back]")){showPage("");return;}
+      var tab=e.target.closest("[data-set-tab]");
+      if(tab){
+        var pageEl=tab.closest("[data-set-page]");
+        pageEl.querySelectorAll("[data-set-tab]").forEach(function(b){
+          var on=b===tab;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));
+        });
+        pageEl.querySelectorAll("[data-set-panel]").forEach(function(p){p.hidden=p.dataset.setPanel!==tab.dataset.setTab;});
+        return;
+      }
+      var save=e.target.closest("[data-set-save]");
+      if(save){
+        var bar=save.closest(".s2-set-savebar");
+        var saved=bar?bar.querySelector(".s2-set-saved"):null;
+        if(saved&&!saved.id){saved.textContent="Saved ✓";saved.hidden=false;}
+        toast(save.dataset.setSave||"Settings saved");
+      }
+    });
+    function runSearch(){
+      var q=(search.value||"").trim().toLowerCase(),visible=0;
+      entries.forEach(function(en){
+        var show=!q||en.dataset.search.indexOf(q)>-1;
+        en.hidden=!show;if(show)visible++;
+      });
+      root.querySelectorAll("[data-set-group]").forEach(function(g){
+        g.hidden=![].slice.call(g.querySelectorAll(".s2-set-entry")).some(function(en){return !en.hidden;});
+      });
+      if(empty)empty.hidden=visible!==0;
+      if(count)count.textContent=q?visible+(visible===1?" setting":" settings"):entries.length+" settings areas";
+    }
+    if(search)search.addEventListener("input",runSearch);
+    runSearch();
+    document.addEventListener("omni-settings-home",function(){showPage("");});
   });
 })();
