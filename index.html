@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=87">
+<link rel="stylesheet" href="assets/style.css?v=88">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -159,7 +159,7 @@
           <span class="platform-panel-num">03</span>
           <h3><button class="platform-panel-head" type="button" aria-expanded="false">Control cash flow</button></h3>
           <div class="platform-panel-body">
-            <p>Payouts land in your Renda Smart Spend account the next day. Alfie keeps tax, savings and bills separated as money arrives.</p>
+            <p>Payouts land in your linked bank account the next day. Alfie keeps tax, savings and bills separated as money arrives.</p>
           </div>
         </div>
       </article>
@@ -362,8 +362,8 @@
           <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80&auto=format&fit=crop" alt="Sales dashboard">
           <span class="how-card-chip">Payout <strong>$3,611.58</strong> · Tax set aside <strong>$412.66</strong></span>
           <div class="how-card-copy">
-            <h3>Get paid into Renda</h3>
-            <p>Payouts land in your Renda account the next day. Alfie handles the rest: reconciliation, tax set aside and a clear view of what is yours to spend.</p>
+            <h3>Get paid into your bank</h3>
+            <p>Payouts land in your linked bank account the next day. Alfie handles the rest: reconciliation, tax set aside and a clear view of what is yours to spend.</p>
           </div>
         </div>
       </article>
@@ -408,7 +408,7 @@
         <p>Every Omni payment is understood the moment it lands. Alfie matches it to an order, reserves the tax, updates your forecast and prepares the next move, then asks for one tap, not a weekend of bookkeeping.</p>
         <ul class="check-list alfie-home-list">
           <li><strong>Reconciliation, done:</strong> sales, fees and payouts matched automatically</li>
-          <li><strong>Tax, set aside:</strong> HST / GST reserved in Sense Save as you sell</li>
+          <li><strong>Tax, set aside:</strong> HST / GST reserved in your tax reserve as you sell</li>
           <li><strong>Cash flow, seen early:</strong> shortfalls flagged days before they bite</li>
           <li><strong>Actions, prepared:</strong> supplier payments and transfers drafted for approval</li>
         </ul>
@@ -428,7 +428,7 @@
           <div class="fc-row"><span class="fc-ico alfie-home-ico">↗</span><div><strong>18% ahead</strong><small>of your usual Thursday</small></div></div>
         </div>
         <div class="float-card alfie-home-sticker alfie-home-sticker-tax">
-          <div><strong>$412.66 HST set aside</strong><small>Reserved in Sense Save as you sell</small></div>
+          <div><strong>$412.66 HST set aside</strong><small>Reserved in your tax reserve as you sell</small></div>
         </div>
         <div class="float-card alfie-home-sticker alfie-home-sticker-supplier">
           <div><strong>Supplier invoice $1,240 due tomorrow</strong><small>Your payout covers it, $2,180 to spare</small></div>
@@ -470,14 +470,14 @@ const omni = new Omni(process.env.OMNI_KEY);
 const payment = await omni.payments.create({
   amount: 4850, currency: "cad",
   orderId: "order_1043",
-  payout: "renda:smart-spend",
+  payout: "bank:linked",
 });</code></pre>
         <pre class="code-body" id="code-renpay" hidden><code>// Offer RenPay alongside cards
 checkout.paymentMethods([
   "card", "apple_pay",
   "renpay_qr",   // ← scan, confirm, paid
 ]);</code></pre>
-        <div class="code-foot"><span>200 OK · payment.completed</span><span class="mono">payout → Renda in 1 day</span></div>
+        <div class="code-foot"><span>200 OK · payment.completed</span><span class="mono">payout → linked bank in 1 day</span></div>
       </div>
     </div>
 
@@ -629,8 +629,8 @@ checkout.paymentMethods([
       <h2>Asked by sellers like you</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast do I get my money?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Card and online sales pay out to your Renda Smart Spend account the next business day. RenPay QR sales settle instantly, because they never leave Renda.</p></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need a Renda account to use Omni?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Omni works best with one, because payouts, tax set-asides and Alfie all live there. You can start with Tap on Phone and open the account in the same sign-up.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast do I get my money?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Card and online sales pay out to your linked bank account the next business day. RenPay QR sales settle instantly, because they never leave Renda.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need a Renda account to use Omni?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>No. Omni is for all businesses: payouts land in your linked bank account, whichever bank you use. A Renda Business account can be linked instead, but it is optional.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Who handles PCI and card security?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Our licensed processing partners do. Omni devices are certified terminals from manufacturing partners, branded OMNI and running Omni software, so card data never touches your systems or ours unencrypted.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">What does Alfie actually do for my business?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Alfie reconciles every payment to its order, sets HST or GST aside as you sell, forecasts your cash flow for the week ahead, and prepares supplier payments and transfers for your approval.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I use Omni for online sales only?<span class="faq-ico">+</span></button><div class="faq-a" hidden><p>Yes. Checkout, payment links and invoices need no hardware at all. Add a reader or register later and everything lands in the same dashboard.</p></div></div>
@@ -713,6 +713,6 @@ checkout.paymentMethods([
   </div>
 </aside>
 
-<script src="assets/app.js?v=87"></script>
+<script src="assets/app.js?v=88"></script>
 </body>
 </html>
