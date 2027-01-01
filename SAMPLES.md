@@ -274,3 +274,18 @@ same pattern in Dashboard, SAAS, Console, Documentation, Portal)
 flipped text white and unreadable because generic hover rules won on
 equal specificity; explicit dark active hover/active/focus guard at
 end of style.css keeps silver background and dark text. Assets ?v=83.
+
+SETTINGS REBUILD 2026-12-31: business dashboard Settings rebuilt in
+Stripe's grouped setup with Omni design. Landing groups Personal,
+Account, Product and Alfie settings, three-column icon/title/description
+entries with search. Each entry opens a subpage with breadcrumb, title
+and top tab selection (Business: Account details, Account status,
+Business details, Tax details, Branding, Locations, Customer emails;
+Plans and fees: Pricing, Invoice history, Fees). 360 coverage across
+personal details, communication, team/security/approvals, payouts,
+plans/pricing, compliance, data/danger zone, payments/RenPay/tipping,
+POS/devices, checkout/links, memberships/portal, loyalty, campaigns,
+items/inventory, orders, invoices, disputes, reports, notifications,
+developers and Alfie, with the payroll summary opt-in preserved.
+Working forms, toggles, validation, save persistence and hash routes
+(#settings, #settings/business/tax-details). Assets ?v=84.

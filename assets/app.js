@@ -648,13 +648,321 @@ if($("#view-dashboard")){
   window.addEventListener("hashchange", dashFromHash);
   window.addEventListener("popstate", dashFromHash);
 }
-const settingsSave = $("#settings-save");
-if(settingsSave) settingsSave.addEventListener("click", () => {
-  const original = "Save changes";
-  settingsSave.textContent = "Saved ✓";
-  settingsSave.disabled = true;
-  setTimeout(() => { settingsSave.textContent = original; settingsSave.disabled = false; }, 1600);
-});
+
+
+/* ---------- Sample 2: Settings rebuild (grouped, tabbed, 360 coverage) ---------- */
+(function(){
+  const root = $("#s2-settings-root");
+  if(!root) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const F = (label,type,value,extra) => Object.assign({label,type:type||"text",value:value||""},extra||{});
+  const T = (label,on,note) => ({label,on:!!on,note:note||""});
+  const R = (title,sub,value) => ({title,sub,value});
+  const A = (label,msg,extra) => Object.assign({label,msg},extra||{});
+  const SEC = (title,extra) => Object.assign({title},extra||{});
+  const TAB = (id,title,sections) => ({id,title,sections});
+  const PAGE = (id,group,icon,title,desc,tabs) => ({id,group,icon,title,desc,tabs});
+
+  const PAGES = [
+  PAGE("personal","Personal settings","◉","Personal details","Contact information, password, authentication methods and active sessions.",[
+    TAB("profile","Profile",[SEC("Your details",{fields:[F("Full name","text","Jordan Kim",{required:1}),F("Email","email","jordan@mapleandmain.ca",{required:1}),F("Phone","tel","(416) 555-0148"),F("Role","select","Owner",{options:["Owner","Manager","Shift lead","Barista"]}),F("Time zone","select","America/Toronto",{options:["America/Toronto","America/Vancouver","America/Winnipeg","America/Halifax"]}),F("Language","select","English (Canada)",{options:["English (Canada)","Français (Canada)"]})]}),
+    SEC("Sign-in and security",{toggles:[T("Two-factor authentication",1),T("Biometric sign-in on this device",1),T("Email me about new sign-ins",1)],rows:[R("Password","Last changed 42 days ago","Change"),R("Active sessions","MacBook Pro, Toronto · iPhone, Toronto","2 active")],actions:[A("Change password","Password reset link sent to jordan@mapleandmain.ca ✓"),A("Sign out other sessions","Other sessions signed out ✓")]})])
+  ]),
+  PAGE("communication","Personal settings","✉","Communication preferences","Customize the emails, SMS and push notifications you receive.",[
+    TAB("you","For you",[SEC("Delivery",{fields:[F("Notification email","email","jordan@mapleandmain.ca",{required:1}),F("SMS number","tel","(416) 555-0148"),F("Daily summary time","time","08:00")],toggles:[T("Daily Alfie summary by email",1),T("Payout notifications",1),T("Dispute and chargeback alerts",1),T("Low stock and device alerts",1),T("Product updates from Omni",0)]}),
+    SEC("Team notifications",{note:"Choose who on your team receives operational emails.",toggles:[T("Managers get payout emails",1),T("Shift leads get low stock alerts",1),T("Owners only get fee and pricing emails",1)],actions:[A("Manage team recipients","Team notification recipients saved ✓",{goto:"team"})]})])
+  ]),
+  PAGE("business","Account settings","▦","Business","Account details, account health, public info, legal entity and custom domains.",[
+    TAB("account-details","Account details",[SEC("Account",{fields:[F("Account name","text","Maple & Main Café",{required:1}),F("Omni account ID","text","omni_acct_maple_main",{readonly:1}),F("Business address","text","2148 Danforth Ave",{required:1}),F("City","text","Toronto",{required:1}),F("Province","select","Ontario",{options:["Ontario","British Columbia","Alberta","Quebec","Manitoba","Nova Scotia"]}),F("Postal code","text","M4C 1J2",{required:1}),F("Phone","tel","(416) 555-0148"),F("Support email","email","hello@mapleandmain.ca",{required:1})],toggles:[T("Phone verification complete",1)]})]),
+    TAB("account-status","Account status",[SEC("Health",{rows:[R("Payments","Accepting cards, Interac and RenPay QR","Active"),R("Payouts","Next payout $3,611.58 to linked bank","On schedule"),R("Identity verification","Business and owner verified","Verified"),R("Dispute rate","1 dispute in 90 days","Healthy")],note:"Alfie watches account health and prepares anything that needs your attention before it can affect payments or payouts."})]),
+    TAB("business-details","Business details",[SEC("Legal and public details",{fields:[F("Legal business name","text","Maple & Main Café Inc.",{required:1}),F("Business type","select","Corporation",{options:["Sole proprietorship","Partnership","Corporation","Nonprofit"]}),F("Industry","select","Food and beverage",{options:["Food and beverage","Retail","Beauty and wellness","Fitness and memberships","Professional services","E-commerce"]}),F("Website","url","https://mapleandmain.ca"),F("Statement descriptor","text","MAPLE MAIN CAFE",{required:1}),F("Public phone","tel","(416) 555-0148")]})]),
+    TAB("tax-details","Tax details",[SEC("Tax registration",{fields:[F("HST/GST number","text","123456789 RT0001"),F("HST rate (%)","number","13",{min:0,max:30,step:"0.1",required:1}),F("Tax reserve account","select","Linked bank, separate reserve",{options:["Linked bank, separate reserve","Same account as payouts","Do not reserve automatically"]})],toggles:[T("Alfie sets tax aside from every sale",1),T("Charge tax by default on new items",1)],note:"Tax reserve is separate from payouts so HST is ready when it is due."})]),
+    TAB("branding","Branding",[SEC("Customer-facing brand",{fields:[F("Display name","text","Maple & Main Café",{required:1}),F("Logo text","text","M&M"),F("Accent","select","Black gradient",{options:["Black gradient","Silver gradient","Charcoal","Slate blue"]}),F("Receipt footer","text","Thank you for supporting local.")],toggles:[T("Show logo on receipts",1),T("Show logo on checkout and portal",1)],actions:[A("Preview customer portal","Opening the branded customer portal preview",{href:"sample-8.html"})]})]),
+    TAB("locations","Locations",[SEC("Locations",{rows:[R("Danforth","2148 Danforth Ave, Toronto","Primary"),R("Scarborough","Kingston Road, Scarborough","Active"),R("King Street","King Street West, Toronto","Active")],fields:[F("Default location","select","Danforth",{options:["Danforth","Scarborough","King Street","All locations"]})],actions:[A("Add location","Location draft created. Add its devices and team next ✓")]})]),
+    TAB("customer-emails","Customer emails",[SEC("Receipts and messages",{fields:[F("From name","text","Maple & Main Café",{required:1}),F("Reply-to email","email","hello@mapleandmain.ca",{required:1}),F("Receipt subject","text","Your Maple & Main receipt")],toggles:[T("Email receipts to customers",1),T("Print paper receipts by default",0),T("Send membership renewal reminders",1),T("Send failed payment recovery emails",1)]})])
+  ]),
+  PAGE("payouts","Account settings","⬢","Linked accounts and payouts","Bank accounts, payout timing, transfer rules and settlement currency.",[
+    TAB("bank","Bank account",[SEC("Where payouts land",{rows:[R("Linked bank account","Maple & Main Café · chequing ending 4821","Linked"),R("Tax reserve","Held separately by Alfie","Active"),R("Renda Business account","Optional alternative, not required","Not linked")],note:"Omni is for any business. Payouts land in your linked bank account, whichever bank you use. A Renda Business account can be linked instead, but no Renda account is required.",actions:[A("Update bank account","Bank update flow started. The current account stays active until verified ✓"),A("Link Renda Business instead","Renda linking is optional. Your current bank remains the payout account ✓")]})]),
+    TAB("schedule","Payout schedule",[SEC("Timing",{fields:[F("Payout speed","select","Next business day",{options:["Next business day","2 business days","Weekly on Friday"]}),F("Minimum payout ($)","number","10",{min:0,step:"0.01"}),F("Settlement currency","select","CAD",{options:["CAD","USD"]})],toggles:[T("Automatic payouts",1),T("Hold payouts below the minimum",1),T("Notify me when a payout is sent",1)]})])
+  ]),
+  PAGE("team-security","Account settings","⬣","Team and security","Team members, roles, account security, authorized apps and shared resources.",[
+    TAB("team","Team",[SEC("People and access",{rows:[R("Jordan Kim","Owner · full dashboard access","Owner"),R("Amara S.","Shift lead · payments and refunds","Active"),R("Mateo T.","Barista · take payments","Active")],actions:[A("Invite team member","Invite draft ready. Choose a role in Team to send it ✓",{goto:"team"}),A("Open Team","Opening Team",{goto:"team"})]})]),
+    TAB("roles","Roles and permissions",[SEC("Defaults",{fields:[F("Default new member access","select","Take payments",{options:["Take payments","Take payments and refunds","Full dashboard access"]}),F("Refund approval limit ($)","number","50",{min:0,step:"1"})],toggles:[T("Require manager approval for voids",1),T("Require owner approval for bank changes",1),T("Require two-factor for owners and managers",1)]})]),
+    TAB("apps","Authorized apps",[SEC("Connected tools",{rows:[R("Accounting export","Nightly sales and tax summary","Connected"),R("Developer Console","API keys, webhooks and logs","Connected")],actions:[A("Open Developer Console","Opening Developer Console",{href:"sample-6.html"})]})])
+  ]),
+  PAGE("approvals","Account settings","⚖","Approvals","Manage rules and approvals for highly sensitive actions.",[
+    TAB("rules","Approval rules",[SEC("Sensitive actions",{fields:[F("Refund approval above ($)","number","50",{min:0}),F("Discount approval above (%)","number","15",{min:0,max:100}),F("Cash payout approval above ($)","number","100",{min:0})],toggles:[T("Owner approval for payout account changes",1),T("Manager approval for voids",1),T("Two-person approval for closing the account",1)],note:"Alfie can prepare sensitive actions, but a person with the right role approves them."})])
+  ]),
+  PAGE("plans-fees","Account settings","◍","Plans and fees","Cost management for your Omni products and services.",[
+    TAB("pricing","Pricing",[SEC("Payments",{note:"Concept pricing shown for this preview. Payments are processed by licensed partners and final pricing can vary by business.",rows:[R("In-person cards","Tap, chip and swipe at the counter","2.4% + 15¢"),R("Interac","Debit at the counter","0.7% + 7¢"),R("RenPay QR","Customer pays by QR, settled instantly","1.5%"),R("Online checkout","Cards on your website and payment links","2.7% + 30¢"),R("Keyed payments","Card details entered by hand","3.2% + 15¢")]}),
+    SEC("Devices and products",{rows:[R("Omni Register","Counter display for seller and customer","$999"),R("Omni Terminal","Handheld tableside terminal","$399"),R("Omni Stand","Tablet stand for the counter","$249"),R("Omni Tap","Screenless reader paired with the phone app","$69"),R("Memberships and customer portal","Recurring plans, member self-service and recovery","Included")],actions:[A("See devices","Opening Devices",{goto:"devices"})]})]),
+    TAB("invoice-history","Invoice history",[SEC("Omni invoices",{rows:[R("November 2026","Processing and product fees","Paid"),R("October 2026","Processing and product fees","Paid"),R("September 2026","Processing and product fees","Paid")],actions:[A("Download latest invoice","Latest Omni invoice prepared for download ✓")]})]),
+    TAB("fees","Fees",[SEC("Fee breakdown",{rows:[R("Today","96 payments · gross $3,842.16","$65.68 fees"),R("RenPay savings","31% of sales paid by RenPay QR","$33.09 avoided"),R("Dispute fee","Only if a dispute is lost","$15.00")],toggles:[T("Email a monthly fee summary",1),T("Alfie explains unusual fee changes",1)]})])
+  ]),
+  PAGE("compliance","Account settings","▤","Compliance and documents","PCI compliance, identity documents, agreements and legacy exports.",[
+    TAB("documents","Documents",[SEC("Verification",{rows:[R("Business registration","Maple & Main Café Inc.","Verified"),R("Owner identity","Government ID checked","Verified"),R("PCI compliance","Handled by certified processors","Covered"),R("Processing agreement","Licensed partner terms","Accepted")],actions:[A("Upload document","Document upload started ✓"),A("Download agreements","Agreements prepared for download ✓")]})])
+  ]),
+  PAGE("data","Account settings","⬡","Data and privacy","Exports, retention, customer data requests and account closure.",[
+    TAB("exports","Exports",[SEC("Your data",{fields:[F("Export format","select","CSV",{options:["CSV","JSON"]}),F("Scheduled export","select","Monthly",{options:["Off","Weekly","Monthly","Quarterly"]})],toggles:[T("Include customer contact details in exports",0),T("Email export links only to owners",1)],actions:[A("Export account data","Account export prepared. A secure download link was emailed ✓")]})]),
+    TAB("danger","Danger zone",[SEC("Close or transfer",{note:"Closing stops new payments and memberships after final payouts and tax reserve are settled. This preview does not close anything.",fields:[F("Type CLOSE to confirm","text","",{placeholder:"CLOSE"})],actions:[A("Request account closure","Closure request recorded for owner review. Nothing has closed ✓",{danger:1,confirmField:"Type CLOSE to confirm",confirmValue:"CLOSE"})]})])
+  ]),
+
+  PAGE("payments","Product settings","▣","Payments","Payment methods, RenPay QR, Interac, tipping, refunds and receipts.",[
+    TAB("methods","Payment methods",[SEC("Accepted at checkout",{toggles:[T("Cards, tap and chip",1),T("Interac debit",1),T("RenPay QR",1),T("Apple Pay and Google Pay",1),T("Cash",1),T("Gift cards",1)],fields:[F("Default payment method","select","RenPay QR",{options:["RenPay QR","Card","Interac","Cash"]})]})]),
+    TAB("tipping","Tipping",[SEC("Tip prompt",{note:"Tipping is also managed on the Team screen, where recorded tips and pooling live.",toggles:[T("Accept tips",1),T("Allow a custom tip amount",1)],fields:[F("Preset 1 (%)","number","15",{min:0,max:100}),F("Preset 2 (%)","number","18",{min:0,max:100}),F("Preset 3 (%)","number","20",{min:0,max:100}),F("How tips are shared","select","Pooled across the shift",{options:["Pooled across the shift","Kept by each team member"]})],actions:[A("Open tipping and recorded tips","Opening Team tipping settings",{goto:"team"})]})]),
+    TAB("refunds","Refunds",[SEC("Refund rules",{fields:[F("Refund window (days)","number","30",{min:0}),F("Manager approval above ($)","number","50",{min:0})],toggles:[T("Allow refunds to original payment method",1),T("Email refund receipts",1),T("Alfie flags duplicate charges",1)]})])
+  ]),
+  PAGE("pos","Product settings","▥","Point of sale and devices","Register, Stand, Terminal, Tap, printers, cash drawer and offline mode.",[
+    TAB("devices","Devices",[SEC("Paired devices",{rows:[R("Register 1","Danforth counter · customer display on","Online"),R("Omni Terminal","Tableside · battery 82%","Online"),R("Omni Reader","Market stall · battery 24%","Charge soon")],actions:[A("Open Devices","Opening Devices and cash drawer",{goto:"devices"}),A("Pair a device","Pairing started. Enter the code shown on the device ✓",{goto:"devices"})]})]),
+    TAB("counter","Counter setup",[SEC("At the counter",{toggles:[T("Customer display shows items and total",1),T("Print receipts automatically",0),T("Open cash drawer on cash sales",1),T("Offline payments when internet drops",1)],fields:[F("Offline limit per payment ($)","number","100",{min:0}),F("Receipt printer","select","Counter printer",{options:["Counter printer","Kitchen printer","No printer"]})]})])
+  ]),
+  PAGE("checkout","Product settings","⬔","Checkout and payment links","Online checkout, payment links, QR codes and buy buttons.",[
+    TAB("checkout","Checkout",[SEC("Online checkout",{fields:[F("Checkout display name","text","Maple & Main Café",{required:1}),F("Success message","text","Order confirmed. See you soon."),F("Abandoned checkout reminder","select","After 2 hours",{options:["Off","After 30 minutes","After 2 hours","Next day"]})],toggles:[T("RenPay at online checkout",1),T("Apple Pay and Google Pay",1),T("Save cards for returning customers",1)],actions:[A("Preview online checkout","Opening Omni online checkout",{href:"sample-4.html"})]})]),
+    TAB("links","Payment links",[SEC("Links and QR",{toggles:[T("Payment links expire after 7 days",1),T("Allow customers to enter their own amount",0),T("Show RenPay QR on printed receipts",1)],actions:[A("Create payment link","Payment link draft created ✓",{goto:"payments"})]})])
+  ]),
+  PAGE("memberships","Product settings","◎","Memberships and customer portal","Plans, freezes, failed payment recovery and member self-service.",[
+    TAB("memberships","Memberships",[SEC("Recurring members",{rows:[R("Coffee Club","$29 per month","Active"),R("Beans at Home","$39 per month","Active"),R("All-Access Café","$79 per month","Active")],toggles:[T("Members can freeze or pause",1),T("Alfie recovers failed membership payments",1),T("Send renewal reminders",1)],actions:[A("Open Memberships","Opening Memberships",{goto:"memberships"})]})]),
+    TAB("portal","Customer portal",[SEC("Optional hosted portal",{note:"Businesses with their own account pages can keep them and let Omni power the recurring payment behind the scenes.",toggles:[T("Customer portal enabled",1),T("Members can update card",1),T("Members can change plan",1),T("Members can pause",1),T("Members can cancel",1),T("Members can download invoices",1)],actions:[A("Preview portal","Opening customer portal preview",{href:"sample-8.html"}),A("Copy portal link","Portal link copied ✓")]})])
+  ]),
+  PAGE("loyalty","Product settings","✦","Loyalty","Points, rewards, enrolment and member recognition.",[
+    TAB("program","Program",[SEC("Maple & Main Rewards",{fields:[F("Program name","text","Maple & Main Rewards",{required:1}),F("Points per $1","number","1",{min:0,step:"0.5"}),F("Reward at points","number","400",{min:1}),F("Reward","text","Free latte",{required:1})],toggles:[T("Program active",1),T("Enrol RenPay customers automatically",1)],actions:[A("Open Loyalty","Opening Loyalty",{goto:"loyalty"})]})])
+  ]),
+  PAGE("campaigns","Product settings","➤","Campaigns","Offers, audiences, channels and sending rules.",[
+    TAB("sending","Sending",[SEC("Campaign defaults",{fields:[F("Default channel","select","Email",{options:["Email","SMS","RenPay QR and receipts","Counter sign"]}),F("Quiet hours start","time","21:00"),F("Quiet hours end","time","08:00")],toggles:[T("Only send to opted-in customers",1),T("Alfie suggests quiet-hour offers",1)],actions:[A("Open Campaigns","Opening Campaigns",{goto:"campaigns"})]})])
+  ]),
+  PAGE("items","Product settings","▦","Items and inventory","Catalogue, stock alerts, taxes by item and supplier orders.",[
+    TAB("inventory","Inventory",[SEC("Stock",{fields:[F("Low stock threshold","number","6",{min:0}),F("Default category","select","Drinks",{options:["Drinks","Food","Retail","Other"]})],toggles:[T("Track inventory",1),T("Alfie prepares supplier orders",1),T("Warn before selling out-of-stock items",1)],actions:[A("Open Items and inventory","Opening Items and inventory",{goto:"items"})]})])
+  ]),
+  PAGE("orders","Product settings","☰","Orders","Pickup, fulfilment, order notifications and kitchen flow.",[
+    TAB("fulfilment","Fulfilment",[SEC("Order flow",{fields:[F("Default preparation time (minutes)","number","10",{min:0}),F("Pickup instructions","text","Collect at the Danforth counter.")],toggles:[T("Accept online pickup orders",1),T("Notify customers when ready",1),T("Print kitchen tickets",1)],actions:[A("Open Orders","Opening Orders",{goto:"orders"})]})])
+  ]),
+  PAGE("invoices","Product settings","▤","Invoices","Invoice branding, due dates, reminders and payment options.",[
+    TAB("invoicing","Invoicing",[SEC("Invoice defaults",{fields:[F("Payment terms","select","Due in 14 days",{options:["Due on receipt","Due in 7 days","Due in 14 days","Due in 30 days"]}),F("Invoice prefix","text","MM-"),F("Late reminder","select","3 days after due date",{options:["Off","On due date","3 days after due date","7 days after due date"]})],toggles:[T("Accept RenPay on invoices",1),T("Accept cards on invoices",1),T("Alfie sends polite reminders",1)],actions:[A("Open Invoices","Opening Invoices",{goto:"invoices"})]})])
+  ]),
+  PAGE("disputes","Product settings","⬣","Disputes","Chargeback alerts, evidence and Alfie dispute preparation.",[
+    TAB("evidence","Evidence",[SEC("Dispute handling",{toggles:[T("Alfie gathers evidence automatically",1),T("Alert owners immediately",1),T("Require approval before submitting evidence",1)],rows:[R("Open dispute","$86.20 · evidence due Dec 24","Ready")],actions:[A("Review dispute","Opening Disputes",{goto:"disputes"})]})])
+  ]),
+  PAGE("reports","Product settings","▥","Reports and exports","Sales, payment methods, items, team, taxes, transactions and loss.",[
+    TAB("reports","Reports",[SEC("Reporting defaults",{fields:[F("Week starts on","select","Monday",{options:["Monday","Sunday"]}),F("Scheduled summary","select","Weekly",{options:["Off","Daily","Weekly","Monthly"]}),F("Export format","select","CSV",{options:["CSV","PDF"]})],toggles:[T("Include loss and void flags",1),T("Alfie explains report changes",1)],actions:[A("Open Reports","Opening Reports",{goto:"reports"})]})])
+  ]),
+  PAGE("notifications","Product settings","♪","Notifications","Operational alerts for payments, payouts, stock, devices and disputes.",[
+    TAB("alerts","Alerts",[SEC("Business alerts",{toggles:[T("Payment declined alerts",1),T("Payout sent alerts",1),T("Low stock alerts",1),T("Device battery and offline alerts",1),T("Dispute deadline alerts",1),T("Membership failed payment alerts",1)]})])
+  ]),
+  PAGE("developers","Product settings","⌘","Developers","API keys, webhooks, sandbox, logs and integration settings.",[
+    TAB("api","API and webhooks",[SEC("Developer access",{rows:[R("Developer Console","Keys, webhooks, logs, sandbox and workbench","Private"),R("Documentation","Guides for accepting payments and billing","Public"),R("API reference","Endpoints, parameters and Try it","Public")],toggles:[T("Email owners about API errors",1),T("Require approval for live key changes",1)],actions:[A("Open Developer Console","Opening Developer Console",{href:"sample-6.html"}),A("Open Documentation","Opening Documentation",{href:"sample-7.html"}),A("Open API reference","Opening API reference",{href:"sample-9.html"})]})])
+  ]),
+
+  PAGE("alfie","Alfie settings","✧","Alfie","Reconciliation, tax reserve, prepared actions, insights and payroll summary.",[
+    TAB("overview","Overview",[SEC("What Alfie does",{note:"Alfie reconciles payments, sets tax aside, prepares payouts and flags exceptions. Sensitive actions still need your approval.",toggles:[T("Reconcile payments automatically",1),T("Set HST aside from every sale",1),T("Prepare payout explanations",1),T("Flag unusual fees, voids and loss",1)]})]),
+    TAB("actions","Prepared actions",[SEC("Approval level",{fields:[F("Auto-approve refunds up to ($)","number","0",{min:0}),F("Auto-order low stock up to ($)","number","0",{min:0})],toggles:[T("Prepare payment links for declined payments",1),T("Prepare supplier orders",1),T("Recover failed membership payments",1),T("Gather dispute evidence",1)]})]),
+    TAB("insights","Insights",[SEC("Insights and summaries",{fields:[F("Morning summary time","time","08:00"),F("Weekly review day","select","Monday",{options:["Monday","Tuesday","Wednesday","Thursday","Friday"]})],toggles:[T("Daily cash flow summary",1),T("Weekly sales and labour insight",1),T("RenPay savings insight",1)]})]),
+    TAB("payroll","Payroll summary",[SEC("Optional setup, export only",{payroll:1})])
+  ])
+  ];
+
+  const byId = {};
+  PAGES.forEach(p => byId[p.id] = p);
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("omni-s2-settings-v1") || "{}"); }catch(e){ saved = {}; }
+  function persist(){ try{ localStorage.setItem("omni-s2-settings-v1", JSON.stringify(saved)); }catch(e){} }
+  function toast(msg){
+    const t = $("#s2-toast"), m = $("#s2-toast-msg"), u = $("#s2-toast-undo");
+    if(!t || !m){ return; }
+    m.textContent = msg; if(u) u.hidden = true; t.hidden = false;
+    clearTimeout(toast._timer); toast._timer = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+  function fieldHtml(page,tab,sec,f,i){
+    const name = page.id+"."+tab.id+"."+f.label;
+    const val = Object.prototype.hasOwnProperty.call(saved,name) ? saved[name] : f.value;
+    const id = "set-" + name.replace(/[^a-z0-9]+/gi,"-").toLowerCase() + "-" + i;
+    let control = "";
+    if(f.type === "select"){
+      control = '<select id="'+id+'" name="'+esc(name)+'"'+(f.required?" required":"")+'>' + (f.options||[]).map(o => '<option'+(o===val?" selected":"")+'>'+esc(o)+'</option>').join("") + '</select>';
+    } else {
+      control = '<input id="'+id+'" name="'+esc(name)+'" type="'+esc(f.type)+'" value="'+esc(val)+'"' +
+        (f.required?" required":"") + (f.readonly?" readonly":"") +
+        (f.min!==undefined?' min="'+f.min+'"':"") + (f.max!==undefined?' max="'+f.max+'"':"") +
+        (f.step?' step="'+f.step+'"':"") + (f.placeholder?' placeholder="'+esc(f.placeholder)+'"':"") + '>';
+    }
+    return '<div class="field"><label for="'+id+'">'+esc(f.label)+(f.required?" *":"")+'</label>'+control+'</div>';
+  }
+  function toggleHtml(page,tab,t,i){
+    const name = page.id+"."+tab.id+"."+t.label;
+    const on = Object.prototype.hasOwnProperty.call(saved,name) ? !!saved[name] : t.on;
+    return '<div class="switch-row"><span>'+esc(t.label)+(t.note?'<small class="s2-set-note">'+esc(t.note)+'</small>':"")+'</span><span class="switch"><input type="checkbox" name="'+esc(name)+'" role="switch" aria-checked="'+on+'" aria-label="'+esc(t.label)+'"'+(on?" checked":"")+'><i></i></span></div>';
+  }
+  function payrollHtml(){
+    return '<div class="switch-row"><span>Let Alfie prepare a payroll summary</span><span class="switch"><input type="checkbox" id="s2-payroll-enabled" role="switch" aria-checked="false" aria-label="Let Alfie prepare a payroll summary"><i></i></span></div>' +
+    '<p class="panel-note">Alfie calculates hours and tips from Omni data into a summary you export to your payroll provider or tool. Omni does not run payroll: deductions, remittances and filing stay with your provider. Nothing is prepared unless you turn this on.</p>' +
+    '<div id="s2-payroll-options" hidden><div class="s2-form-grid">' +
+    '<div class="field"><label for="s2-payroll-period">Pay period</label><select id="s2-payroll-period"><option value="weekly" selected>Weekly</option><option value="biweekly">Biweekly</option></select></div>' +
+    '<div class="field"><label for="s2-payroll-format">Export format</label><select id="s2-payroll-format"><option value="csv" selected>CSV</option></select></div></div>' +
+    '<div class="switch-row"><span>Include recorded tips in the summary</span><span class="switch"><input type="checkbox" id="s2-payroll-tips" role="switch" aria-checked="true" aria-label="Include recorded tips in the summary" checked><i></i></span></div></div>' +
+    '<p class="panel-note" id="s2-payroll-settings-status" role="status">Off. Alfie is not preparing a payroll summary.</p>';
+  }
+  function sectionHtml(page,tab,sec){
+    let h = '<article class="panel span2 s2-set-panel"><div class="panel-head"><h3>'+esc(sec.title)+'</h3></div>';
+    if(sec.note) h += '<p class="panel-note s2-set-lede">'+esc(sec.note)+'</p>';
+    if(sec.payroll) h += payrollHtml();
+    if(sec.rows) h += sec.rows.map(r => '<div class="dev-row"><div><strong>'+esc(r.title)+'</strong><small>'+esc(r.sub)+'</small></div><span class="status ok">'+esc(r.value)+'</span></div>').join("");
+    if(sec.fields) h += '<div class="set-form s2-set-fields">' + sec.fields.map((f,i) => fieldHtml(page,tab,sec,f,i)).join("") + '</div>';
+    if(sec.toggles) h += sec.toggles.map((t,i) => toggleHtml(page,tab,t,i)).join("");
+    if(sec.actions) h += '<div class="s2-set-actions">' + sec.actions.map(a =>
+      '<button type="button" class="btn '+(a.danger?"btn-ghost-dark s2-set-danger":"btn-ghost-dark")+' btn-sm" data-s2-set-action="'+esc(a.label)+'" data-msg="'+esc(a.msg)+'"' +
+      (a.goto?' data-goto="'+esc(a.goto)+'"':"") + (a.href?' data-href="'+esc(a.href)+'"':"") +
+      (a.confirmField?' data-confirm-field="'+esc(a.confirmField)+'" data-confirm-value="'+esc(a.confirmValue)+'"':"") + '>'+esc(a.label)+'</button>').join("") + '</div>';
+    return h + '</article>';
+  }
+  function pageHtml(page){
+    const tabs = page.tabs.map((tab,i) =>
+      '<button type="button" role="tab" class="s2-set-tab'+(i===0?" active":"")+'" data-s2-set-tab="'+tab.id+'" aria-selected="'+(i===0)+'">'+esc(tab.title)+'</button>').join("");
+    const panels = page.tabs.map((tab,i) =>
+      '<form class="s2-set-tabpanel" data-s2-set-panel="'+tab.id+'" novalidate'+(i===0?"":" hidden")+'>' +
+      '<div class="dash-grid">' + tab.sections.map(sec => sectionHtml(page,tab,sec)).join("") + '</div>' +
+      '<p class="s2-form-error" role="alert" hidden></p>' +
+      '<div class="s2-set-savebar"><button type="button" class="btn btn-ghost-dark" data-s2-set-back>All settings</button><span class="s2-set-saved" role="status" hidden>Saved ✓</span><button type="submit" class="btn btn-dark">Save changes</button></div></form>').join("");
+    return '<div class="s2-set-page" data-s2-set-page="'+page.id+'" hidden>' +
+      '<button type="button" class="s2-set-crumb" data-s2-set-back>Settings</button>' +
+      '<h3 class="s2-set-title">'+esc(page.title)+'</h3><p class="s2-set-desc">'+esc(page.desc)+'</p>' +
+      (page.tabs.length > 1 ? '<div class="s2-set-tabs" role="tablist" aria-label="'+esc(page.title)+' sections">'+tabs+'</div>' : '<div class="s2-set-tabs" role="tablist" aria-label="'+esc(page.title)+' sections">'+tabs+'</div>') +
+      panels + '</div>';
+  }
+  const groups = ["Personal settings","Account settings","Product settings","Alfie settings"];
+  root.innerHTML =
+    '<div class="s2-set-home" data-s2-set-home>' +
+      '<div class="s2-set-searchrow"><label class="s2-set-search"><span aria-hidden="true">⌕</span><input type="search" id="s2-set-search" placeholder="Search settings" aria-label="Search settings"></label><span class="s2-set-count" id="s2-set-count" role="status"></span></div>' +
+      groups.map(g => '<section class="s2-set-group" data-s2-set-group="'+esc(g)+'"><h3>'+esc(g)+'</h3><div class="s2-set-grid">' +
+        PAGES.filter(p => p.group === g).map(p =>
+          '<button type="button" class="s2-set-entry" data-s2-set-open="'+p.id+'" data-search="'+esc((p.title+" "+p.desc+" "+g).toLowerCase())+'">' +
+          '<span class="s2-set-ico" aria-hidden="true">'+esc(p.icon)+'</span><span><strong>'+esc(p.title)+'</strong><small>'+esc(p.desc)+'</small></span></button>').join("") +
+        '</div></section>').join("") +
+      '<p class="panel-note" id="s2-set-empty" hidden>No settings match that search.</p>' +
+    '</div>' + PAGES.map(pageHtml).join("");
+
+  const home = $("[data-s2-set-home]", root);
+  function showPage(id, tabId, push){
+    const page = byId[id];
+    home.hidden = !!page;
+    $$("[data-s2-set-page]", root).forEach(el => { el.hidden = !page || el.dataset.s2SetPage !== id; });
+    if(page){
+      const tab = page.tabs.find(t => t.id === tabId) || page.tabs[0];
+      const pageEl = $('[data-s2-set-page="'+id+'"]', root);
+      $$("[data-s2-set-tab]", pageEl).forEach(b => {
+        const on = b.dataset.s2SetTab === tab.id;
+        b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on));
+      });
+      $$("[data-s2-set-panel]", pageEl).forEach(p => { p.hidden = p.dataset.s2SetPanel !== tab.id; });
+      if(push){
+        const hash = "#settings/" + id + (tab.id !== page.tabs[0].id ? "/" + tab.id : "");
+        if(location.hash !== hash) history.pushState(null,"",hash);
+      }
+    } else if(push && location.hash !== "#settings"){
+      history.pushState(null,"","#settings");
+    }
+  }
+  function fromHash(){
+    const parts = location.hash.slice(1).split("/");
+    if(parts[0] !== "settings") return;
+    openDashScreen("settings");
+    showPage(parts[1] || "", parts[2] || "", false);
+  }
+  root.addEventListener("click", e => {
+    const open = e.target.closest("[data-s2-set-open]");
+    if(open){ showPage(open.dataset.s2SetOpen, "", true); return; }
+    if(e.target.closest("[data-s2-set-back]")){ showPage("", "", true); return; }
+    const tabBtn = e.target.closest("[data-s2-set-tab]");
+    if(tabBtn){
+      const pageEl = tabBtn.closest("[data-s2-set-page]");
+      showPage(pageEl.dataset.s2SetPage, tabBtn.dataset.s2SetTab, true);
+      return;
+    }
+    const act = e.target.closest("[data-s2-set-action]");
+    if(act){
+      if(act.dataset.confirmField){
+        const form = act.closest("form");
+        const input = form ? $$("input", form).find(i => i.name.endsWith("." + act.dataset.confirmField)) : null;
+        if(!input || input.value.trim() !== act.dataset.confirmValue){
+          const err = form ? $(".s2-form-error", form) : null;
+          if(err){ err.textContent = "Type " + act.dataset.confirmValue + " to confirm first."; err.hidden = false; }
+          if(input) input.focus();
+          return;
+        }
+      }
+      toast(act.dataset.msg);
+      if(act.dataset.href){ window.location.href = act.dataset.href; return; }
+      if(act.dataset.goto){
+        if(act.dataset.goto === "reports"){
+          const r = document.querySelector('[data-s2-report-link="summary"]');
+          if(r) r.click();
+        } else {
+          const link = document.querySelector('[data-dash-link="'+act.dataset.goto+'"]');
+          if(link) link.click();
+        }
+      }
+    }
+  });
+  root.addEventListener("change", e => {
+    if(e.target.matches('.switch input[type="checkbox"]')) e.target.setAttribute("aria-checked", String(e.target.checked));
+  });
+  root.addEventListener("submit", e => {
+    e.preventDefault();
+    const form = e.target;
+    const err = $(".s2-form-error", form);
+    let firstBad = null, message = "";
+    $$("input,select", form).forEach(input => {
+      if(!input.name) return;
+      const label = (form.querySelector('label[for="'+input.id+'"]') || {}).textContent || input.name;
+      let bad = "";
+      if(input.required && !String(input.value).trim()) bad = label.replace(" *","") + " is required.";
+      else if(input.type === "email" && input.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value)) bad = "Enter a valid email address.";
+      else if(input.type === "url" && input.value && !/^https?:\/\//.test(input.value)) bad = "Enter a full URL starting with https://.";
+      else if(input.type === "number" && input.value !== ""){
+        const n = Number(input.value);
+        if(isNaN(n)) bad = label + " must be a number.";
+        else if(input.min !== "" && n < Number(input.min)) bad = label + " must be at least " + input.min + ".";
+        else if(input.max !== "" && n > Number(input.max)) bad = label + " must be at most " + input.max + ".";
+      }
+      input.setAttribute("aria-invalid", bad ? "true" : "false");
+      if(bad && !firstBad){ firstBad = input; message = bad; }
+    });
+    if(firstBad){
+      if(err){ err.textContent = message; err.hidden = false; }
+      firstBad.focus();
+      return;
+    }
+    if(err) err.hidden = true;
+    $$("input,select", form).forEach(input => {
+      if(!input.name) return;
+      saved[input.name] = input.type === "checkbox" ? input.checked : input.value;
+    });
+    persist();
+    const savedEl = $(".s2-set-saved", form);
+    if(savedEl){ savedEl.hidden = false; setTimeout(() => { savedEl.hidden = true; }, 2200); }
+    const pageEl = form.closest("[data-s2-set-page]");
+    toast((pageEl ? byId[pageEl.dataset.s2SetPage].title : "Settings") + " saved ✓");
+  });
+  const search = $("#s2-set-search", root);
+  const count = $("#s2-set-count", root);
+  function applySearch(){
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    $$("[data-s2-set-open]", root).forEach(entry => {
+      const show = !q || entry.dataset.search.includes(q);
+      entry.hidden = !show;
+      if(show) visible++;
+    });
+    $$("[data-s2-set-group]", root).forEach(g => {
+      g.hidden = !$$("[data-s2-set-open]", g).some(e => !e.hidden);
+    });
+    $("#s2-set-empty", root).hidden = visible !== 0;
+    count.textContent = q ? visible + (visible === 1 ? " setting" : " settings") : PAGES.length + " settings areas";
+  }
+  if(search) search.addEventListener("input", applySearch);
+  applySearch();
+  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("popstate", fromHash);
+  fromHash();
+})();
 
 /* ---------- (l) Clip carousel below the hero ---------- */
 (function(){

@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("omni-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=83">
+<link rel="stylesheet" href="assets/style.css?v=84">
 <link rel="icon" href="assets/omni-mark.svg" type="image/svg+xml">
 <style id="omni-logo-styles">
   /* OMNI logo: the word omni in a bold connected script (Lobster Two italic), one flowing word,
@@ -730,44 +730,7 @@
 </section>
 
 <section class="dash-screen" data-screen="settings" hidden>
-  <div class="dash-grid">
-    <article class="panel span2">
-      <div class="panel-head"><h3>Business profile</h3><small>Maple &amp; Main Café</small></div>
-      <form class="set-form" id="settings-form">
-        <div class="field"><label for="set-name">Business name</label><input id="set-name" type="text" value="Maple &amp; Main Café"></div>
-        <div class="field"><label for="set-address">Address</label><input id="set-address" type="text" value="2148 Danforth Ave, Toronto, ON"></div>
-        <div class="field"><label for="set-phone">Phone</label><input id="set-phone" type="tel" value="(416) 555-0148"></div>
-        <div class="field"><label for="set-email">Email</label><input id="set-email" type="email" value="hello@mapleandmain.ca"></div>
-        <div class="field"><label for="set-hst">HST rate (%)</label><input id="set-hst" type="number" value="13" min="0" max="30" step="0.1"></div>
-      </form>
-    </article>
-    <article class="panel span2">
-      <div class="panel-head"><h3>Linked account</h3><small>Where Omni payouts land</small></div>
-      <div class="dev-row"><div><strong>Bank account</strong><small>Maple &amp; Main Café · Payouts, tax reserve and supplier reserve</small></div><span class="status ok">Linked</span></div>
-      <p class="panel-note">Omni is for any business. Payouts land in your linked bank account, whichever bank you use, and Alfie keeps the tax reserve separate. If you also hold a Renda Business account you can link that instead, but no Renda account is required to use Omni.</p>
-    </article>
-    <article class="panel span2" id="s2-payroll-settings">
-      <div class="panel-head"><h3>Payroll summary</h3><small>Optional setup · Export only</small></div>
-      <div class="switch-row"><span>Let Alfie prepare a payroll summary</span><span class="switch"><input type="checkbox" id="s2-payroll-enabled" role="switch" aria-checked="false" aria-label="Let Alfie prepare a payroll summary"><i></i></span></div>
-      <p class="panel-note">Alfie calculates hours and tips from Omni data into a summary you export to your payroll provider or tool. Omni does not run payroll: deductions, remittances and filing stay with your provider. Nothing is prepared unless you turn this on.</p>
-      <div id="s2-payroll-options" hidden>
-        <div class="s2-form-grid">
-          <div class="field"><label for="s2-payroll-period">Pay period</label><select id="s2-payroll-period"><option value="weekly" selected>Weekly</option><option value="biweekly">Biweekly</option></select></div>
-          <div class="field"><label for="s2-payroll-format">Export format</label><select id="s2-payroll-format"><option value="csv" selected>CSV</option></select></div>
-        </div>
-        <div class="switch-row"><span>Include recorded tips in the summary</span><span class="switch"><input type="checkbox" id="s2-payroll-tips" role="switch" aria-checked="true" aria-label="Include recorded tips in the summary" checked><i></i></span></div>
-      </div>
-      <p class="panel-note" id="s2-payroll-settings-status" role="status">Off. Alfie is not preparing a payroll summary.</p>
-    </article>
-    <article class="panel span2">
-      <div class="panel-head"><h3>Receipts &amp; notifications</h3><small>Applied instantly</small></div>
-      <div class="switch-row"><span>Email receipts to customers</span><span class="switch"><input type="checkbox" id="set-tgl-email" checked><i></i></span></div>
-      <div class="switch-row"><span>Print paper receipts</span><span class="switch"><input type="checkbox" id="set-tgl-print"><i></i></span></div>
-      <div class="switch-row"><span>Payout notifications</span><span class="switch"><input type="checkbox" id="set-tgl-payout" checked><i></i></span></div>
-      <div class="switch-row"><span>Inventory alerts from Alfie</span><span class="switch"><input type="checkbox" id="set-tgl-stock" checked><i></i></span></div>
-      <div class="set-actions"><button class="btn btn-dark" id="settings-save" type="button">Save changes</button></div>
-    </article>
-  </div>
+  <div id="s2-settings-root"></div>
 </section>
         </div>
 
@@ -974,6 +937,6 @@
 </aside>
 <div class="s2-toast" id="s2-toast" role="status" aria-live="polite" hidden><span id="s2-toast-msg"></span><button type="button" id="s2-toast-undo" hidden>Undo</button></div>
 
-<script src="assets/app.js?v=83"></script>
+<script src="assets/app.js?v=84"></script>
 </body>
 </html>
