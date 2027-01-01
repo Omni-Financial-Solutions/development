@@ -289,3 +289,12 @@ items/inventory, orders, invoices, disputes, reports, notifications,
 developers and Alfie, with the payroll summary opt-in preserved.
 Working forms, toggles, validation, save persistence and hash routes
 (#settings, #settings/business/tax-details). Assets ?v=84.
+
+SETTINGS POLISH 2026-12-31: main Settings landing spaced into
+section cards on the dashboard background (Personal, Account, Product
+and Alfie), entries with larger padding and hover/focus states.
+Alfie rail and drawer start closed when entering Settings and only
+open when the user opens them. Every Settings subpage standardized:
+breadcrumb pill, sticky tabs, bordered panels, aligned status rows,
+consistent fields/toggles/actions, sticky save bar, scroll-to-top and
+focus on entry/tab/back, mobile and dark cleanup. Assets ?v=85.

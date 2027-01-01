@@ -623,17 +623,30 @@ $$(".alfie-homehip").forEach(bindAlfieChip);
 
 /* ---------- (k) Dashboard sub-screens (first dashboard only) ---------- */
 const DASH_TITLES = {overview:"Good evening, Jordan", payments:"Payments", orders:"Orders", invoices:"Invoices", items:"Items & inventory", customers:"Customers", team:"Team", devices:"Devices", payouts:"Payouts", memberships:"Memberships", loyalty:"Loyalty", campaigns:"Campaigns", reports:"Reports", disputes:"Disputes", settings:"Settings"};
+let currentDashScreen = "";
 function openDashScreen(name){
+  const enteringSettings = name === "settings" && currentDashScreen !== "settings";
+  currentDashScreen = name;
   $$("#view-dashboard [data-dash-link]").forEach(l => l.classList.toggle("active", l.dataset.dashLink === name));
   $$("#view-dashboard .dash-screen").forEach(sc => { sc.hidden = sc.dataset.screen !== name; });
   const h2 = $("#view-dashboard .dash-head h2");
   if(h2 && DASH_TITLES[name]) h2.textContent = DASH_TITLES[name];
+  /* Settings starts with Alfie closed: collapse the rail and close the
+     drawer on entry only, so the user can still open either while there. */
+  if(enteringSettings){
+    closeAlfieDrawer();
+    const dashBody = $("#view-dashboard .dash-body");
+    if(dashBody) dashBody.classList.add("alfie-homeollapsed");
+  }
 }
 $$("#view-dashboard [data-dash-link]").forEach(link => link.addEventListener("click", e => {
   e.preventDefault();
   const name = link.dataset.dashLink;
   openDashScreen(name);
   if(location.hash !== "#" + name) history.pushState(null, "", "#" + name);
+  /* pushState does not fire hashchange; Settings needs it to return to
+     its landing when the sidebar link is used from a subpage. */
+  if(name === "settings") window.dispatchEvent(new HashChangeEvent("hashchange"));
 }));
 /* Deep links: sample-2.html#memberships opens that screen on load,
    and hash/back navigation keeps the screen in sync. Report screens
@@ -822,8 +835,8 @@ if($("#view-dashboard")){
       '<p class="s2-form-error" role="alert" hidden></p>' +
       '<div class="s2-set-savebar"><button type="button" class="btn btn-ghost-dark" data-s2-set-back>All settings</button><span class="s2-set-saved" role="status" hidden>Saved ✓</span><button type="submit" class="btn btn-dark">Save changes</button></div></form>').join("");
     return '<div class="s2-set-page" data-s2-set-page="'+page.id+'" hidden>' +
-      '<button type="button" class="s2-set-crumb" data-s2-set-back>Settings</button>' +
-      '<h3 class="s2-set-title">'+esc(page.title)+'</h3><p class="s2-set-desc">'+esc(page.desc)+'</p>' +
+      '<button type="button" class="s2-set-crumb" data-s2-set-back><span aria-hidden="true">←</span> All settings</button>' +
+      '<h3 class="s2-set-title" tabindex="-1">'+esc(page.title)+'</h3><p class="s2-set-desc">'+esc(page.desc)+'</p>' +
       (page.tabs.length > 1 ? '<div class="s2-set-tabs" role="tablist" aria-label="'+esc(page.title)+' sections">'+tabs+'</div>' : '<div class="s2-set-tabs" role="tablist" aria-label="'+esc(page.title)+' sections">'+tabs+'</div>') +
       panels + '</div>';
   }
@@ -831,7 +844,7 @@ if($("#view-dashboard")){
   root.innerHTML =
     '<div class="s2-set-home" data-s2-set-home>' +
       '<div class="s2-set-searchrow"><label class="s2-set-search"><span aria-hidden="true">⌕</span><input type="search" id="s2-set-search" placeholder="Search settings" aria-label="Search settings"></label><span class="s2-set-count" id="s2-set-count" role="status"></span></div>' +
-      groups.map(g => '<section class="s2-set-group" data-s2-set-group="'+esc(g)+'"><h3>'+esc(g)+'</h3><div class="s2-set-grid">' +
+      groups.map(g => '<section class="s2-set-group" data-s2-set-group="'+esc(g)+'"><div class="s2-set-group-head"><h3>'+esc(g)+'</h3><span class="s2-set-group-count">'+PAGES.filter(p => p.group === g).length+(PAGES.filter(p => p.group === g).length===1?' area':' areas')+'</span></div><div class="s2-set-grid">' +
         PAGES.filter(p => p.group === g).map(p =>
           '<button type="button" class="s2-set-entry" data-s2-set-open="'+p.id+'" data-search="'+esc((p.title+" "+p.desc+" "+g).toLowerCase())+'">' +
           '<span class="s2-set-ico" aria-hidden="true">'+esc(p.icon)+'</span><span><strong>'+esc(p.title)+'</strong><small>'+esc(p.desc)+'</small></span></button>').join("") +
@@ -842,6 +855,7 @@ if($("#view-dashboard")){
   const home = $("[data-s2-set-home]", root);
   function showPage(id, tabId, push){
     const page = byId[id];
+    const interacted = !!push;
     home.hidden = !!page;
     $$("[data-s2-set-page]", root).forEach(el => { el.hidden = !page || el.dataset.s2SetPage !== id; });
     if(page){
@@ -858,6 +872,14 @@ if($("#view-dashboard")){
       }
     } else if(push && location.hash !== "#settings"){
       history.pushState(null,"","#settings");
+    }
+    if(interacted){
+      const top = root.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({top:Math.max(0,top),behavior:"auto"});
+      if(page){
+        const title = $('[data-s2-set-page="'+id+'"] .s2-set-title', root);
+        if(title) title.focus({preventScroll:true});
+      }
     }
   }
   function fromHash(){
