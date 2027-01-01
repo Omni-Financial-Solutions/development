@@ -298,3 +298,13 @@ open when the user opens them. Every Settings subpage standardized:
 breadcrumb pill, sticky tabs, bordered panels, aligned status rows,
 consistent fields/toggles/actions, sticky save bar, scroll-to-top and
 focus on entry/tab/back, mobile and dark cleanup. Assets ?v=85.
+
+SETTINGS ROOT CARDS 2026-12-31: Settings boxes pulled back to the
+business dashboard root design thesis. Section and subpage surfaces
+are the Overview .panel itself (24px radius, no border, 24px padding
+scaling to 28/32px wide, panel shadow); entries are the insight/
+exception inner card (20px radius, 1px line, 18px padding, inner
+shadow, no hover lift); search and fields use setup-input tokens
+(12px radius, 11/13px padding); breadcrumb is reports breadcrumb
+text, not a pill; save bar is a panel surface, not glass. Spacing,
+grouping, Alfie-closed and functionality unchanged. Assets ?v=86.

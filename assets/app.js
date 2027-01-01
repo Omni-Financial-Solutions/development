@@ -844,12 +844,12 @@ if($("#view-dashboard")){
   root.innerHTML =
     '<div class="s2-set-home" data-s2-set-home>' +
       '<div class="s2-set-searchrow"><label class="s2-set-search"><span aria-hidden="true">⌕</span><input type="search" id="s2-set-search" placeholder="Search settings" aria-label="Search settings"></label><span class="s2-set-count" id="s2-set-count" role="status"></span></div>' +
-      groups.map(g => '<section class="s2-set-group" data-s2-set-group="'+esc(g)+'"><div class="s2-set-group-head"><h3>'+esc(g)+'</h3><span class="s2-set-group-count">'+PAGES.filter(p => p.group === g).length+(PAGES.filter(p => p.group === g).length===1?' area':' areas')+'</span></div><div class="s2-set-grid">' +
+      groups.map(g => '<section class="panel s2-set-group" data-s2-set-group="'+esc(g)+'"><div class="s2-set-group-head"><h3>'+esc(g)+'</h3><span class="s2-set-group-count">'+PAGES.filter(p => p.group === g).length+(PAGES.filter(p => p.group === g).length===1?' area':' areas')+'</span></div><div class="s2-set-grid">' +
         PAGES.filter(p => p.group === g).map(p =>
           '<button type="button" class="s2-set-entry" data-s2-set-open="'+p.id+'" data-search="'+esc((p.title+" "+p.desc+" "+g).toLowerCase())+'">' +
           '<span class="s2-set-ico" aria-hidden="true">'+esc(p.icon)+'</span><span><strong>'+esc(p.title)+'</strong><small>'+esc(p.desc)+'</small></span></button>').join("") +
         '</div></section>').join("") +
-      '<p class="panel-note" id="s2-set-empty" hidden>No settings match that search.</p>' +
+      '<p class="panel panel-note" id="s2-set-empty" hidden>No settings match that search.</p>' +
     '</div>' + PAGES.map(pageHtml).join("");
 
   const home = $("[data-s2-set-home]", root);
