@@ -3,6 +3,10 @@
 const $  = (s, c=document) => c.querySelector(s);
 const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 const money = n => "$" + n.toFixed(2);
+/* Main marketing page carries the Orbin name; every other page stays Omni.
+   Shared strings rendered on the home page are rebranded at render time. */
+const IS_HOME = document.body.classList.contains("home");
+const brandify = str => IS_HOME ? String(str).replace(/OMNI/g,"ORBIN").replace(/Omni/g,"Orbin") : str;
 
 /* ---------- (a) Cross-page links ----------
    The old in-page view switcher was removed in the 2026-12-24 cleanup:
@@ -421,14 +425,14 @@ const DEVICES = {
 const modal = $("#device-modal");
 function openDevice(key){
   const d = DEVICES[key]; if(!d || !modal) return;
-  $("#dm-name").textContent = d.name;
+  $("#dm-name").textContent = brandify(d.name);
   $("#dm-price").textContent = d.price;
   $("#dm-monthly").textContent = d.monthly;
   $("#dm-best").textContent = d.best;
-  $("#dm-desc").textContent = d.desc;
-  const img = $("#dm-img"); img.src = d.img; img.alt = d.name;
-  $("#dm-specs").innerHTML = d.specs.map(s => `<li>${s}</li>`).join("");
-  $("#dm-box").textContent = d.box;
+  $("#dm-desc").textContent = brandify(d.desc);
+  const img = $("#dm-img"); img.src = d.img; img.alt = brandify(d.name);
+  $("#dm-specs").innerHTML = d.specs.map(s => `<li>${brandify(s)}</li>`).join("");
+  $("#dm-box").textContent = brandify(d.box);
   modal.hidden = false;
 }
 function closeDevice(){ if(modal) modal.hidden = true; }
@@ -524,14 +528,14 @@ function alfieAnswer(q){
   if(/barista|afford|hire|hiring|staff|second location|expand/.test(t))
     return "Yes, comfortably. You are at $16,240 of your $20,000 weekly goal with " + (s2 ? "three" : "two") + " days left, and expected payouts over the next 7 days are $18,420, against $3,180 in supplier bills and $4,200 of rent on " + (s2 ? "Jan 1" : "Dec 1") + ". A second barista at about 20 hours a week would run roughly $1,500 a month. You would still hold a healthy buffer, and Saturday is your second biggest day, so the extra hands would likely pay for themselves in faster service.";
   if(/hst|tax/.test(t))
-    return "Alfie has set aside $412.66 of HST so far, moved into " + "your Omni tax reserve" + " as each sale landed today. It comes out of today's $3,842.16 in sales and is on track for the quarter. There is nothing for you to do, and the reserve keeps growing with every card and RenPay sale.";
+    return "Alfie has set aside $412.66 of HST so far, moved into " + "your " + (IS_HOME ? "Orbin" : "Omni") + " tax reserve" + " as each sale landed today. It comes out of today's $3,842.16 in sales and is on track for the quarter. There is nothing for you to do, and the reserve keeps growing with every card and RenPay sale.";
   if(/fee|fees|charge|charges/.test(t))
     return "Card fees were higher this week because the mix changed, not the rates. Online card orders were a bigger share than usual, and those carry the 2.7 percent online rate instead of the in-person rate. The offset: 31 percent of today's sales came through RenPay QR, and those carry no card fees at all. Keeping the RenPay sign at the counter is the cheapest fix.";
   if(/cash|payout|friday|position|bank|money/.test(t))
     return "Your next payout is $3,611.58 and it lands tomorrow in " + "your linked bank account" + ". After the $1,240 Northwind Roasters invoice, that payout alone leaves about $2,180 of headroom. Over the next 7 days, expected payouts total $18,420, with $3,180 in supplier bills and $4,200 of rent going out, leaving roughly $11,000 free. No shortfall expected.";
   if(/goal|week|sales|today|doing/.test(t))
     return "Today is a strong day: $3,842.16 in sales across 96 payments, up 18 percent on last Thursday, with the peak between 8 and 10 am. For the week you are at $16,240 of the $20,000 goal, 81 percent, with " + (s2 ? "three" : "two") + " days left. Based on your usual Saturday, Alfie expects the weekend to close the gap.";
-  return "Here is where Maple & Main stands: $3,842.16 in sales today across 96 payments, $412.66 of HST set aside in " + "your Omni tax reserve" + ", and a payout of $3,611.58 landing tomorrow. You are at 81 percent of the $20,000 weekly goal. Ask me about cash position, fees, tax, or whether you can afford something, and I will run it against these numbers.";
+  return "Here is where Maple & Main stands: $3,842.16 in sales today across 96 payments, $412.66 of HST set aside in " + "your " + (IS_HOME ? "Orbin" : "Omni") + " tax reserve" + ", and a payout of $3,611.58 landing tomorrow. You are at 81 percent of the $20,000 weekly goal. Ask me about cash position, fees, tax, or whether you can afford something, and I will run it against these numbers.";
 }
 /* Alfie drawer context: "dashboard" (Maple & Main Café) or "billing" (Loopwork AI).
    The rail that opened the drawer (or last asked a question) sets the context;

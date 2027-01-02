@@ -349,3 +349,13 @@ exactly as the dashboard at 1600px (body 17.5, h2 38, nav 15.5,
 h3 19.5, table 14.5, btn-sm 14.5) and 2200px (body 19, h2 44,
 nav 17, h3 21, table 15.5, wordmark 34). Layout, dark default
 and functionality unchanged. Assets ?v=90.
+
+## Main marketing page renamed Orbin (2027-01-01)
+Chris: main marketing page only, company name Orbin, logo same
+Lobster Two font, styling and gradient reading "orbin", every
+Omni on that page changed to Orbin (title, meta, header/footer
+logo, headlines, body, devices, code examples, FAQ, legal:
+Orbin Payment Solution). Other pages untouched and still Omni;
+shared JS rebrands device-modal and Alfie tax-reserve strings at
+render time on the home page only (body.home). Repo, URLs,
+filenames, classes, ids and storage keys unchanged. Assets ?v=91.
