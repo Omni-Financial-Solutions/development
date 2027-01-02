@@ -336,3 +336,16 @@ hash, active topic tracks scroll. Background and panel card
 unchanged, dark default, 17 sections, search, hash, code tabs and
 Try it preserved. Rail hides at 1180px and below; mobile keeps the
 Sections toggle. Assets ?v=89.
+
+## API reference type match (2027-01-01)
+API reference (sample-9) font sizes matched to the business
+dashboard computed type: body 16/1.55, panel h2 32 (dash-head h2),
+h3 17.5 (panel h3), lede 15.5/1.6 (settings description), nav
+14.5/600 (dash nav), nav groups 11px mono (nav-group), rail items
+14/600 (reports submenu), table 13.5 with 11.5 headers (tx-table),
+labels 13/600, search 15 setup-input tokens, side card insight
+type, crumb eyebrow tokens, check list 14.5. Wide screens scale
+exactly as the dashboard at 1600px (body 17.5, h2 38, nav 15.5,
+h3 19.5, table 14.5, btn-sm 14.5) and 2200px (body 19, h2 44,
+nav 17, h3 21, table 15.5, wordmark 34). Layout, dark default
+and functionality unchanged. Assets ?v=90.
