@@ -322,3 +322,17 @@ SAAS preserves billing/tax/email/recovery forms and save toast;
 Alfie closed by default on entering Settings. Console preserves
 account/API version/webhook retry/alerts form, saved note, and
 danger rotate/reset modals. Assets ?v=87.
+
+## API reference Shopify layout (2027-01-01)
+Chris reference: Shopify and Stripe API reference pages. Side nav
+now flush to the left edge full height under the 64px topbar
+(card surface, right border, own scroll), content moved left into
+an 880px column, and the freed right side carries Shopify's
+on-this-page rail instead of Stripe's code column: Overview plus
+the open section's topics (Endpoints, Parameters, Example request,
+Example response, Try it, Good to know), built from the panel
+headings, click scrolls in place without touching the section
+hash, active topic tracks scroll. Background and panel card
+unchanged, dark default, 17 sections, search, hash, code tabs and
+Try it preserved. Rail hides at 1180px and below; mobile keeps the
+Sections toggle. Assets ?v=89.
